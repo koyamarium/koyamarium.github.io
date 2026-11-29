@@ -114,6 +114,7 @@
       url.searchParams.set('lang', lang);
       link.href = url.pathname + url.search + url.hash;
     });
+    document.querySelectorAll('[data-image-ja][data-image-en]').forEach(image => { image.src = image.dataset[lang === 'en' ? 'imageEn' : 'imageJa']; });
     document.querySelectorAll('[data-alt-ja]').forEach(image => { image.alt = image.dataset[lang === 'en' ? 'altEn' : 'altJa']; });
     document.querySelector('meta[name="description"]').content = description;
     document.querySelector('meta[property="og:title"]').content = title;

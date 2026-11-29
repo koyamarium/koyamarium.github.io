@@ -31,7 +31,7 @@
     formationCaption: 'Where shall your world begin?', winterCaption: 'This world’s winter. This world’s life.',
     filmLabel: 'A LITTLE LOOK INTO OUR UNIVERSE', filmTitle: 'A little universe in 24 seconds.',
     filmDescription: 'Rain falls. An ocean forms. One day, life begins.\nTake a little look at a world in the making.',
-    filmNote: 'Recorded from the app in development. The ten-day journey is shortened using test settings. 24 seconds, with original music. Sound plays only when you press play.', videoFallback: 'Open the video file',
+    filmNote: 'Recorded from the Japanese interface of the app in development. The ten-day journey is shortened using test settings. 24 seconds, with original music. Sound plays only when you press play.', videoFallback: 'Open the video file',
     storyLabel: 'AN IDEA FROM UNDER THE COVERS.', storyTitle: 'What if our universe\nwere on someone’s desk?',
     storyDescription: 'As a child dreaming of becoming an astronomer, I wondered:\nperhaps our universe is a model someone is playing with.\n\nThat thought became a game about raising a little planet.\nNow, a universe of your own can fit in your hand.', author: 'Created by Hiroshi Koyama',
     faqTitle: 'Before you welcome a world.', faq1: 'Does the app need to stay open?', answer1: 'No. Time spent away is reflected when you return. Your first Earth welcomes life after ten real days, even without care.',
@@ -158,6 +158,9 @@
         el.replaceChildren(...value.split('\n').flatMap((line, i) => i ? [document.createElement('br'), document.createTextNode(line)] : [document.createTextNode(line)]));
       }
     });
+    document.querySelectorAll('[data-image-ja][data-image-en]').forEach(image => { image.src = image.dataset[language === 'en' ? 'imageEn' : 'imageJa']; });
+    const video = document.querySelector('#teaser');
+    video.poster = video.dataset[language === 'en' ? 'posterEn' : 'posterJa'];
     document.querySelectorAll('[data-alt]').forEach(el => { el.alt = alt[el.dataset.alt][language === 'ja' ? 0 : 1]; });
     const button = document.querySelector('#language');
     button.textContent = language === 'ja' ? 'EN' : '日本語';
