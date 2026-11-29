@@ -16,12 +16,12 @@ for (const book of books) {
   for (const key of ['genre','teaser']) for (const lang of ['ja','en']) if (!book[key]?.[lang]) throw Error(`Missing ${key}/${lang}`);
   if (!book.description.ja.length || book.description.ja.length !== book.description.en.length) throw Error('Descriptions must have both languages');
 }
-const badge = book => text(book.status === 'published' ? 'Kindle版・販売中' : 'To be published', book.status === 'published' ? 'Kindle edition · Published' : 'To be published', 'span', ` class="book-status ${book.status}"`);
-const cover = (book,lazy=true) => `<img class="book-cover" src="${escape(book.cover)}" alt="${escape(book.title)} 表紙" width="600" height="960"${lazy?' loading="lazy"':''}>`;
+const badge = book => text(book.status === 'published' ? 'Kindle版・販売中' : 'Kindle刊行予定', book.status === 'published' ? 'Kindle edition · Published' : 'To be published', 'span', ` class="book-status ${book.status}"`);
+const cover = (book,lazy=true) => `<img class="book-cover" src="${escape(book.cover)}" alt="${escape(book.coverAlt || `${book.title} 表紙`)}" width="600" height="960"${lazy?' loading="lazy"':''}>`;
 function detail(book) {
   const actions = [];
   if (book.status === 'published') actions.push(`<a class="book-amazon" href="https://www.amazon.co.jp/dp/${book.asin}" rel="noopener noreferrer">${text('Amazonで試し読み・購入','Read a sample / buy on Amazon')} <span aria-hidden="true">↗</span></a>`);
-  if (book.related) actions.push(`<a class="book-related" href="${escape(book.related.url)}">${text(book.related.ja, book.related.en)} <span aria-hidden="true">↗</span></a>`);
+  if (book.related) actions.push(`<a class="book-related" data-books-link href="${escape(book.related.url)}">${text(book.related.ja, book.related.en)} <span aria-hidden="true">↗</span></a>`);
   return `<article class="book-detail" id="${book.id}">
     ${cover(book,book.status!=='published')}
     <div class="book-copy">${text(book.genre.ja,book.genre.en,'p',' class="book-genre"')}

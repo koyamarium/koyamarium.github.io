@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://koyamarium.github.io/books/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://koyamarium.github.io/gear/</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://koyamarium.github.io/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://koyamarium.github.io/market-chart-atlas/</loc>
@@ -45,5 +45,17 @@
   </url>
   <url>
     <loc>https://koyamarium.github.io/optics/</loc>
+  </url>
+  <url>
+    <loc>https://koyamarium.github.io/books/science-as-sport/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://koyamarium.github.io/hoshisitter/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://koyamarium.github.io/sotairon-trip/</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

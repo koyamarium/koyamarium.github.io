@@ -7,7 +7,10 @@
       "status": "published",
       "cover": "/books/covers/alien-manual.jpg",
       "asin": "B0HQVV87CC",
-      "genre": { "ja": "物理と空想の科学エッセイ", "en": "Physics & speculative science" },
+      "genre": {
+        "ja": "物理と空想の科学エッセイ",
+        "en": "Physics & speculative science"
+      },
       "teaser": {
         "ja": "重力、熱、光、情報から、まだ会っていない隣人の体と暮らしを考える。",
         "en": "Imagining alien bodies and everyday life through gravity, heat, light, and information."
@@ -30,7 +33,10 @@
       "status": "published",
       "asin": "B0HQWVFC87",
       "cover": "/books/covers/postdoc-invest.jpg",
-      "genre": { "ja": "研究者の生活とお金", "en": "Research careers & personal finance" },
+      "genre": {
+        "ja": "研究者の生活とお金",
+        "en": "Research careers & personal finance"
+      },
       "teaser": {
         "ja": "複利、分散、金融政策、税と社会保険。研究と生活を自分で選ぶための一冊。",
         "en": "Compound growth, diversification, policy, tax, and social insurance—for more freedom in research and life."
@@ -44,6 +50,38 @@
           "What would I have wanted to know about money to keep doing research? Drawing on fixed-term research jobs, including postdoctoral positions, the author writes to his younger self about financial foundations and practical decisions.",
           "This Japanese-language book connects compound growth, diversification, interest rates, economic policy, and historical data with tax, pensions, and health insurance. Its aim is more choice in research and life."
         ]
+      }
+    },
+    {
+      "id": "science-as-sport",
+      "title": "科学がスポーツになる日",
+      "subtitle": "",
+      "status": "upcoming",
+      "cover": "/books/covers/science-as-sport.svg",
+      "coverAlt": "科学がスポーツになる日 紹介用題字（正式表紙未定）",
+      "asin": null,
+      "genre": {
+        "ja": "AI時代の科学を描くSF",
+        "en": "Science fiction in the age of AI"
+      },
+      "teaser": {
+        "ja": "AIが科学研究を担う時代、人間が科学をする意味を問う。",
+        "en": "What does it mean to do science when AI leads research?"
+      },
+      "description": {
+        "ja": [
+          "AIが科学研究の主要な担い手となった時代。人間による科学は、大観衆が見守る競技「Human Science League」になっていた。",
+          "久世遼一と娘・澪を通して、人間が科学をする意味を描くSF。Kindle版を制作中です。発売日・価格・正式な表紙は未定。掲載画像は紹介用の題字です。"
+        ],
+        "en": [
+          "In an age when AI leads research, human science has become a spectator competition: the Human Science League.",
+          "A forthcoming Japanese-language science fiction story about Ryōichi Kuze and his daughter Mio. Release date, price and final cover are undecided; the image is preview title artwork."
+        ]
+      },
+      "related": {
+        "url": "/books/science-as-sport/",
+        "ja": "作品紹介と冒頭を読む",
+        "en": "Meet the story & read the Japanese opening"
       }
     }
   ]

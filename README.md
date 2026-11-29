@@ -11,7 +11,7 @@ Japanese and English are available using the language buttons or `?lang=ja` / `?
 
 ## Books
 
-The bilingual [Books page](https://koyamarium.github.io/books/) is generated from `books/catalog.json`. The compact homepage links to it without repeating the individual covers and descriptions. Published books have a verified Amazon ASIN and a link for sampling and purchase. Forthcoming books are explicitly labeled **To be published**, without an invented release date or purchase link. The book editions listed here are Japanese; English descriptions introduce those editions.
+The bilingual [Books page](https://koyamarium.github.io/books/) is generated from `books/catalog.json`. The homepage links to the catalog; its upcoming-works section also highlights the forthcoming novel. Published books have a verified Amazon ASIN and a link for sampling and purchase. Forthcoming books are explicitly labeled **To be published**, without an invented release date or purchase link. The book editions listed here are Japanese; English descriptions introduce those editions.
 
 To add a book or update availability:
 
@@ -20,13 +20,13 @@ To add a book or update availability:
 3. Run `node scripts/build-books.mjs` from the repository root. Commit the catalog, generated `books/index.html`, and any changed cover together.
 4. Check `/books/?lang=ja` and `/books/?lang=en`. Keep private production notes and submission records outside this repository.
 
-The site hosts cover images and descriptions; reading samples are reached through the Amazon product page. Book manuscripts and EPUB files are not included.
+The site hosts cover images and descriptions; reading samples are reached through the Amazon product page. Full book manuscripts and EPUB files are not included. The forthcoming novel page contains an authorized short opening excerpt.
 
 ## Homepage editing
 
 The final `#contact` section displays the public address `koyamarium@gmail.com` and links directly to `mailto:koyamarium@gmail.com`. Japanese and English copy explain that the visitor’s email application opens. Keep the default Japanese HTML and the translations in `home.js` synchronized.
 
-Edit `index.html`, `research/index.html`, `home.css`, and `home.js`. Both pages share the paper-and-ink style and Japanese/English text in the `copy` object. Keep default Japanese HTML in sync so the page and all destinations work without JavaScript. Add new learning resources and public web works to `/research/`; keep the homepage's four category links compact. Unreleased apps stay private.
+Edit `index.html`, `research/index.html`, `home.css`, and `home.js`. Both pages share the paper-and-ink style and Japanese/English text in the `copy` object. Keep default Japanese HTML in sync so the page and all destinations work without JavaScript. Add new learning resources and public web works to `/research/`; keep the homepage's four category links compact. Unreleased app source code stays private; approved introduction pages may be published before App Store release.
 
 `#portfolio` and `#contact` stay on the homepage. Existing `#writing`, `#books`, and `#photographs` anchors target their entry cards. Old `#projects` links forward to the appropriate work in `/research/` when JavaScript is enabled, with a visible category-card fallback otherwise. The books generator now writes only `/books/index.html` and never reinserts detailed teasers into the homepage. The site uses system fonts, local assets and no framework or external runtime dependencies.
 
@@ -77,3 +77,15 @@ Preview `/photographs/?lang=ja`, `?lang=en`, `/photographs/america/`, `/photogra
 ## Licensing / ライセンス
 
 Original implementation code: **MIT** ([LICENSE](LICENSE)). Text, figures, photographs, book material and data are **excluded** and follow separate terms; see [LICENSING.md](LICENSING.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Public guide: https://koyamarium.github.io/rights/ .
+
+## Upcoming works (published introductions, 2026-11-29)
+
+The homepage's `#upcoming` section introduces three projects before the existing four portfolio categories. Japanese and English strings live in `home.js` and the default Japanese HTML. Detailed introductions:
+
+- `/books/science-as-sport/`: forthcoming Japanese Kindle novel, synopsis and a short excerpt from the work in progress. The SVG is preview title artwork, explicitly not the final cover. The existing books generator retains its catalog entry and link.
+- `/hoshisitter/`: HoshiSitter, a free iPhone release planned. Reuses the prepared introduction, development screenshots, original-music 24-second film and simplified seasons model. `release.js` keeps app downloads disabled while enabling visitor-initiated social draft composers for the public introduction. Nothing posts automatically.
+- `/sotairon-trip/`: iPhone app in development. Synthetic demo screens and a constant-height/speed educational calculator. Its simplified calculation omits Earth rotation; it does not access location. The app screenshots are synthetic examples, not results from an actual flight.
+
+`features.css` and `features.js` serve the novel and Sotairon Trip pages. All three introduction URLs are included in `sitemap-main.xml` and are indexable. The apps and novel remain in development; the introductions have no App Store link or invented release date. Portfolio and contact links use the current koyamarium identity. Preview assets contain no private app sources or full manuscript.
+
+From this checkout, serve locally with `python3 -m http.server 4180 --bind 127.0.0.1` and open `http://127.0.0.1:4180/?lang=ja#upcoming`. Publication of these web announcements was authorized on 2026-11-29 and is independent of making either app or the novel available. Keep availability, screenshots and wording aligned with the intended release.

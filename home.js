@@ -87,6 +87,8 @@
     "backHome": "Back to the portfolio"
   }
 };
+  const upcomingCopy = {"ja": {"upcomingTitle": "これからの作品", "upcomingIntro": "読む。育てる。体験する。科学から生まれる、3つの新作。", "scienceState": "予告 · Kindle刊行予定", "scienceTeaser": "AIが科学研究を担う時代、人間が科学をする意味を問うSF。", "scienceAction": "作品紹介を読む", "hoshiState": "予告 · iPhone向け・無料配信予定", "hoshiTitle": "ほしったー", "hoshiTeaser": "あなたの宇宙に、最初のいのちを。小さな惑星を育てるゲーム。", "hoshiAction": "紹介と動画を見る", "tripState": "予告 · iPhone向け・開発中", "tripTeaser": "旅するたびに、時は少し変わる。移動から相対論的な時間差を計算。", "tripAction": "どんなアプリ？", "upcomingNote": "いずれも制作・開発中です。発売・配信時期は、各紹介ページでお知らせします。"}, "en": {"upcomingTitle": "In the making", "upcomingIntro": "Read, nurture, explore. Three new projects inspired by science.", "scienceState": "Coming soon · Japanese Kindle edition", "scienceTeaser": "Science fiction about the meaning of human research in an age of AI.", "scienceAction": "Meet the story", "hoshiState": "Coming soon · Free iPhone app planned", "hoshiTitle": "HoshiSitter", "hoshiTeaser": "The very first life in your universe. A game about raising a little planet.", "hoshiAction": "Explore the game & film", "tripState": "Coming soon · iPhone app in development", "tripTeaser": "Every journey changes your time. Explore the relativistic difference through movement.", "tripAction": "Discover the app", "upcomingNote": "All three projects are in progress. Release details will be announced on their pages."}};
+  for (const lang of ["ja", "en"]) Object.assign(copy[lang], upcomingCopy[lang]);
   const directory = document.body.dataset.page === 'research';
   function setLanguage(lang, save = false) {
     const strings = copy[lang];
