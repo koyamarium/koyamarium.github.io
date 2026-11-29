@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const english = {
-    otherPreviews: 'Also in the making',
+    otherPreviews: 'Also in the making', appsDirectory: 'Apps',
     skip: 'Skip to content', navGrow: 'Raise a world', navSeasons: 'Make seasons', navStory: 'Our story', navFilm: 'Watch the film',
     eyebrow: 'A little universe, growing on your iPhone.', heroLine1: 'In your universe,', heroLine2: 'the very first life.',
     heroDescription: 'A little planet, with a name you chose.\nBring it water. Drop by now and then.\nOne day, life may begin in its ocean.',
