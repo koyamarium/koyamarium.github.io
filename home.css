@@ -47,3 +47,7 @@ header{padding:24px 0;border-bottom:1px solid var(--line);display:flex;align-ite
 /* Link to the open Family Tree project announcement. */
 .family-entry{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:25px 0;margin-bottom:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:24px}.family-entry h2{font:400 24px/1.6 var(--serif);margin:0 0 8px}.family-entry p{font-size:16px;line-height:1.9;color:var(--muted);margin:0}.family-entry .family-status{font-size:14px;margin-top:6px}.family-action{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid var(--accent);font-size:16px;line-height:1.6;text-decoration:none}.family-action:hover{background:#e9ede3}
 @media(max-width:600px){.family-entry{align-items:flex-start;flex-direction:column;gap:18px}.family-action{width:100%}}
+
+/* Make the homepage gear link easier to find and tap. */
+body[data-page="home"] .footer-links{align-items:center;flex-wrap:wrap}.footer-links .gear-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--accent);font-size:16px;line-height:1.6;color:var(--ink)}.footer-links .gear-link:hover{background:#e9ede3}
+@media(max-width:600px){body[data-page="home"] .wrap>footer{align-items:flex-start;flex-direction:column;gap:14px}}
