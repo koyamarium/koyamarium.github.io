@@ -1,10 +1,10 @@
 (() => {
   const copy = {
   "ja": {
-    "familyTitle": "つながり — 家系図",
-    "familyDescription": "家族のつながりを残す、日本語の家系図アプリ。",
-    "familyAccess": "本人限定 · ChatGPTへのログインが必要です。",
-    "familyAction": "家系図を開く",
+    "familyTitle": "open家系図",
+    "familyDescription": "誰でも、自分のために使える家系図を。",
+    "familyStatus": "予告 · 構想中のプロジェクト",
+    "familyAction": "予告ページを見る",
     "moonCamera": "Nikon Z50 · NIKKOR Z DX 50–250mm f/4.5–6.3 VR",
     "moonExposure": "250mm · f/6.3 · 1/800秒 · ISO 100",
     "moonTime": "撮影：2021年9月19日 21:07:35（日本時間）",
@@ -48,10 +48,10 @@
     "backHome": "ポートフォリオへ戻る"
   },
   "en": {
-    "familyTitle": "Tsunagari — Family Tree",
-    "familyDescription": "A Japanese-language app for preserving family connections.",
-    "familyAccess": "Owner only · ChatGPT sign-in required.",
-    "familyAction": "Open the family tree",
+    "familyTitle": "open Family Tree",
+    "familyDescription": "A family tree that anyone can use for themselves.",
+    "familyStatus": "Announcement · Project proposal",
+    "familyAction": "Read the announcement",
     "moonCamera": "Nikon Z50 · NIKKOR Z DX 50–250mm f/4.5–6.3 VR",
     "moonExposure": "250mm · f/6.3 · 1/800 s · ISO 100",
     "moonTime": "Taken: 19 September 2021, 21:07:35 JST",
