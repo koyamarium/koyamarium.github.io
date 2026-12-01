@@ -1,0 +1,13 @@
+.privacy-page .feature-wrap{width:min(800px,calc(100% - 64px))}
+.privacy-page main{padding:56px 0 24px}
+.privacy-intro{padding-bottom:32px}
+.privacy-intro .kicker{margin-bottom:12px}
+.privacy-intro h1{font:400 clamp(30px,5vw,42px)/1.5 var(--serif);margin:0 0 18px;overflow-wrap:anywhere}
+.policy-date{font-size:14px;color:var(--muted);margin:0 0 20px}
+.policy-scope{margin:0;max-width:46em}
+.privacy-page main section{padding:30px 0;border-top:1px solid var(--line)}
+.privacy-page main h2{font:400 23px/1.65 var(--serif);margin:0 0 16px;text-wrap:initial}
+.privacy-page main section p{font-size:16px;margin:0 0 14px;overflow-wrap:anywhere}
+.privacy-page main section p:last-child{margin-bottom:0}
+.privacy-page .feature-footer>div{flex-wrap:wrap}
+@media(max-width:600px){.privacy-page .feature-wrap{width:calc(100% - 40px)}.privacy-page main{padding-top:36px}.privacy-page main h2{font-size:21px}.privacy-page main section{padding:26px 0}.privacy-page .feature-header-right>a{display:none}.privacy-page .feature-footer>div{gap:16px}}

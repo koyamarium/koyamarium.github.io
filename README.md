@@ -91,3 +91,7 @@ The homepage's `#upcoming` section introduces three projects before the existing
 From this checkout, serve locally with `python3 -m http.server 4180 --bind 127.0.0.1` and open `http://127.0.0.1:4180/?lang=ja#upcoming`. Publication of these web announcements was authorized on 2026-11-29 and is independent of making either app or the novel available. Keep availability, screenshots and wording aligned with the intended release.
 
 The homepage category is now **教材・アプリ / Learning & apps**. Its destination retains `/research/`; `/research/#apps` is the permanent apps index, showing HoshiSitter and Sotairon Trip side by side on desktop and stacked on mobile. Both detail pages link back to that section. The directory shares the homepage language strings, language-preserving links and screenshot localization.
+
+## App privacy policies (2026-12-01)
+
+Bilingual app privacy policies are published at `/sotairon-trip/privacy/` and `/hoshisitter/privacy/`, linked from each app introduction. Use `?lang=ja` or `?lang=en`; the default Japanese content is readable without JavaScript. They cover the current ad-free development builds (Sotairon Trip 0.1.3 and HoshiSitter 0.6.5), not a decision about advertising in the first release. Update the policy and store disclosures when data practices or SDKs change. `app-privacy.css` provides the shared policy layout and `features.js` handles the existing language controls. App code, private diagnostic logs and user save data are not included in these pages.
