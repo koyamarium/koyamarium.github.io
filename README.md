@@ -1,8 +1,13 @@
-# Hiroshi Koyama — Writing, Learning, Research & Books
+# koyamarium | Independent Science Studio
 
-Personal project index: **https://koyamarium.github.io/**
+**Science, closer to life.**
 
-The homepage is a compact public portfolio: a short author introduction and one photograph, four direct entry points (**Articles & essays**, **Learning & apps**, **Books**, and **Photographs**), the public contact email. Articles lead to the public note profile, Koyamax (`https://note.com/hr_koyama`); the English entry explicitly labels those articles as Japanese. The language switch translates portfolio introductions, not the external note articles. In English the entry order is learning/research, books, photographs, then Japanese articles; Japanese retains articles first. Displayed numbers and keyboard order follow the selected language. Learning, research and apps lead to `/research/`, with learning resources, an app section containing the two upcoming iPhone apps, and archives/web works, including the projects below:
+科学を、科学のままに、もっと身近に。
+本・アプリ・教材・写真を通じて、科学と日常をつなぎます。
+
+Website: **https://koyamarium.github.io/**
+
+The homepage is a compact public portfolio: a short studio introduction and one photograph, four direct entry points (**Articles & essays**, **Learning & apps**, **Books**, and **Photographs**), the public contact email. Articles lead to the public note profile, koyamarium (`https://note.com/hr_koyama`); the English entry explicitly labels those articles as Japanese. The language switch translates portfolio introductions, not the external note articles. In English the entry order is learning/research, books, photographs, then Japanese articles; Japanese retains articles first. Displayed numbers and keyboard order follow the selected language. Learning, research and apps lead to `/research/`, with learning resources, an app section containing the two upcoming iPhone apps, and archives/web works, including the projects below:
 
 - [Optical Atlas — 光学系のギャラリー](https://koyamarium.github.io/optics/) (Japanese)
 

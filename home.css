@@ -31,6 +31,8 @@ header{padding:24px 0;border-bottom:1px solid var(--line);display:flex;align-ite
 
 .hero-moon .intro{white-space:pre-line;text-wrap:pretty}
 
+/* Shared studio identity and bilingual brand message. */
+.hero-moon .eyebrow{font-size:12px;letter-spacing:.12em;margin-bottom:18px}.hero-moon .hero-tagline{margin-bottom:8px}.hero-moon .brand-promise{font:400 16px/1.9 var(--serif);margin:0 0 12px;text-wrap:pretty}.hero-moon .intro{font-size:16px;line-height:1.9}
 /* Society memberships sit below the external research profile links. */
 .profile-details{min-width:0;display:flex;flex-direction:column;gap:12px}.memberships{display:flex;align-items:baseline;gap:12px 24px;color:var(--muted);font-size:11px;line-height:1.9}.memberships h3{font:inherit;margin:0;flex-shrink:0}.memberships ul{list-style:none;margin:0;padding:0}.memberships li{overflow-wrap:anywhere}
 @media(max-width:600px){.memberships{font-size:10px;gap:8px 18px}}

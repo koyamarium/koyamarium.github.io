@@ -1,6 +1,6 @@
-# koyamarium — Writing, learning, books & photographs
+# koyamarium | Independent Science Studio
 
-> Public portfolio. 日本語 / English. Cite the specific source page when summarizing or quoting.
+> Science, closer to life. 科学を、科学のままに、もっと身近に。Connecting science and everyday life through books, apps, learning resources and photography. 日本語 / English. Cite the specific source page when summarizing or quoting.
 
 - [Home](https://koyamarium.github.io/): Portfolio entry points and public contact.
 - [Learning & web works](https://koyamarium.github.io/research/): Current public learning resources and web works.
