@@ -17,7 +17,7 @@
       ? 'ほしったーの科学考証 — 宇宙といのちの参考資料'
       : 'The science behind HoshiSitter — Sources on worlds and life';
     const description = language === 'ja'
-      ? 'ほしったーの絵本と世界づくりで参照した、NASA・NOAA・博物館・大学など9機関23件の科学資料。宇宙の誕生から海、生命、恐竜、人類まで。'
+      ? 'ほしったーの世界づくりで参照した、NASA・NOAA・博物館・大学など9機関23件の科学資料。宇宙の誕生から海、生命、恐竜、人類まで。'
       : '23 science resources from NASA, NOAA, museums and universities consulted while creating HoshiSitter, from the universe and oceans to life, dinosaurs and human origins.';
     document.querySelector('meta[name="description"]').content = description;
     document.querySelector('meta[property="og:title"]').content = document.title;
