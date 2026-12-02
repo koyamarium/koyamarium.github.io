@@ -1,6 +1,10 @@
 (() => {
   'use strict';
   const english = {
+    scienceTitle: 'Little worlds, told in picture books.',
+    scienceDescription: 'Discover the picture books in development, from the first sea to life, and explore their science sources.',
+    scienceRead: 'Explore the science sources', scienceReferences: 'Science & sources', pictureBooks: 'Picture books',
+
     otherPreviews: 'Also in the making', appsDirectory: 'Apps', privacyPolicy: 'Privacy policy',
     skip: 'Skip to content', navGrow: 'Raise a world', navSeasons: 'Make seasons', navStory: 'Our story', navFilm: 'Watch the film',
     eyebrow: 'A little universe, growing on your iPhone.', heroLine1: 'In your universe,', heroLine2: 'the very first life.',
