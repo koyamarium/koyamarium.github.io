@@ -9,6 +9,8 @@ The homepage is a compact public portfolio: a short author introduction and one 
 Japanese and English are available using the language buttons or `?lang=ja` / `?lang=en`. The selected language follows links to the bilingual projects.
 
 
+The homepage includes YouTube, Instagram and X links below the Moon photograph and its camera details. All three use `@koyamarium`; the links remain visible without JavaScript. Keep their URLs in sync with the homepage’s `Person.sameAs` metadata.
+
 ## Books
 
 The bilingual [Books page](https://koyamarium.github.io/books/) is generated from `books/catalog.json`. The homepage links to the catalog; its upcoming-works section also highlights the forthcoming novel. Published books have a verified Amazon ASIN and a link for sampling and purchase. Forthcoming books are explicitly labeled **To be published**, without an invented release date or purchase link. The book editions listed here are Japanese; English descriptions introduce those editions.

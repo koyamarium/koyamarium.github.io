@@ -1,6 +1,7 @@
 (() => {
   const copy = {
   "ja": {
+    "socialTitle": "SNS",
     "familyTitle": "open家系図",
     "familyDescription": "誰でも、自分のために使える家系図を。",
     "familyStatus": "予告 · 構想中のプロジェクト",
@@ -50,6 +51,7 @@
     "backHome": "ポートフォリオへ戻る"
   },
   "en": {
+    "socialTitle": "Follow koyamarium",
     "familyTitle": "open Family Tree",
     "familyDescription": "A family tree that anyone can use for themselves.",
     "familyStatus": "Announcement · Project proposal",
