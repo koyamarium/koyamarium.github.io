@@ -1,0 +1,537 @@
+const kitchenRecipeData = {
+  "ingredients": {
+    "egg": {
+      "name": "Eggs",
+      "terms": [
+        "Large egg",
+        "Large eggs",
+        "egg",
+        "卵",
+        "たまご"
+      ]
+    },
+    "rice": {
+      "name": "Rice",
+      "terms": [
+        "Cooked rice",
+        "cooked white rice",
+        "white rice",
+        "ご飯",
+        "ごはん",
+        "米"
+      ]
+    },
+    "chicken": {
+      "name": "Ground chicken",
+      "terms": [
+        "Ground chicken",
+        "chicken mince",
+        "minced chicken",
+        "鶏ひき肉",
+        "鶏挽肉"
+      ]
+    },
+    "pork": {
+      "name": "Ground pork",
+      "terms": [
+        "pork mince",
+        "minced pork",
+        "豚ひき肉",
+        "豚挽肉",
+        "豚ミンチ"
+      ]
+    },
+    "ground-beef": {
+      "name": "Ground beef",
+      "terms": [
+        "beef mince",
+        "minced beef",
+        "牛ひき肉",
+        "牛挽肉",
+        "牛ミンチ"
+      ]
+    },
+    "beef": {
+      "name": "Thin-sliced beef",
+      "terms": [
+        "Thin-sliced beef",
+        "beef",
+        "shaved beef",
+        "thin sliced steak",
+        "牛肉",
+        "牛薄切り肉"
+      ]
+    },
+    "cucumber": {
+      "name": "Cucumber",
+      "terms": [
+        "cucumbers",
+        "english cucumber",
+        "mini cucumber",
+        "きゅうり",
+        "キュウリ",
+        "胡瓜"
+      ]
+    },
+    "carrot": {
+      "name": "Carrots",
+      "terms": [
+        "Peeled carrot",
+        "carrot",
+        "にんじん",
+        "人参"
+      ]
+    },
+    "potato": {
+      "name": "Potatoes",
+      "terms": [
+        "Peeled yellow potato",
+        "Yellow potato",
+        "potato",
+        "yellow potatoes",
+        "じゃがいも",
+        "ジャガイモ"
+      ]
+    },
+    "onion": {
+      "name": "Onions",
+      "terms": [
+        "Yellow onion",
+        "onion",
+        "yellow onions",
+        "玉ねぎ",
+        "タマネギ"
+      ]
+    },
+    "broccoli": {
+      "name": "Broccoli",
+      "terms": [
+        "Broccoli florets",
+        "frozen broccoli",
+        "ブロッコリー"
+      ]
+    },
+    "mentsuyu": {
+      "name": "Mentsuyu",
+      "terms": [
+        "Mentsuyu, 4× concentrate",
+        "tsuyu",
+        "hon tsuyu",
+        "noodle soup base",
+        "japanese noodle soup base",
+        "めんつゆ",
+        "麺つゆ"
+      ]
+    },
+    "oil": {
+      "name": "Neutral cooking oil",
+      "terms": [
+        "Neutral oil",
+        "Neutral oil for the skillet",
+        "oil",
+        "cooking oil",
+        "vegetable oil",
+        "canola oil",
+        "油",
+        "サラダ油"
+      ]
+    },
+    "salt": {
+      "name": "Salt",
+      "terms": [
+        "Fine salt",
+        "table salt",
+        "塩"
+      ]
+    },
+    "tomato": {
+      "name": "Canned diced tomatoes",
+      "terms": [
+        "Canned diced tomatoes with juice",
+        "diced tomatoes",
+        "canned tomatoes",
+        "トマト缶"
+      ]
+    },
+    "butter": {
+      "name": "Unsalted butter",
+      "terms": [
+        "Unsalted butter",
+        "butter",
+        "無塩バター",
+        "バター"
+      ]
+    },
+    "flour": {
+      "name": "All-purpose flour",
+      "terms": [
+        "All-purpose flour",
+        "flour",
+        "plain flour",
+        "小麦粉"
+      ]
+    },
+    "worcestershire": {
+      "name": "Worcestershire sauce",
+      "terms": [
+        "Worcestershire sauce",
+        "ウスターソース"
+      ]
+    },
+    "ketchup": {
+      "name": "Ketchup",
+      "terms": [
+        "Ketchup",
+        "ケチャップ"
+      ]
+    },
+    "curry-block": {
+      "name": "Japanese curry blocks",
+      "terms": [
+        "Mild Japanese curry block",
+        "curry block",
+        "curry blocks",
+        "curry roux",
+        "golden curry",
+        "カレールウ",
+        "カレールー"
+      ]
+    },
+    "milk": {
+      "name": "Whole milk",
+      "terms": [
+        "Whole milk",
+        "milk",
+        "牛乳"
+      ]
+    },
+    "broth": {
+      "name": "Unsalted chicken broth",
+      "terms": [
+        "unsalted chicken stock",
+        "無塩チキンブロス"
+      ]
+    },
+    "soy": {
+      "name": "Soy sauce",
+      "terms": [
+        "regular soy sauce",
+        "shoyu",
+        "しょうゆ",
+        "醤油"
+      ]
+    },
+    "sugar": {
+      "name": "Sugar",
+      "terms": [
+        "砂糖",
+        "white sugar",
+        "granulated sugar"
+      ]
+    },
+    "curry-powder": {
+      "name": "Mild curry powder",
+      "terms": [
+        "curry powder",
+        "カレー粉"
+      ]
+    },
+    "sausage": {
+      "name": "Fully cooked cocktail sausages",
+      "terms": [
+        "cocktail sausage",
+        "cocktail sausages",
+        "little smokies",
+        "lit'l smokies",
+        "ウインナー",
+        "ウィンナー"
+      ]
+    },
+    "apple": {
+      "name": "Red apples",
+      "terms": [
+        "apple",
+        "apples",
+        "red apple",
+        "りんご",
+        "リンゴ"
+      ]
+    },
+    "nori": {
+      "name": "Nori",
+      "terms": [
+        "roasted seaweed",
+        "roasted nori",
+        "sushi nori",
+        "seaweed snack",
+        "海苔",
+        "のり"
+      ]
+    }
+  },
+  "recipes": [
+    {
+      "title": "Japanese rolled omelet",
+      "label": "Dashimaki tamago · 1 serving",
+      "image": "dashimaki.webp",
+      "path": "recipes/dashimaki/",
+      "options": [
+        {
+          "requires": [
+            "egg",
+            "mentsuyu",
+            "oil"
+          ]
+        },
+        {
+          "requires": [
+            "egg",
+            "oil",
+            "broth",
+            "soy",
+            "sugar"
+          ],
+          "note": "Use the broth, soy sauce, and sugar option."
+        }
+      ]
+    },
+    {
+      "title": "Two-color soboro rice bowl",
+      "label": "Soboro don · Skillet · 1 serving",
+      "image": "soboro.webp",
+      "path": "recipes/soboro/",
+      "options": [
+        {
+          "requires": [
+            "rice",
+            {
+              "name": "Ground chicken, pork, or beef",
+              "anyOf": [
+                "chicken",
+                "pork",
+                "ground-beef"
+              ]
+            },
+            "egg",
+            "mentsuyu",
+            "oil"
+          ]
+        },
+        {
+          "requires": [
+            "rice",
+            {
+              "name": "Ground chicken, pork, or beef",
+              "anyOf": [
+                "chicken",
+                "pork",
+                "ground-beef"
+              ]
+            },
+            "egg",
+            "oil",
+            "broth",
+            "soy"
+          ],
+          "note": "Use the broth and soy sauce option."
+        }
+      ],
+      "optional": {
+        "ingredient": "cucumber",
+        "note": "Add your cucumber for a three-color bowl."
+      }
+    },
+    {
+      "title": "Beef and onion in tomato gravy",
+      "label": "Hayashi rice · 1 serving",
+      "image": "hayashi.webp",
+      "path": "recipes/hayashi/",
+      "options": [
+        {
+          "requires": [
+            "rice",
+            "beef",
+            "onion",
+            "tomato",
+            "butter",
+            "flour",
+            "worcestershire",
+            "ketchup",
+            "salt"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Soy-simmered beef and potatoes",
+      "label": "Nikujaga · One saucepan · 1 serving",
+      "image": "nikujaga.webp",
+      "path": "recipes/nikujaga/",
+      "options": [
+        {
+          "requires": [
+            "potato",
+            "onion",
+            "carrot",
+            "beef",
+            "mentsuyu"
+          ]
+        },
+        {
+          "requires": [
+            "potato",
+            "onion",
+            "carrot",
+            "beef",
+            "broth",
+            "soy"
+          ],
+          "note": "Use the broth and soy sauce option."
+        }
+      ]
+    },
+    {
+      "title": "Japanese curry rice",
+      "label": "Karē raisu · One saucepan · 1 serving",
+      "image": "curry.webp",
+      "path": "recipes/curry/",
+      "options": [
+        {
+          "requires": [
+            "potato",
+            "onion",
+            "carrot",
+            "beef",
+            "curry-block",
+            "rice"
+          ]
+        },
+        {
+          "requires": [
+            "potato",
+            "onion",
+            "carrot",
+            "beef",
+            "rice",
+            "flour",
+            "curry-powder",
+            "butter",
+            "soy",
+            "sugar"
+          ],
+          "note": "Use the curry powder option."
+        }
+      ]
+    },
+    {
+      "title": "Japanese-style cream stew",
+      "label": "Cream stew · One saucepan · 1 serving",
+      "image": "stew.webp",
+      "path": "recipes/stew/",
+      "options": [
+        {
+          "requires": [
+            "potato",
+            "onion",
+            "carrot",
+            "beef",
+            "milk",
+            "butter",
+            "flour",
+            "salt"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mentsuyu broccoli",
+      "label": "Microwave only · 1 serving",
+      "image": "microwave-broccoli.webp",
+      "path": "recipes/microwave-broccoli/",
+      "options": [
+        {
+          "requires": [
+            "broccoli",
+            "mentsuyu"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mentsuyu carrot coins",
+      "label": "Microwave only · 1 serving",
+      "image": "microwave-carrots.webp",
+      "path": "recipes/microwave-carrots/",
+      "options": [
+        {
+          "requires": [
+            "carrot",
+            "mentsuyu"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mentsuyu potatoes",
+      "label": "Microwave only · 1 serving",
+      "image": "microwave-potato.webp",
+      "path": "recipes/microwave-potato/",
+      "options": [
+        {
+          "requires": [
+            "potato",
+            "mentsuyu"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Octopus sausages",
+      "label": "Lunchbox Mania",
+      "image": "octopus-sausage.webp",
+      "path": "bento/octopus-sausage/",
+      "options": [
+        {
+          "requires": [
+            "sausage"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Apple rabbits",
+      "label": "Lunchbox Mania",
+      "image": "apple-rabbit.webp",
+      "path": "bento/apple-rabbit/",
+      "options": [
+        {
+          "requires": [
+            "apple"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Character bento",
+      "label": "Lunchbox Mania",
+      "image": "bento-characters.webp",
+      "path": "bento/character-bento/",
+      "options": [
+        {
+          "requires": [
+            "rice",
+            "nori",
+            "carrot"
+          ]
+        },
+        {
+          "requires": [
+            "rice",
+            "nori"
+          ],
+          "note": "Make the panda with rice and nori."
+        }
+      ]
+    }
+  ]
+};

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find Japanese grocery stores, Asian supermarkets, and everyday grocery stores near a U.S. ZIP code or city.">
+<title>Find a nearby store | A Little Japanese Kitchen</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/store-finder.js" defer></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap head-inner">
+<a class="brand" href="../../"><span class="brand-dot" aria-hidden="true"></span>A Little Japanese Kitchen</a>
+<nav aria-label="Main menu"><a href="../../#recipes">Recipes</a><a href="../">Find ingredients</a></nav>
+</div></header>
+<main class="article">
+<p class="crumb"><a href="../">U.S. grocery guide</a></p>
+<h1>Find a nearby store</h1>
+<p class="dek">Search near a U.S. ZIP code or city. Choose the type of store that’s most likely to carry what’s on your list.</p>
+
+<section class="store-search" aria-label="Search for nearby stores">
+<form id="store-form" role="search" aria-label="Nearby grocery stores" action="https://www.google.com/maps/search/" method="get" target="_blank" rel="noopener noreferrer" hidden>
+<input type="hidden" name="api" value="1">
+<input type="hidden" name="query" id="store-query">
+<div class="store-search-fields">
+<label for="store-place">U.S. ZIP code or city
+<input type="search" id="store-place" placeholder="e.g. 60601 or Denver, CO" maxlength="80" required>
+</label>
+<label for="store-kind">Type of store
+<select id="store-kind">
+<option value="Japanese grocery store">Japanese grocery store</option>
+<option value="Asian supermarket">Asian supermarket</option>
+<option value="grocery store">Any grocery store</option>
+</select>
+</label>
+</div>
+<p id="store-hint">Try a Japanese grocery store for seasoned tofu pouches, kombu, or konnyaku.</p>
+<button class="button" type="submit">Search Google Maps</button>
+<p class="meta store-help">Opens in a new tab and sends the location you enter to Google Maps.</p>
+</form>
+<noscript><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Japanese+grocery+store">Search Google Maps for Japanese grocery stores</a>. Add your city or ZIP code in Maps.</p></noscript>
+</section>
+
+<section>
+<h2>Check before you go</h2>
+<p>Use the map to compare distances and hours. For a specific ingredient, check the store’s website or call ahead. <a href="../#try">See the English names to search for</a>.</p>
+</section>
+<section>
+<h2>Browse store lists</h2>
+<ul class="recipe-links">
+<li><a href="https://www.justonecookbook.com/japanese-grocery-stores-around-the-world/"><strong>Just One Cookbook</strong><span>Scroll to the United States for a state-by-state list.</span></a></li>
+<li><a href="https://japan-food.jetro.go.jp/library/aboutsupporter/restaurant/North_America/USA.pdf"><strong>JETRO’s U.S. list</strong><span>Look for entries marked Retail Store.</span></a></li>
+<li><a href="https://tokyocentral.com/locations"><strong>Tokyo Central &amp; Marukai</strong><span>Official store locations and hours.</span></a></li>
+</ul>
+</section>
+<footer><p><a href="../">Back to the grocery guide</a></p></footer>
+</main>
+</body></html>

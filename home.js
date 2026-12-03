@@ -2,6 +2,8 @@
   const copy = {
   "ja": {
     "socialTitle": "SNS",
+    "kitchenDescription": "米国のスーパーで買える食材で作る、少量の和食。英語のレシピと買い物ガイド。",
+    "kitchenAction": "料理サイトを見る（英語）",
     "familyTitle": "open家系図",
     "familyDescription": "誰でも、自分のために使える家系図を。",
     "familyStatus": "予告 · 構想中のプロジェクト",
@@ -52,6 +54,8 @@
   },
   "en": {
     "socialTitle": "Follow koyamarium",
+    "kitchenDescription": "Small-batch Japanese home cooking with ingredients from U.S. grocery stores.",
+    "kitchenAction": "Explore the recipes",
     "familyTitle": "open Family Tree",
     "familyDescription": "A family tree that anyone can use for themselves.",
     "familyStatus": "Announcement · Project proposal",

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Revisit the meals you remember from Japan with small-batch recipes and ingredients from a U.S. grocery store.">
+<title>A Little Japanese Kitchen | koyamarium</title>
+<link rel="canonical" href="https://koyamarium.github.io/kitchen/">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/recipe-finder-data.js" defer></script>
+<script src="assets/recipe-finder.js" defer></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap head-inner">
+<a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span>A Little Japanese Kitchen</a>
+<nav class="home-menu" aria-label="Main menu"><a href="#recipe-finder">Recipe finder</a><a href="#recipes">Recipes</a><a href="#microwave">Microwave</a><a href="cuts/">Knife cuts</a><a href="bento/">Bento</a><a href="ingredients/">Find ingredients</a><a href="mentsuyu/">What is mentsuyu?</a></nav>
+</div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="main-title">
+<div class="hero-copy">
+<p class="eyebrow">Japanese home cooking</p>
+<h1 id="main-title">A Little Japanese Kitchen</h1>
+<p class="hero-line">Remember that bite in Japan?</p>
+<p class="hero-desc">A rice bowl with two simple toppings. A spoonful of curry over rice. Bring those flavors home with one-serving recipes and ingredients from a U.S. grocery store.</p>
+<a class="button" href="recipes/soboro/">Make the two-color rice bowl</a>
+<p class="bento-shopping"><a href="#recipe-finder">Find recipes by ingredient</a></p>
+</div>
+<figure class="hero-figure"><img src="assets/soboro.webp" alt="A rice bowl with ground chicken and scrambled eggs arranged in two halves." fetchpriority="high"><figcaption>Soboro don <span>One skillet · 1 serving</span></figcaption></figure>
+</section>
+<section class="wrap section" id="recipe-finder" aria-labelledby="finder-title">
+<h2 id="finder-title">What can I make?</h2>
+<div id="finder-controls" hidden>
+<form id="finder-form" role="search" aria-label="Find recipes by ingredient">
+<label for="finder-input">What ingredients do you have?</label>
+<div class="finder-input-row">
+<input type="search" id="finder-input" autocomplete="off" list="finder-suggestions" placeholder="e.g. eggs, rice, ground chicken" aria-describedby="finder-help" maxlength="500">
+<datalist id="finder-suggestions"></datalist>
+<button class="button" type="submit">Find recipes</button>
+</div>
+<p class="meta" id="finder-help">Separate ingredients with commas. Check each recipe for amounts.</p>
+</form>
+<div class="finder-chips finder-quick" role="group" aria-label="Common ingredients">
+<button type="button" data-add="egg">Eggs</button>
+<button type="button" data-add="rice">Rice</button>
+<button type="button" data-add="carrot">Carrots</button>
+<button type="button" data-add="potato">Potatoes</button>
+<button type="button" data-add="chicken">Ground chicken</button>
+<button type="button" data-add="mentsuyu">Mentsuyu</button>
+</div>
+<div id="finder-selection" hidden>
+<p class="finder-have">You have</p>
+<div class="finder-chips" id="finder-selected" role="group" aria-label="Your ingredients"></div>
+<button class="finder-clear" type="button" id="finder-clear">Clear ingredients</button>
+</div>
+<label class="finder-staples"><input id="finder-staples" type="checkbox" checked> I have salt and cooking oil</label>
+<p class="finder-status" id="finder-status" role="status"></p>
+<p class="finder-unmatched" id="finder-unmatched" hidden></p>
+<div id="finder-results"></div>
+</div>
+<noscript><p>Browse the <a href="#recipes">recipes</a> or use the <a href="ingredients/">grocery guide</a> to plan what to buy.</p></noscript>
+</section>
+<section class="band" id="microwave"><div class="wrap section">
+<h2>Microwave sides</h2>
+<p class="section-intro">Make one small side with a vegetable you already have. Add a splash of mentsuyu at the end.</p>
+<div class="card-grid">
+<a class="card visual-card" href="recipes/microwave-broccoli/"><img src="assets/microwave-broccoli.webp" alt="" loading="lazy"><span class="meta">Microwave only</span><h3>Mentsuyu broccoli</h3><p>Fresh or frozen broccoli, dressed after cooking.</p></a>
+<a class="card visual-card" href="recipes/microwave-carrots/"><img src="assets/microwave-carrots.webp" alt="" loading="lazy"><span class="meta">Microwave only</span><h3>Mentsuyu carrot coins</h3><p>Tender carrot slices with a splash of noodle soup base.</p></a>
+<a class="card visual-card" href="recipes/microwave-potato/"><img src="assets/microwave-potato.webp" alt="" loading="lazy"><span class="meta">Microwave only</span><h3>Mentsuyu potatoes</h3><p>One small potato, cooked until fork-tender.</p></a>
+</div></div></section>
+<section id="recipes"><div class="wrap section">
+<h2>Start with salt and mentsuyu</h2>
+<p class="section-intro">A bottle of Japanese noodle soup base brings dashi, soy sauce, and a little sweetness to everyday ingredients.</p>
+<ul class="recipe-links">
+<li><a href="mentsuyu/"><strong>What is mentsuyu?</strong><span>How to use it, what to buy, and allergens to check</span></a></li>
+<li><a href="measure/"><strong>Measure with your own spoon</strong></a></li>
+<li><a href="rice/"><strong>How to cook Japanese-style rice</strong><span>On the stove or in a rice cooker</span></a></li>
+<li><a href="nutrition/"><strong>Is Japanese food healthy?</strong><span>Calories, carbohydrates, and vitamins in a soboro bowl</span></a></li>
+<li><a href="ingredients/"><strong>Find ingredients at a U.S. grocery store</strong></a></li>
+<li><a href="ingredients/stores/"><strong>Find a nearby store</strong><span>Search by U.S. ZIP code or city</span></a></li>
+<li><a href="ingredients/#try"><strong>Ingredients to try</strong><span>Seven ingredients, from nori to konnyaku</span></a></li>
+<li><a href="techniques/challenges/"><strong>Dishes to try next</strong><span>Sushi, tonkatsu, ramen, and more</span></a></li>
+</ul>
+<div class="card-grid">
+<a class="card visual-card" href="recipes/soboro/"><img src="assets/soboro.webp" alt="" loading="lazy"><span class="meta">Skillet · 1 serving</span><h3>Two-color rice bowl</h3><p>Ground chicken, pork, or beef seasoned with mentsuyu, with soft scrambled egg over rice.</p></a>
+<a class="card visual-card" href="recipes/dashimaki/"><img src="assets/dashimaki.webp" alt="" loading="lazy"><span class="meta">2 eggs · Small skillet</span><h3>Rolled omelet</h3><p>Dashimaki tamago with bottled noodle soup base or a pantry substitute.</p></a>
+<a class="card visual-card" href="recipes/hayashi/"><img src="assets/hayashi.webp" alt="" loading="lazy"><span class="meta">Beef · Onion</span><h3>Hayashi rice</h3><p>Thin-sliced beef in a tangy tomato gravy, plus a story about the name.</p></a>
+</div></div></section>
+<section class="wrap section" id="pantry"><h2>One grocery list, three dinners</h2>
+<div class="pantry-layout"><img class="pantry-img" src="assets/pantry.webp" alt="Raw potatoes, carrot, onion, and thinly sliced beef." loading="lazy">
+<div><p>Use the same potato, carrot, onion, and thin-sliced beef with three different sauces. Simmer the meat and vegetables together in one saucepan. Use the microwave shortcut when you want to soften the potato and carrot faster.</p>
+<ul class="recipe-links">
+<li><a class="pantry-recipe" href="recipes/nikujaga/"><img src="assets/nikujaga.webp" alt="" loading="lazy"><div><strong>Nikujaga</strong><span>One saucepan · Mentsuyu broth</span></div></a></li>
+<li><a class="pantry-recipe" href="recipes/curry/"><img src="assets/curry.webp" alt="" loading="lazy"><div><strong>Japanese curry</strong><span>One saucepan · Mild curry</span></div></a></li>
+<li><a class="pantry-recipe" href="recipes/stew/"><img src="assets/stew.webp" alt="" loading="lazy"><div><strong>Cream stew</strong><span>One saucepan · Milk and butter</span></div></a></li>
+</ul></div></div></section>
+<section class="band" id="cuts"><div class="wrap section"><h2>Japanese knife cuts</h2>
+<p class="section-intro">See the knife in motion, from quarter-rounds for soup to a decorative cross on shiitake.</p>
+<div class="card-grid two">
+<a class="card visual-card" href="cuts/icho/"><img src="assets/cuts/icho.webp" alt="" loading="lazy"><span class="meta">Carrot or daikon</span><h3>Ginkgo-leaf cut</h3><p>Thin quarter-rounds that cook evenly in soup.</p></a>
+<a class="card visual-card" href="cuts/katsura/"><img src="assets/cuts/katsura.webp" alt="" loading="lazy"><span class="meta">Daikon</span><h3>Ribbon cut</h3><p>How cooks make thin daikon sheets, with a peeler option.</p></a>
+</div>
+<a class="button" href="cuts/">Explore all 12 knife cuts</a>
+<p class="bento-shopping"><a href="techniques/">Go deeper with dashi, skimming, and decorative cuts</a></p>
+</div></section>
+<section class="wrap section" id="bento">
+<div class="pantry-layout">
+<div><p class="eyebrow">Bento</p><h2>Lunchbox Mania</h2>
+<p>Octopus sausages, apple rabbits, and rice balls with little faces. Try one idea the next time you pack lunch.</p>
+<a class="button" href="bento/">Explore lunchbox ideas</a></div>
+<img class="pantry-img" src="assets/bento-lunch.webp" alt="Octopus sausages in a lunch box and apple rabbits in a separate container." loading="lazy">
+</div></section>
+</main>
+<footer class="wrap footer"><a href="/">koyamarium home</a><a href="/rights/">Rights &amp; reuse</a></footer>
+</body></html>
