@@ -262,3 +262,21 @@ nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
 @media (max-width: 600px) {
   .store-search-fields { grid-template-columns: 1fr; }
 }
+
+.cut-age-note h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
+.article .cut-step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style-position: inside;
+}
+.article .cut-step-grid li { margin: 0; }
+.article .cut-step-grid li::marker { font-weight: 700; color: var(--accent-deep); }
+.article .cut-step-grid figure { margin-top: .35rem; }
+.article .cut-step-grid img { aspect-ratio: 3 / 2; object-fit: contain; background: #f7edda; }
+.cut-step-grid figcaption { margin-top: .4rem; }
+.cut-step-grid figcaption p { margin-top: .3rem; }
+@media (max-width: 660px) {
+  .article .cut-step-grid { grid-template-columns: 1fr; }
+}
