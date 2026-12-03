@@ -102,3 +102,7 @@ The homepage category is now **教材・アプリ / Learning & apps**. Its desti
 ## App privacy policies (2026-12-01)
 
 Bilingual app privacy policies are published at `/sotairon-trip/privacy/` and `/hoshisitter/privacy/`, linked from each app introduction. Use `?lang=ja` or `?lang=en`; the default Japanese content is readable without JavaScript. They cover the current ad-free development builds (Sotairon Trip 0.1.3 and HoshiSitter 0.6.5), not a decision about advertising in the first release. Update the policy and store disclosures when data practices or SDKs change. `app-privacy.css` provides the shared policy layout and `features.js` handles the existing language controls. App code, private diagnostic logs and user save data are not included in these pages.
+
+## YouTube Shorts on app introductions (2026-12-03)
+
+`/hoshisitter/#shorts` and `/sotairon-trip/#shorts` feature the published 25-second Shorts, including the standard one-second silent koyamarium outro. Video IDs are `z53aPsUzJ0A` and `Dy01rTPAkcA` respectively. `youtube-shorts.js` upgrades local poster links to play buttons and creates a privacy-enhanced YouTube iframe only after a visitor activates one. The direct YouTube link and poster link work without JavaScript. Shared styling is in `youtube-shorts.css`; each page retains its own language switch and translates the preview copy and player title. The videos themselves remain Japanese. HoshiSitter’s existing 24-second local film stays available. Sotairon Trip identifies its demo data and AI-composed synthesized violin music.

@@ -1,0 +1,19 @@
+.shorts-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:clamp(32px,6vw,88px);align-items:center;width:min(1120px,calc(100% - 44px));margin:0 auto;padding:64px 0;border-top:1px solid var(--line,#ccd4c8);color:var(--ink,#20352f)}
+.feature-wrap>.shorts-section{width:100%}
+.shorts-copy{min-width:0;max-width:620px}
+.shorts-copy .shorts-kicker{font-size:14px;line-height:1.6;font-weight:600;letter-spacing:.1em;color:var(--green,var(--accent,#52745f));margin:0 0 18px}
+.shorts-copy h2{font-size:clamp(27px,3.5vw,40px);font-weight:500;line-height:1.6;letter-spacing:.01em;margin:0 0 22px;text-wrap:balance}
+.shorts-copy p{font-size:16px;line-height:1.9;margin:0 0 20px}
+.shorts-copy .shorts-note{font-size:14px;color:var(--quiet,var(--muted,#59685e))}
+.shorts-copy .shorts-link{display:inline-block;min-height:44px;padding:9px 0;text-decoration:underline;text-underline-offset:.25em;font-size:16px}
+.shorts-player{position:relative;width:100%;aspect-ratio:9/16;background:#111;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px #17291f16;isolation:isolate}
+.shorts-launch{position:relative;display:block;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#111;color:#fff;font:inherit;text-decoration:none}
+.shorts-launch img{display:block;width:100%;height:100%;object-fit:cover}
+.shorts-launch::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 32%,#0003 70%,#000a)}
+.shorts-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;color:#20352f;box-shadow:0 4px 24px #0005;z-index:1}
+.shorts-play svg{width:28px;height:28px;margin-left:4px;fill:currentColor}
+.shorts-launch-label{position:absolute;left:16px;right:16px;bottom:30px;text-align:center;font-size:16px;font-weight:600;line-height:1.6;z-index:1}
+.shorts-launch:hover .shorts-play{background:#e8ebdb}
+.shorts-launch:focus-visible{outline:4px solid #a46d28;outline-offset:-6px}
+.shorts-player iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:700px){.shorts-section{grid-template-columns:minmax(0,1fr);gap:28px;padding:48px 0}.shorts-player{width:min(100%,320px);justify-self:center}.shorts-copy h2{font-size:28px}.shorts-copy p{font-size:16px}}
