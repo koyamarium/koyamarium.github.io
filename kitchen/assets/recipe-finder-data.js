@@ -31,6 +31,19 @@ const kitchenRecipeData = {
         "鶏挽肉"
       ]
     },
+    "chicken-thigh": {
+      "name": "Boneless chicken thigh",
+      "terms": [
+        "Boneless, skinless chicken thigh",
+        "Boneless skinless chicken thighs",
+        "chicken thigh",
+        "chicken thighs",
+        "boneless chicken thighs",
+        "鶏もも肉",
+        "鶏もも",
+        "とりもも肉"
+      ]
+    },
     "pork": {
       "name": "Ground pork",
       "terms": [
@@ -59,7 +72,10 @@ const kitchenRecipeData = {
         "shaved beef",
         "thin sliced steak",
         "牛肉",
-        "牛薄切り肉"
+        "牛薄切り肉",
+        "shaved steak",
+        "beef shabu shabu",
+        "shabu shabu beef"
       ]
     },
     "cucumber": {
@@ -340,6 +356,39 @@ const kitchenRecipeData = {
         "ingredient": "cucumber",
         "note": "Add your cucumber for a three-color bowl."
       }
+    },
+    {
+      "title": "Chicken and egg rice bowl",
+      "label": "Oyakodon · One skillet · 1 serving",
+      "image": "oyakodon.webp",
+      "path": "recipes/oyakodon/",
+      "options": [
+        {
+          "requires": [
+            "rice",
+            "chicken-thigh",
+            "onion",
+            "egg",
+            "mentsuyu"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Beef and onion rice bowl",
+      "label": "Gyudon · One skillet · 1 serving",
+      "image": "gyudon.webp",
+      "path": "recipes/gyudon/",
+      "options": [
+        {
+          "requires": [
+            "rice",
+            "beef",
+            "onion",
+            "mentsuyu"
+          ]
+        }
+      ]
     },
     {
       "title": "Beef and onion in tomato gravy",
