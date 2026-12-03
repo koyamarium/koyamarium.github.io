@@ -6,10 +6,10 @@
     scienceRead: 'Explore the science sources', scienceReferences: 'Science & sources',
 
     otherPreviews: 'Also in the making', appsDirectory: 'Apps', privacyPolicy: 'Privacy policy',
-    skip: 'Skip to content', navGrow: 'Raise a world', navSeasons: 'Make seasons', navStory: 'Our story', navFilm: 'Watch the film',
+    skip: 'Skip to content', navGrow: 'Raise a world', navSeasons: 'Make seasons', navStory: 'Our story', navFilm: 'Watch the Short',
     eyebrow: 'A little universe, growing on your iPhone.', heroLine1: 'In your universe,', heroLine2: 'the very first life.',
     heroDescription: 'A little planet, with a name you chose.\nBring it water. Drop by now and then.\nOne day, life may begin in its ocean.',
-    watch: 'A 24-second glimpse', how: 'How does it work?', development: 'In development · Free iPhone app planned · Date TBA', released: 'Available for iPhone', download: 'Download on the App Store',
+    watch: 'A 25-second glimpse', how: 'How does it work?', development: 'In development · Free iPhone app planned · Date TBA', released: 'Available for iPhone', download: 'Download on the App Store',
     heroNote: 'Your first Earth takes ten real days.\nEven without care, its first life will arrive.', heroCaption: 'Growing a world of my own.', screenNote: 'Actual development screenshot', promise: 'A little care becomes a world’s history.',
     growLabel: '01 / YOUR VERY FIRST WORLD', growTitle: 'Every time you return,\na little more to discover.',
     growDescription: 'Give your newborn world a name.\nVolcanic gases become an atmosphere. Rain makes an ocean.\nYour world keeps growing while you are away.',
@@ -33,9 +33,6 @@
     habitable: 'Too near or too far from its star, an ocean cannot last.\nAt the right distance, a little care can make a difference.',
     worldsNote: 'Fish, forests, dinosaurs and ice ages await in later chapters. Keep your world’s memories in its diary and album.',
     formationCaption: 'Where shall your world begin?', winterCaption: 'This world’s winter. This world’s life.',
-    filmLabel: 'A LITTLE LOOK INTO OUR UNIVERSE', filmTitle: 'A little universe in 24 seconds.',
-    filmDescription: 'Rain falls. An ocean forms. One day, life begins.\nTake a little look at a world in the making.',
-    filmNote: 'Recorded from the Japanese interface of the app in development. The ten-day journey is shortened using test settings. 24 seconds, with original music. Sound plays only when you press play.', videoFallback: 'Open the video file',
     storyLabel: 'AN IDEA FROM UNDER THE COVERS.', storyTitle: 'What if our universe\nwere on someone’s desk?',
     storyDescription: 'As a child dreaming of becoming an astronomer, I wondered:\nperhaps our universe is a model someone is playing with.\n\nThat thought became a game about raising a little planet.\nNow, a universe of your own can fit in your hand.', author: 'Created by Hiroshi Koyama',
     faqTitle: 'Before you welcome a world.', faq1: 'Does the app need to stay open?', answer1: 'No. Time spent away is reflected when you return. Your first Earth welcomes life after ten real days, even without care.',
@@ -49,8 +46,8 @@
     shareTags: '#HoshiSitter #PlanetGame #Space #IndieGame',
     shareDraft: 'Preview: read and copy the captions. Social sites are not opened yet.',
     shareClose: 'Close', shareCaption: 'Caption & hashtags', shareCopy: 'Copy caption',
-    shareVideo: 'Save the 24-second film', sharePoster: 'Save the poster',
-    shareMediaNote: 'Select the saved media in your post and paste the caption. The development film shortens ten days of growth.',
+    shareVideo: 'Watch the introduction on YouTube', sharePoster: 'Save the poster',
+    shareMediaNote: 'Save the poster, select it in your post and paste the caption. Watch the video on YouTube.',
     shareReview: 'Review the content and publish the post yourself.'
   });
   const japanese = Object.fromEntries([...document.querySelectorAll('[data-i18n]')].map(el => [el.dataset.i18n, el.innerHTML]));
@@ -94,7 +91,7 @@
     caption.value = `${text}${status}\n${publicUrl}\n${tags}`;
     document.querySelector('#share-dialog-title').textContent = language === 'ja' ? `${name}で紹介する` : `Share on ${name}`;
     const note = selectedPlatform === 'instagram'
-      ? (language === 'ja' ? '宣伝文をコピーし、下の動画や画像を保存してInstagramに投稿できます。本文と素材は自動では渡されません。' : 'Copy the caption and save the media below for your Instagram post. They are not attached automatically.')
+      ? (language === 'ja' ? '宣伝文をコピーし、下の画像を保存してInstagramに投稿できます。本文と画像は自動では渡されません。' : 'Copy the caption and save the poster below for your Instagram post. They are not attached automatically.')
       : selectedPlatform === 'facebook'
         ? (language === 'ja' ? 'Facebookには紹介ページのリンクを渡します。宣伝文・ハッシュタグはコピーして貼り付けてください。' : 'Facebook receives the page link. Copy and paste the caption and hashtags yourself.')
         : (language === 'ja' ? '宣伝文とハッシュタグを入れた投稿画面を開きます。' : 'Open a composer with the caption and hashtags.');
@@ -163,8 +160,6 @@
       }
     });
     document.querySelectorAll('[data-image-ja][data-image-en]').forEach(image => { image.src = image.dataset[language === 'en' ? 'imageEn' : 'imageJa']; });
-    const video = document.querySelector('#teaser');
-    video.poster = video.dataset[language === 'en' ? 'posterEn' : 'posterJa'];
     document.querySelectorAll('[data-alt]').forEach(el => { el.alt = alt[el.dataset.alt][language === 'ja' ? 0 : 1]; });
     const button = document.querySelector('#language');
     button.textContent = language === 'ja' ? 'EN' : '日本語';
@@ -173,7 +168,6 @@
     document.querySelector('nav').setAttribute('aria-label', language === 'ja' ? 'ページ内メニュー' : 'On this page');
     document.querySelector('.presets').setAttribute('aria-label', language === 'ja' ? '季節の例' : 'Season examples');
     document.querySelector('#orbit-svg-title').textContent = language === 'ja' ? '恒星を焦点にした楕円軌道と、傾いた惑星の地軸の模式図' : 'Schematic of an orbit with the star at a focus, and a planet’s tilted axis';
-    document.querySelector('#teaser').setAttribute('aria-label', language === 'ja' ? 'ほしったーの24秒の紹介動画' : 'A 24-second introduction to HoshiSitter');
     document.querySelector('meta[name="description"]').content = language === 'ja' ? 'iPhone向け惑星育成ゲーム「ほしったー」。無料配信予定。水と大気を届け、小さな星に最初の生命を。開発中。' : 'HoshiSitter: a planet-raising game for iPhone. A free release is planned. Bring water and air, and welcome the first life. In development.';
     document.title = language === 'ja' ? 'ほしったー — あなたの宇宙に、最初のいのちを。' : 'HoshiSitter — The very first life in your universe.';
     if (appStoreUrl) {
