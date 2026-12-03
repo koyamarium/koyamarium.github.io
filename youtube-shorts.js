@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const players = [...document.querySelectorAll('[data-youtube-short]')];
-  const language = () => document.documentElement.lang === 'en' ? 'en' : 'ja';
+  const language = () => document.documentElement.lang.toLowerCase().split('-')[0] === 'en' ? 'en' : 'ja';
   const title = player => player.dataset[language() === 'en' ? 'titleEn' : 'titleJa'];
 
   function translate() {
