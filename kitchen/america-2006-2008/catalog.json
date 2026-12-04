@@ -1,0 +1,640 @@
+{
+  "photographer": "Hiroshi Koyama",
+  "photos": [
+    {
+      "slug": "first-kitchen",
+      "title": {
+        "ja": "最初の台所",
+        "en": "The first kitchen"
+      },
+      "alt": {
+        "ja": "木の扉の収納、流し、冷蔵庫とコンロのある台所。",
+        "en": "A kitchen with wooden cabinets, a sink, a refrigerator, and a stove."
+      },
+      "chapter": "beginning",
+      "date": "2006-09-20",
+      "camera": "GR Digital",
+      "image": "images/first-kitchen.jpg",
+      "thumbnail": "images/first-kitchen-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.025,
+      "focal_length_mm": 5.9,
+      "height": 1200,
+      "iso": 400,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1600
+    },
+    {
+      "slug": "first-curry",
+      "title": {
+        "ja": "カレーから始まる",
+        "en": "Starting with curry"
+      },
+      "alt": {
+        "ja": "白いご飯にかけた、じゃがいも入りのカレー。",
+        "en": "Potato curry spooned over white rice."
+      },
+      "chapter": "beginning",
+      "date": "2006-09-24",
+      "camera": "GR Digital",
+      "image": "images/first-curry.jpg",
+      "thumbnail": "images/first-curry-640.jpg",
+      "recipe": "curry",
+      "aperture": 2.4,
+      "exposure_seconds": 0.01,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "rice-and-miso",
+      "title": {
+        "ja": "ライス・納豆・味噌汁",
+        "en": "Rice, natto, and miso soup"
+      },
+      "alt": {
+        "ja": "ライス、納豆、味噌汁を並べた食卓。",
+        "en": "Rice, natto, and miso soup arranged on the table."
+      },
+      "chapter": "beginning",
+      "date": "2006-10-01",
+      "camera": "GR Digital",
+      "image": "images/rice-and-miso.jpg",
+      "thumbnail": "images/rice-and-miso-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.02,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "everyday-table",
+      "title": {
+        "ja": "いつもの食卓",
+        "en": "An everyday dinner"
+      },
+      "alt": {
+        "ja": "麻婆茄子、ご飯、味噌汁を縞のランチョンマットに並べた食卓。",
+        "en": "Mapo eggplant, rice, and miso soup on a striped placemat."
+      },
+      "chapter": "hero",
+      "date": "2007-07-02",
+      "camera": "GR Digital",
+      "image": "images/everyday-table.jpg",
+      "thumbnail": "images/everyday-table-640.jpg",
+      "recipe": null,
+      "aperture": 5.6,
+      "exposure_seconds": 0.03333333333333333,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 125,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "comment": {
+        "ja": "主菜は麻婆茄子。",
+        "en": "The main dish is mapo eggplant."
+      },
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "egg-noodles",
+      "title": {
+        "ja": "たぬきうどん",
+        "en": "Tanuki udon"
+      },
+      "alt": {
+        "ja": "天かすと卵をのせたたぬきうどん。",
+        "en": "Tanuki udon topped with tempura crumbs and an egg."
+      },
+      "chapter": "everyday",
+      "date": "2007-05-07",
+      "camera": "GR Digital",
+      "image": "images/egg-noodles.jpg",
+      "thumbnail": "images/egg-noodles-640.jpg",
+      "recipe": null,
+      "aperture": 5.6,
+      "exposure_seconds": 0.03333333333333333,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "inari-sushi",
+      "title": {
+        "ja": "いなり寿司",
+        "en": "Inari sushi"
+      },
+      "alt": {
+        "ja": "皿に並べたいなり寿司。",
+        "en": "Inari sushi arranged on a plate."
+      },
+      "chapter": "everyday",
+      "date": "2007-06-11",
+      "camera": "GR Digital",
+      "image": "images/inari-sushi.jpg",
+      "thumbnail": "images/inari-sushi-640.jpg",
+      "recipe": null,
+      "aperture": 2.8,
+      "exposure_seconds": 0.008,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 1600,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "savory-toast",
+      "title": {
+        "ja": "野菜炒め",
+        "en": "Stir-fried vegetables"
+      },
+      "alt": {
+        "ja": "皿に盛りつけた野菜炒め。",
+        "en": "Stir-fried vegetables served on a plate."
+      },
+      "chapter": "everyday",
+      "date": "2007-06-18",
+      "camera": "GR Digital",
+      "image": "images/savory-toast.jpg",
+      "thumbnail": "images/savory-toast-640.jpg",
+      "recipe": null,
+      "aperture": 5.6,
+      "exposure_seconds": 0.03333333333333333,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 125,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "pasta-dinner",
+      "title": {
+        "ja": "焼きそば",
+        "en": "Yakisoba (Japanese-style chow mein)"
+      },
+      "alt": {
+        "ja": "青のりと紅しょうがを添えた焼きそばの皿。",
+        "en": "Yakisoba (Japanese-style chow mein) with aonori seaweed and red pickled ginger."
+      },
+      "chapter": "everyday",
+      "date": "2007-07-03",
+      "camera": "GR Digital",
+      "image": "images/pasta-dinner.jpg",
+      "thumbnail": "images/pasta-dinner-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.03333333333333333,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 125,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "comment": {
+        "ja": "青のりと紅しょうがを添えた焼きそば。",
+        "en": "Japanese-style chow mein with aonori seaweed and red pickled ginger."
+      },
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "packed-lunch",
+      "title": {
+        "ja": "梅干しをのせたお弁当",
+        "en": "A packed lunch"
+      },
+      "alt": {
+        "ja": "梅干しをのせたご飯、ソーセージ、野菜入りの弁当。",
+        "en": "A lunchbox with rice, an umeboshi plum, sausages, and vegetables."
+      },
+      "chapter": "everyday",
+      "date": "2007-07-20",
+      "camera": "GR Digital",
+      "image": "images/packed-lunch.jpg",
+      "thumbnail": "images/packed-lunch-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.03333333333333333,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 183,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "eggs-and-rice",
+      "title": {
+        "ja": "目玉焼き・ご飯・きんぴらごぼう",
+        "en": "Fried egg, rice, and kinpira gobo"
+      },
+      "alt": {
+        "ja": "目玉焼き、ご飯、きんぴらごぼうを並べた食卓。",
+        "en": "A meal of fried egg, rice, and kinpira gobo (stir-fried burdock root)."
+      },
+      "chapter": "everyday",
+      "date": "2007-07-21",
+      "camera": "GR Digital",
+      "image": "images/eggs-and-rice.jpg",
+      "thumbnail": "images/eggs-and-rice-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.025,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "simmered-vegetables",
+      "title": {
+        "ja": "大根と油揚げの煮物",
+        "en": "Simmered daikon and aburaage"
+      },
+      "alt": {
+        "ja": "器に盛った大根と油揚げの煮物。",
+        "en": "Simmered daikon radish and aburaage (thin fried tofu) in a bowl."
+      },
+      "chapter": "everyday",
+      "date": "2007-07-23",
+      "camera": "GR Digital",
+      "image": "images/simmered-vegetables.jpg",
+      "thumbnail": "images/simmered-vegetables-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.025,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "tofu-and-scallions",
+      "title": {
+        "ja": "冷奴",
+        "en": "Hiyayakko (chilled tofu)"
+      },
+      "alt": {
+        "ja": "ねぎと調味料をのせた冷奴。",
+        "en": "Hiyayakko (chilled tofu) topped with scallions and seasoning."
+      },
+      "chapter": "familiar",
+      "date": "2007-10-06",
+      "camera": "GR Digital",
+      "image": "images/tofu-and-scallions.jpg",
+      "thumbnail": "images/tofu-and-scallions-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.016666666666666666,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "tomato-pasta",
+      "title": {
+        "ja": "トマトソースのパスタ",
+        "en": "Tomato pasta"
+      },
+      "alt": {
+        "ja": "白い皿に盛ったトマトソースのパスタ。",
+        "en": "Tomato-sauce pasta on a white plate."
+      },
+      "chapter": "familiar",
+      "date": "2007-10-15",
+      "camera": "GR Digital",
+      "image": "images/tomato-pasta.jpg",
+      "thumbnail": "images/tomato-pasta-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.02,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "noodles-and-toppings",
+      "title": {
+        "ja": "なめこおろしそば",
+        "en": "Soba noodles with mushrooms and grated radish"
+      },
+      "alt": {
+        "ja": "なめこと大根おろしをのせた、なめこおろしそば。",
+        "en": "Soba noodles topped with nameko mushrooms and grated daikon radish."
+      },
+      "chapter": "familiar",
+      "date": "2007-11-29",
+      "camera": "GR Digital",
+      "image": "images/noodles-and-toppings.jpg",
+      "thumbnail": "images/noodles-and-toppings-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.05,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "comment": {
+        "ja": "なめこと大根おろしをのせたそば。",
+        "en": "Nameko oroshi soba: soba noodles with nameko mushrooms and grated daikon radish."
+      },
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "braised-pork",
+      "title": {
+        "ja": "豚の角煮",
+        "en": "Kakuni (Japanese braised pork belly)"
+      },
+      "alt": {
+        "ja": "黒い器に盛りつけた豚の角煮。",
+        "en": "Kakuni, Japanese braised pork belly, served in a black bowl."
+      },
+      "chapter": "familiar",
+      "date": "2008-01-22",
+      "camera": "GR Digital",
+      "image": "images/braised-pork.jpg",
+      "thumbnail": "images/braised-pork-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.025,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "okonomiyaki",
+      "title": {
+        "ja": "焼きそば",
+        "en": "Yakisoba (Japanese-style chow mein)"
+      },
+      "alt": {
+        "ja": "皿に盛りつけた焼きそば。",
+        "en": "A plate of yakisoba (Japanese-style chow mein)."
+      },
+      "chapter": "familiar",
+      "date": "2008-03-21",
+      "camera": "GR Digital",
+      "image": "images/okonomiyaki.jpg",
+      "thumbnail": "images/okonomiyaki-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.016666666666666666,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 200,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "hijiki-and-beans",
+      "title": {
+        "ja": "ひじきと豆の煮物",
+        "en": "Hijiki and beans"
+      },
+      "alt": {
+        "ja": "ひじき、豆、野菜を煮たおかず。",
+        "en": "A side dish of simmered hijiki, beans, and vegetables."
+      },
+      "chapter": "familiar",
+      "date": "2008-04-12",
+      "camera": "GR Digital",
+      "image": "images/hijiki-and-beans.jpg",
+      "thumbnail": "images/hijiki-and-beans-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.05,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "karaage",
+      "title": {
+        "ja": "チキンからあげ",
+        "en": "Chicken karaage"
+      },
+      "alt": {
+        "ja": "チキンからあげと、付け合わせの野菜。",
+        "en": "Chicken karaage (Japanese-style fried chicken) with vegetables on the side."
+      },
+      "chapter": "more",
+      "date": "2008-05-27",
+      "camera": "GR Digital",
+      "image": "images/karaage.jpg",
+      "thumbnail": "images/karaage-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.05,
+      "focal_length_mm": 5.9,
+      "height": 480,
+      "iso": 400,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 640,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "cutlets-and-cabbage",
+      "title": {
+        "ja": "とんかつ",
+        "en": "Tonkatsu (deep-fried pork cutlet)"
+      },
+      "alt": {
+        "ja": "とんかつに千切りキャベツ、ご飯、汁物を添えた食卓。",
+        "en": "Tonkatsu, a breaded deep-fried pork cutlet, with shredded cabbage, rice, and soup."
+      },
+      "chapter": "more",
+      "date": "2008-05-31",
+      "camera": "GR Digital",
+      "image": "images/cutlets-and-cabbage.jpg",
+      "thumbnail": "images/cutlets-and-cabbage-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.06666666666666667,
+      "focal_length_mm": 5.9,
+      "height": 480,
+      "iso": 400,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 640,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "hamburg-steak",
+      "title": {
+        "ja": "ハンバーグの一皿",
+        "en": "Hamburg steak"
+      },
+      "alt": {
+        "ja": "ハンバーグに野菜とサラダを添えた一皿。",
+        "en": "Hamburg steaks with vegetables and a side salad."
+      },
+      "chapter": "more",
+      "date": "2008-06-01",
+      "camera": "GR Digital",
+      "image": "images/hamburg-steak.jpg",
+      "thumbnail": "images/hamburg-steak-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.05,
+      "focal_length_mm": 5.9,
+      "height": 480,
+      "iso": 400,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 640,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "katsudon",
+      "title": {
+        "ja": "卵でとじたカツ丼",
+        "en": "Katsudon"
+      },
+      "alt": {
+        "ja": "卵でとじたカツをご飯にのせた丼。",
+        "en": "A rice bowl topped with cutlet simmered with egg."
+      },
+      "chapter": "more",
+      "date": "2008-06-21",
+      "camera": "GR Digital",
+      "image": "images/katsudon.jpg",
+      "thumbnail": "images/katsudon-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.05,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 351,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "omurice",
+      "title": {
+        "ja": "うなたま丼",
+        "en": "Unatama don (eel and egg rice bowl)"
+      },
+      "alt": {
+        "ja": "うなぎと卵をご飯にのせた、うなたま丼と副菜。",
+        "en": "Unatama don, a rice bowl topped with eel and egg, served with side dishes."
+      },
+      "chapter": "more",
+      "date": "2008-06-28",
+      "camera": "GR Digital",
+      "image": "images/omurice.jpg",
+      "thumbnail": "images/omurice-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.16666666666666666,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 351,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "waffles",
+      "title": {
+        "ja": "ワッフル",
+        "en": "Waffles"
+      },
+      "alt": {
+        "ja": "ワッフルにクリームと赤い果物をのせた一皿。",
+        "en": "Waffles topped with cream and red fruit."
+      },
+      "chapter": "more",
+      "date": "2008-09-21",
+      "camera": "GR Digital",
+      "image": "images/waffles.jpg",
+      "thumbnail": "images/waffles-640.jpg",
+      "recipe": null,
+      "aperture": 2.8,
+      "exposure_seconds": 0.008,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "red-pot",
+      "title": {
+        "ja": "乾麺うどんを茹でる",
+        "en": "Boiling dried udon noodles"
+      },
+      "alt": {
+        "ja": "赤い両手鍋で乾麺のうどんを茹でているところ。",
+        "en": "Dried udon noodles boiling in a red pot."
+      },
+      "chapter": "more",
+      "date": "2008-11-23",
+      "camera": "GR Digital",
+      "image": "images/red-pot.jpg",
+      "thumbnail": "images/red-pot-640.jpg",
+      "recipe": null,
+      "aperture": 2.4,
+      "exposure_seconds": 0.025,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 336,
+      "thumbnail_height": 480,
+      "thumbnail_width": 640,
+      "width": 1280,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    }
+  ]
+}

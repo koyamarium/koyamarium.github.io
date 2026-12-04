@@ -1,0 +1,308 @@
+{
+  "photographer": "Hiroshi Koyama",
+  "title": {
+    "ja": "UMDの春",
+    "en": "Spring at UMD"
+  },
+  "photos": [
+    {
+      "slug": "chapel-and-blossoms",
+      "date": "2007-03-29",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "桜越しのチャペル",
+        "en": "The chapel through blossoms"
+      },
+      "alt": {
+        "ja": "桜の花の向こうに見える、白い尖塔と青空。",
+        "en": "A white chapel spire and blue sky beyond flowering branches."
+      },
+      "chapter": "campus",
+      "image": "images/chapel-and-blossoms.jpg",
+      "thumbnail": "images/chapel-and-blossoms-640.jpg",
+      "aperture": 5.6,
+      "exposure_seconds": 0.000625,
+      "focal_length_mm": 180,
+      "height": 1046,
+      "iso": 200,
+      "thumbnail_height": 425,
+      "thumbnail_width": 640,
+      "width": 1576
+    },
+    {
+      "slug": "clock-tower",
+      "date": "2007-03-29",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "時計台と桜",
+        "en": "Cherry blossoms and the clock tower"
+      },
+      "alt": {
+        "ja": "青空の下、白い時計台の前に広がる桜の花。",
+        "en": "Cherry blossoms spreading in front of a white clock tower under blue skies."
+      },
+      "chapter": "campus",
+      "image": "../journeys-and-discoveries/images/p47.jpg",
+      "thumbnail": "../journeys-and-discoveries/images/p47-800.jpg",
+      "width": 1576,
+      "height": 1046,
+      "exposure_seconds": 0.001,
+      "aperture": 5.6,
+      "iso": 200,
+      "focal_length_mm": 70,
+      "thumbnail_width": 800
+    },
+    {
+      "slug": "brick-and-blossoms",
+      "date": "2007-03-30",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "レンガの校舎と春の枝",
+        "en": "Brickwork and spring branches"
+      },
+      "alt": {
+        "ja": "赤いレンガの建物の前に広がる、白い桜の枝。",
+        "en": "White blossoms spreading in front of a red-brick campus building."
+      },
+      "chapter": "campus",
+      "image": "images/brick-and-blossoms.jpg",
+      "thumbnail": "images/brick-and-blossoms-640.jpg",
+      "aperture": 8,
+      "exposure_seconds": 0.002,
+      "focal_length_mm": 18,
+      "height": 1576,
+      "iso": 200,
+      "thumbnail_height": 640,
+      "thumbnail_width": 425,
+      "width": 1047
+    },
+    {
+      "slug": "arched-window",
+      "date": "2007-03-30",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "花越しのアーチ窓",
+        "en": "An arched window through blossoms"
+      },
+      "alt": {
+        "ja": "咲いた花の枝越しに見える、白いアーチ窓。",
+        "en": "A white arched window framed by flowering branches."
+      },
+      "chapter": "campus",
+      "image": "images/arched-window.jpg",
+      "thumbnail": "images/arched-window-640.jpg",
+      "aperture": 5.6,
+      "exposure_seconds": 0.003125,
+      "focal_length_mm": 200,
+      "height": 1576,
+      "iso": 200,
+      "thumbnail_height": 640,
+      "thumbnail_width": 425,
+      "width": 1047
+    },
+    {
+      "slug": "spring-curtain",
+      "date": "2007-03-29",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "春のカーテン",
+        "en": "A curtain of blossoms"
+      },
+      "alt": {
+        "ja": "白い花の枝が垂れ、奥に建物の窓が見える。",
+        "en": "Hanging branches of white blossoms with building windows behind."
+      },
+      "chapter": "blossoms",
+      "image": "images/spring-curtain.jpg",
+      "thumbnail": "images/spring-curtain-640.jpg",
+      "aperture": 5.6,
+      "exposure_seconds": 0.001,
+      "focal_length_mm": 70,
+      "height": 1046,
+      "iso": 200,
+      "thumbnail_height": 425,
+      "thumbnail_width": 640,
+      "width": 1576
+    },
+    {
+      "slug": "blossoms-blue",
+      "date": "2007-03-29",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "青空に咲く",
+        "en": "Blossoms against blue"
+      },
+      "alt": {
+        "ja": "青空に広がる桜の花と枝。",
+        "en": "Cherry blossoms and branches against a clear blue sky."
+      },
+      "chapter": "blossoms",
+      "image": "images/blossoms-blue.jpg",
+      "thumbnail": "images/blossoms-blue-640.jpg",
+      "aperture": 5.6,
+      "exposure_seconds": 0.0005,
+      "focal_length_mm": 70,
+      "height": 1046,
+      "iso": 200,
+      "thumbnail_height": 425,
+      "thumbnail_width": 640,
+      "width": 1576
+    },
+    {
+      "slug": "weeping-branches",
+      "date": "2007-03-29",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "しだれる花の枝",
+        "en": "Weeping branches"
+      },
+      "alt": {
+        "ja": "幹のまわりに降り注ぐように伸びる白い花の枝。",
+        "en": "White flowering branches falling around a tree trunk."
+      },
+      "chapter": "blossoms",
+      "image": "images/weeping-branches.jpg",
+      "thumbnail": "images/weeping-branches-640.jpg",
+      "aperture": 5.6,
+      "exposure_seconds": 0.002,
+      "focal_length_mm": 70,
+      "height": 1046,
+      "iso": 200,
+      "thumbnail_height": 425,
+      "thumbnail_width": 640,
+      "width": 1576
+    },
+    {
+      "slug": "spire-in-spring",
+      "date": "2007-04-03",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "春の尖塔",
+        "en": "A spire in spring"
+      },
+      "alt": {
+        "ja": "桜の枝の向こうに伸びるチャペルの尖塔。",
+        "en": "The chapel spire rising beyond cherry blossom branches."
+      },
+      "chapter": "blossoms",
+      "image": "images/spire-in-spring.jpg",
+      "thumbnail": "images/spire-in-spring-640.jpg",
+      "aperture": 13,
+      "exposure_seconds": 0.004,
+      "focal_length_mm": 130,
+      "height": 1576,
+      "iso": 200,
+      "thumbnail_height": 640,
+      "thumbnail_width": 425,
+      "width": 1047
+    },
+    {
+      "slug": "small-blue-flowers",
+      "date": "2007-03-29",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "足元の青い花",
+        "en": "Small blue flowers"
+      },
+      "alt": {
+        "ja": "草地に点々と咲いた、小さな青い花。",
+        "en": "Tiny blue flowers scattered across the grass."
+      },
+      "chapter": "life",
+      "image": "images/small-blue-flowers.jpg",
+      "thumbnail": "images/small-blue-flowers-640.jpg",
+      "aperture": 5.6,
+      "exposure_seconds": 0.001,
+      "focal_length_mm": 180,
+      "height": 1046,
+      "iso": 200,
+      "thumbnail_height": 425,
+      "thumbnail_width": 640,
+      "width": 1576
+    },
+    {
+      "slug": "bird-in-branches",
+      "date": "2007-03-30",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "枝のあいだの鳥",
+        "en": "A bird among the branches"
+      },
+      "alt": {
+        "ja": "木の枝にとまった黒い鳥。",
+        "en": "A dark bird perched among tree branches."
+      },
+      "chapter": "life",
+      "image": "images/bird-in-branches.jpg",
+      "thumbnail": "images/bird-in-branches-640.jpg",
+      "aperture": 5.6,
+      "exposure_seconds": 0.004,
+      "focal_length_mm": 200,
+      "height": 1409,
+      "iso": 200,
+      "thumbnail_height": 640,
+      "thumbnail_width": 425,
+      "width": 936
+    },
+    {
+      "slug": "m-and-blossoms",
+      "date": "2007-04-03",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "花の向こうのM",
+        "en": "An M beyond the blossoms"
+      },
+      "alt": {
+        "ja": "満開の木の向こうに見える、黄色いMの花壇。",
+        "en": "A yellow M-shaped flowerbed beyond a flowering tree."
+      },
+      "chapter": "life",
+      "image": "images/m-and-blossoms.jpg",
+      "thumbnail": "images/m-and-blossoms-640.jpg",
+      "aperture": 4,
+      "exposure_seconds": 0.000625,
+      "focal_length_mm": 125,
+      "height": 1576,
+      "iso": 200,
+      "thumbnail_height": 640,
+      "thumbnail_width": 425,
+      "width": 1047
+    },
+    {
+      "slug": "campus-squirrel",
+      "date": "2007-04-03",
+      "camera": "NIKON D2X",
+      "place": "University of Maryland, College Park",
+      "title": {
+        "ja": "小さな通行人",
+        "en": "A small passerby"
+      },
+      "alt": {
+        "ja": "塀の縁に立ち止まった、キャンパスのリス。",
+        "en": "A campus squirrel pausing on the edge of a low wall."
+      },
+      "chapter": "life",
+      "image": "images/campus-squirrel.jpg",
+      "thumbnail": "images/campus-squirrel-640.jpg",
+      "aperture": 2.8,
+      "exposure_seconds": 0.0004,
+      "focal_length_mm": 200,
+      "height": 1576,
+      "iso": 200,
+      "thumbnail_height": 640,
+      "thumbnail_width": 425,
+      "width": 1047
+    }
+  ]
+}

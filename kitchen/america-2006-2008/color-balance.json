@@ -1,0 +1,120 @@
+{
+  "method": "Per-photo sRGB display white balance. Original JPEG pixels and composition are unchanged.",
+  "photos": {
+    "first-curry": [
+      1.24,
+      1.08,
+      1.34
+    ],
+    "rice-and-miso": [
+      1.35,
+      1.23,
+      1.5
+    ],
+    "everyday-table": [
+      1,
+      1,
+      1.02
+    ],
+    "egg-noodles": [
+      1,
+      1,
+      1
+    ],
+    "inari-sushi": [
+      1.22,
+      1.16,
+      1.43
+    ],
+    "savory-toast": [
+      0.99,
+      1,
+      1.035
+    ],
+    "pasta-dinner": [
+      1,
+      1,
+      1.02
+    ],
+    "packed-lunch": [
+      0.98,
+      1.01,
+      1.035
+    ],
+    "eggs-and-rice": [
+      1.1,
+      1.08,
+      1.46
+    ],
+    "simmered-vegetables": [
+      1.18,
+      1.12,
+      1.47
+    ],
+    "tofu-and-scallions": [
+      1,
+      1,
+      1.02
+    ],
+    "tomato-pasta": [
+      1.09,
+      1.07,
+      1.29
+    ],
+    "noodles-and-toppings": [
+      1,
+      1,
+      1.02
+    ],
+    "braised-pork": [
+      1.1,
+      1.1,
+      1.47
+    ],
+    "okonomiyaki": [
+      1.06,
+      1.05,
+      0.98
+    ],
+    "hijiki-and-beans": [
+      1.24,
+      1.15,
+      1.48
+    ],
+    "karaage": [
+      0.98,
+      1.04,
+      1.25
+    ],
+    "cutlets-and-cabbage": [
+      1.08,
+      1.04,
+      1.3
+    ],
+    "hamburg-steak": [
+      1.25,
+      1.2,
+      1.5
+    ],
+    "katsudon": [
+      1.04,
+      1.02,
+      0.98
+    ],
+    "omurice": [
+      0.98,
+      1.03,
+      1.18
+    ],
+    "waffles": [
+      1.19,
+      1.08,
+      0.99
+    ],
+    "red-pot": [
+      1.02,
+      1.07,
+      0.97
+    ]
+  }
+}

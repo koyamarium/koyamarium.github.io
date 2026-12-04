@@ -1,5 +1,5 @@
 (() => {
-  const copy={ja:{title:'アメリカの風景 | 写真 — 小山 洋',description:'小山 洋の写真。2007–2008年にアメリカで撮影した街角、建物、フロリダの海辺。'},en:{title:'American scenes | Photographs — Hiroshi Koyama',description:'Photographs by Hiroshi Koyama: streets, architecture and the Florida coast, photographed in America in 2007–2008.'}};
+  const copy={ja:{title:'アメリカの風景 | 写真 — 小山 洋',description:'小山 洋の写真。2006–2008年にアメリカで撮影した街角、建物、フロリダの海辺、台所と日々の食卓。'},en:{title:'American scenes | Photographs — Hiroshi Koyama',description:'Photographs by Hiroshi Koyama: streets, architecture, the Florida coast, a kitchen and everyday meals, photographed in America in 2006–2008.'}};
   let lang='ja';
   const links=[...document.querySelectorAll('[data-view]')];
   const viewer=document.querySelector('#viewer');

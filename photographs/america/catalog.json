@@ -161,6 +161,142 @@
         "en": "Blue water and the shoreline beyond grasses on the dunes."
       },
       "display_adjustment": "None"
+    },
+    {
+      "slug": "first-kitchen",
+      "title": {
+        "ja": "最初の台所",
+        "en": "The first kitchen"
+      },
+      "alt": {
+        "ja": "木の扉の収納、流し、冷蔵庫とコンロのある台所。",
+        "en": "A kitchen with wooden cabinets, a sink, a refrigerator, and a stove."
+      },
+      "date": "2006-09-20",
+      "camera": "GR Digital",
+      "image": "../../kitchen/america-2006-2008/images/first-kitchen.jpg",
+      "aperture": 2.4,
+      "exposure_seconds": 0.025,
+      "focal_length_mm": 5.9,
+      "height": 1200,
+      "iso": 400,
+      "width": 1600,
+      "place": "United States",
+      "display_adjustment": "None"
+    },
+    {
+      "slug": "first-curry",
+      "title": {
+        "ja": "カレーから始まる",
+        "en": "Starting with curry"
+      },
+      "alt": {
+        "ja": "白いご飯にかけた、じゃがいも入りのカレー。",
+        "en": "Potato curry spooned over white rice."
+      },
+      "date": "2006-09-24",
+      "camera": "GR Digital",
+      "image": "../../kitchen/america-2006-2008/images/first-curry.jpg",
+      "aperture": 2.4,
+      "exposure_seconds": 0.01,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 800,
+      "width": 1280,
+      "place": "United States",
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "everyday-table",
+      "title": {
+        "ja": "いつもの食卓",
+        "en": "An everyday dinner"
+      },
+      "alt": {
+        "ja": "麻婆茄子、ご飯、味噌汁を縞のランチョンマットに並べた食卓。",
+        "en": "Mapo eggplant, rice, and miso soup on a striped placemat."
+      },
+      "date": "2007-07-02",
+      "camera": "GR Digital",
+      "image": "../../kitchen/america-2006-2008/images/everyday-table.jpg",
+      "aperture": 5.6,
+      "exposure_seconds": 0.03333333333333333,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 125,
+      "width": 1280,
+      "place": "United States",
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged.",
+      "comment": {
+        "ja": "主菜は麻婆茄子。",
+        "en": "The main dish is mapo eggplant."
+      }
+    },
+    {
+      "slug": "packed-lunch",
+      "title": {
+        "ja": "梅干しをのせたお弁当",
+        "en": "A packed lunch"
+      },
+      "alt": {
+        "ja": "梅干しをのせたご飯、ソーセージ、野菜入りの弁当。",
+        "en": "A lunchbox with rice, an umeboshi plum, sausages, and vegetables."
+      },
+      "date": "2007-07-20",
+      "camera": "GR Digital",
+      "image": "../../kitchen/america-2006-2008/images/packed-lunch.jpg",
+      "aperture": 2.4,
+      "exposure_seconds": 0.03333333333333333,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 183,
+      "width": 1280,
+      "place": "United States",
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "okonomiyaki",
+      "title": {
+        "ja": "焼きそば",
+        "en": "Yakisoba (Japanese-style chow mein)"
+      },
+      "alt": {
+        "ja": "皿に盛りつけた焼きそば。",
+        "en": "A plate of yakisoba (Japanese-style chow mein)."
+      },
+      "date": "2008-03-21",
+      "camera": "GR Digital",
+      "image": "../../kitchen/america-2006-2008/images/okonomiyaki.jpg",
+      "aperture": 2.4,
+      "exposure_seconds": 0.016666666666666666,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 200,
+      "width": 1280,
+      "place": "United States",
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "red-pot",
+      "title": {
+        "ja": "乾麺うどんを茹でる",
+        "en": "Boiling dried udon noodles"
+      },
+      "alt": {
+        "ja": "赤い両手鍋で乾麺のうどんを茹でているところ。",
+        "en": "Dried udon noodles boiling in a red pot."
+      },
+      "date": "2008-11-23",
+      "camera": "GR Digital",
+      "image": "../../kitchen/america-2006-2008/images/red-pot.jpg",
+      "aperture": 2.4,
+      "exposure_seconds": 0.025,
+      "focal_length_mm": 5.9,
+      "height": 960,
+      "iso": 336,
+      "width": 1280,
+      "place": "United States",
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
     }
   ]
 }
