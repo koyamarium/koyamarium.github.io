@@ -321,6 +321,28 @@
       "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
     },
     {
+      "slug": "kakiage-soba",
+      "title": {
+        "ja": "かき揚げそば",
+        "en": "Kakiage soba (soba noodles with tempura)"
+      },
+      "alt": {
+        "ja": "かき揚げをのせたそば。",
+        "en": "Soba noodles topped with a kakiage tempura fritter."
+      },
+      "chapter": "familiar",
+      "date": "2007-10-09",
+      "camera": "GR Digital",
+      "image": "images/kakiage-soba.jpg",
+      "thumbnail": "images/kakiage-soba-640.jpg",
+      "recipe": null,
+      "width": 1280,
+      "height": 960,
+      "thumbnail_width": 640,
+      "thumbnail_height": 480,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
       "slug": "tomato-pasta",
       "title": {
         "ja": "トマトソースのパスタ",
@@ -530,6 +552,28 @@
       "thumbnail_height": 480,
       "thumbnail_width": 640,
       "width": 640,
+      "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
+    },
+    {
+      "slug": "agedashi-tofu",
+      "title": {
+        "ja": "揚げ出し豆腐",
+        "en": "Agedashi tofu (fried tofu in broth)"
+      },
+      "alt": {
+        "ja": "ねぎを添えた揚げ出し豆腐。",
+        "en": "Agedashi tofu, fried tofu served in broth with scallions."
+      },
+      "chapter": "more",
+      "date": "2008-06-04",
+      "camera": "GR Digital",
+      "image": "images/agedashi-tofu.jpg",
+      "thumbnail": "images/agedashi-tofu-640.jpg",
+      "recipe": null,
+      "width": 1280,
+      "height": 960,
+      "thumbnail_width": 640,
+      "thumbnail_height": 480,
       "display_adjustment": "Per-photo sRGB white balance, applied on display; original JPEG unchanged."
     },
     {

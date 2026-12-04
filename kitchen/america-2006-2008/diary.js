@@ -5,7 +5,7 @@
   };
   const descriptions = {
     en: 'A photo diary of meals Hiroshi Koyama cooked while living in America, 2006–2008: curry, bento, noodles, and familiar Japanese dishes.',
-    ja: '2006〜2008年、アメリカ在住中に小山洋が作った料理の写真日記。カレー、麺、お弁当、揚げ物など24枚の写真を紹介します。'
+    ja: '2006〜2008年、アメリカ在住中に小山洋が作った料理の写真日記。カレー、麺、お弁当、揚げ物など26枚の写真を紹介します。'
   };
   const links = [...document.querySelectorAll('[data-view]')];
   const viewer = document.querySelector('#diary-viewer');
