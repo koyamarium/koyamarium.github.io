@@ -66,7 +66,7 @@ Example: `/market-chart-atlas/?lang=ja&indicator=macd&fast=12&slow=26&signal=9#n
 
 ## Photographs
 
-`photographs/` is Hiroshi Koyama’s bilingual photography portfolio, led by eight selected photographs across nature, light, architecture and an observatory. The compact homepage presents the author, one selected photograph and four direct entry points: articles, learning/research, books and photographs. Series links to the existing 2007–2008 American travel collection at `photographs/america/` and three additional collections approved for publication on 2026-11-22:
+`photographs/` is Hiroshi Koyama’s bilingual photography portfolio, led by ten selected photographs across nature, light, architecture and an observatory. The compact homepage presents the author, one selected photograph and four direct entry points: articles, learning/research, books and photographs. Series links to the existing 2007–2008 American travel collection at `photographs/america/` and three additional collections approved for publication on 2026-11-22:
 
 - `photographs/washington/`: 24 photographs of Washington, D.C. and nearby in 2008, with chapters on night scenes, monuments, street details and waterside seasons.
 - `photographs/nature-and-scenes/`: 24 photographs from 2005–2026, with chapters on sky and light, flowers and foliage, living creatures, cities and waterfronts.
@@ -80,6 +80,8 @@ Public assets are resized, EXIF-free JPEG viewing copies. Public `catalog.json` 
 
 Preview `/photographs/?lang=ja`, `?lang=en`, `/photographs/america/`, `/photographs/washington/`, `/photographs/nature-and-scenes/`, and `/photographs/journeys-and-discoveries/`. No build step or external dependency is needed.
 
+
+On 2026-12-04, two photographs were added to the selected work: **Sunrise between buildings** (2009-04-30, Nikon D40) and **Three goslings on the road** (2008-05-04, Nikon D2X). Both were matched to the photographer’s HDD originals. Viewing copies retain the original composition, with no tonal adjustment; metadata is stripped. The goslings use the photographer’s existing cropped JPEG, with its corresponding NEF preserved privately.
 
 ## Licensing / ライセンス
 

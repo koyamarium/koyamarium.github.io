@@ -171,6 +171,52 @@
         "ja": "夜空に照らし出されたワシントン記念塔。",
         "en": "The illuminated Washington Monument beneath the night sky."
       }
+    },
+    {
+      "aperture": 5.6,
+      "camera": "NIKON D40",
+      "date": "2009-04-30",
+      "exposure_seconds": 0.002,
+      "focal_length_mm": 200,
+      "height": 1061,
+      "image": "images/sun-between-buildings.jpg",
+      "iso": 200,
+      "slug": "sun-between-buildings",
+      "thumbnail": "images/sun-between-buildings-800.jpg",
+      "thumbnail_width": 800,
+      "width": 1600,
+      "title": {
+        "ja": "ビルの間の朝日",
+        "en": "Sunrise between buildings"
+      },
+      "alt": {
+        "ja": "赤くかすむ朝の空、暗いビルの間に浮かぶ丸い太陽。",
+        "en": "A round Sun in a hazy red morning sky between dark buildings."
+      },
+      "category": "Light & sky"
+    },
+    {
+      "aperture": 5,
+      "camera": "NIKON D2X",
+      "date": "2008-05-04",
+      "exposure_seconds": 0.0004,
+      "focal_length_mm": 200,
+      "height": 1247,
+      "image": "images/three-goslings.jpg",
+      "iso": 320,
+      "slug": "three-goslings",
+      "thumbnail": "images/three-goslings-800.jpg",
+      "thumbnail_width": 800,
+      "width": 1553,
+      "title": {
+        "ja": "歩く3羽のひな",
+        "en": "Three goslings on the road"
+      },
+      "alt": {
+        "ja": "光を受けた舗装路を、背中を向けて歩く3羽のガンのひな。",
+        "en": "Three goslings walking away along a sunlit paved road."
+      },
+      "category": "Nature"
     }
   ]
 }
