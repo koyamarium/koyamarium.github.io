@@ -3,7 +3,7 @@
   const english = {
     scienceTitle: 'The science behind a little world.',
     scienceDescription: 'Explore the NASA, museum and university resources behind our world of planets and life.',
-    scienceRead: 'Explore the science sources', scienceReferences: 'Science & sources',
+    scienceRead: 'Visit the resource room', scienceReferences: 'Resource room',
 
     otherPreviews: 'Also in the making', appsDirectory: 'Apps', privacyPolicy: 'Privacy policy',
     skip: 'Skip to content', navGrow: 'Raise a world', navSeasons: 'Make seasons', navStory: 'Our story', navFilm: 'Watch the Short',
