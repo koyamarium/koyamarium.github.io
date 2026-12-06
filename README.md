@@ -66,7 +66,7 @@ Example: `/market-chart-atlas/?lang=ja&indicator=macd&fast=12&slow=26&signal=9#n
 
 ## Photographs
 
-`photographs/` is Hiroshi Koyama’s bilingual photography portfolio, led by ten selected photographs across nature, light, architecture and an observatory. The compact homepage presents the author, one selected photograph and four direct entry points: articles, learning/research, books and photographs. Series links to the existing 2007–2008 American travel collection at `photographs/america/` and three additional collections approved for publication on 2026-11-22:
+`photographs/` is Hiroshi Koyama’s bilingual photography portfolio, led by seventeen selected photographs across nature, light, architecture and an observatory. The compact homepage presents the author, one selected photograph and four direct entry points: articles, learning/research, books and photographs. Series links to the existing 2007–2008 American travel collection at `photographs/america/` and three additional collections approved for publication on 2026-11-22:
 
 - `photographs/washington/`: 25 photographs of Washington, D.C. and nearby in 2008, with chapters on night scenes, monuments, street details and waterside seasons.
 - `photographs/nature-and-scenes/`: 25 photographs from 2005–2026, with chapters on sky and light, flowers and foliage, living creatures, cities and waterfronts.
@@ -82,6 +82,8 @@ Preview `/photographs/?lang=ja`, `?lang=en`, `/photographs/america/`, `/photogra
 
 
 On 2026-12-04, two photographs were added to the selected work: **Sunrise between buildings** (2009-04-30, Nikon D40) and **Three goslings on the road** (2008-05-04, Nikon D2X). Both were matched to the photographer’s HDD originals. Viewing copies retain the original composition, with no tonal adjustment; metadata is stripped. The goslings use the photographer’s existing cropped JPEG, with its corresponding NEF preserved privately.
+
+On 2026-12-06, seven further approved photographs were added to the selected work: a flying gull, a circle of sky above columns, a heron in flight, a running fawn, a running gosling, a rolling city road, and a moving view through a train window. All were checked against the privately archived JPEGs and available RAW files. Public viewing copies preserve the photographer’s saved compositions and tones, are capped at the saved dimensions or 1600px/800px, and exclude EXIF, XMP, IPTC and comments. Only the sRGB color profile is retained where present.
 
 ## Licensing / ライセンス
 

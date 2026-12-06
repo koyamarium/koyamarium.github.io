@@ -217,6 +217,167 @@
         "en": "Three goslings walking away along a sunlit paved road."
       },
       "category": "Nature"
+    },
+    {
+      "slug": "gull-in-flight",
+      "title": {
+        "ja": "風を受ける",
+        "en": "Riding the wind"
+      },
+      "category": "Nature",
+      "date": "2007-01-06",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0013333333333333333,
+      "aperture": 5.6,
+      "iso": 200,
+      "focal_length_mm": 200,
+      "image": "images/gull-in-flight.jpg",
+      "width": 1600,
+      "height": 1067,
+      "thumbnail": "images/gull-in-flight-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "青空と雲を背景に、翼を斜めに広げて飛ぶカモメ。",
+        "en": "A gull flying with its wings spread diagonally against blue sky and clouds."
+      }
+    },
+    {
+      "slug": "skyward-circle",
+      "title": {
+        "ja": "空へ開く円",
+        "en": "A circle open to the sky"
+      },
+      "category": "Streets & architecture",
+      "date": "2007-01-06",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002,
+      "aperture": 10,
+      "iso": 200,
+      "focal_length_mm": 10.5,
+      "image": "images/skyward-circle.jpg",
+      "width": 1287,
+      "height": 854,
+      "thumbnail": "images/skyward-circle-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "柱の間から円形に切り取られた青空を、真下から見上げた構図。",
+        "en": "A view straight up at a circle of blue sky framed by sculpted columns."
+      }
+    },
+    {
+      "slug": "heron-over-water",
+      "title": {
+        "ja": "水面をかすめる",
+        "en": "Skimming the water"
+      },
+      "category": "Nature",
+      "date": "2007-03-19",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0008,
+      "aperture": 2.8,
+      "iso": 200,
+      "focal_length_mm": 200,
+      "image": "images/heron-over-water.jpg",
+      "width": 1116,
+      "height": 741,
+      "thumbnail": "images/heron-over-water-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "翼を大きく広げ、水面すれすれを左へ飛ぶサギ。",
+        "en": "A heron flying left just above the water with its wings spread wide."
+      }
+    },
+    {
+      "slug": "running-fawn",
+      "title": {
+        "ja": "草地を駆ける",
+        "en": "Running through the grass"
+      },
+      "category": "Nature",
+      "date": "2007-06-16",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0004,
+      "aperture": 5.6,
+      "iso": 640,
+      "focal_length_mm": 150,
+      "image": "images/running-fawn.jpg",
+      "width": 1409,
+      "height": 936,
+      "thumbnail": "images/running-fawn-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "緑の草地を左へ駆ける、白い斑点のある子鹿。",
+        "en": "A spotted fawn running left through green grass."
+      }
+    },
+    {
+      "slug": "running-gosling",
+      "title": {
+        "ja": "小さな一歩",
+        "en": "A small step"
+      },
+      "category": "Nature",
+      "date": "2008-05-04",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0015625,
+      "aperture": 4.5,
+      "iso": 200,
+      "focal_length_mm": 200,
+      "image": "images/running-gosling.jpg",
+      "width": 1600,
+      "height": 1132,
+      "thumbnail": "images/running-gosling-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "舗装路で片脚を高く上げるガンのひなと、左へ伸びる影。",
+        "en": "A gosling lifting one leg high on a paved road, with its shadow stretching to the left."
+      }
+    },
+    {
+      "slug": "rolling-city-road",
+      "title": {
+        "ja": "起伏の向こうへ",
+        "en": "Beyond the rise"
+      },
+      "category": "Streets & architecture",
+      "date": "2008-05-24",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0008,
+      "aperture": 6.3,
+      "iso": 200,
+      "focal_length_mm": 200,
+      "image": "images/rolling-city-road.jpg",
+      "width": 1576,
+      "height": 1046,
+      "thumbnail": "images/rolling-city-road-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "木々に挟まれ、起伏の向こうまで車列が続く道路。",
+        "en": "Traffic stretching over the rises and dips of a tree-lined road."
+      }
+    },
+    {
+      "slug": "moving-city-still-carriage",
+      "title": {
+        "ja": "動く街、止まる車内",
+        "en": "A moving city, a still carriage"
+      },
+      "category": "Streets & architecture",
+      "date": "2009-11-15",
+      "camera": "NIKON D40",
+      "exposure_seconds": 0.04,
+      "aperture": 4,
+      "iso": 400,
+      "focal_length_mm": 26,
+      "image": "images/moving-city-still-carriage.jpg",
+      "width": 1504,
+      "height": 1000,
+      "thumbnail": "images/moving-city-still-carriage-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "茶色い座席と窓枠の向こうで、街の建物が横に流れる車窓。",
+        "en": "City buildings moving past a train window while the brown seats and window frame remain still."
+      }
     }
   ]
 }
