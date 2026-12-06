@@ -355,6 +355,259 @@
         "ja": "木々に挟まれ、起伏の向こうまで車列が続く道路。",
         "en": "Traffic stretching over the rises and dips of a tree-lined road."
       }
+    },
+    {
+      "slug": "gull-gaze",
+      "title": {
+        "ja": "水辺のまなざし",
+        "en": "A gaze by the water"
+      },
+      "category": "Nature",
+      "date": "2007-01-06",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002857142857142857,
+      "aperture": 5.6,
+      "iso": 200,
+      "focal_length_mm": 200,
+      "image": "images/gull-gaze.jpg",
+      "width": 1600,
+      "height": 1067,
+      "thumbnail": "images/gull-gaze-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "青い水面を背景に、こちらを正面から見るカモメ。",
+        "en": "A gull looking straight ahead against blue water."
+      }
+    },
+    {
+      "slug": "beneath-the-rotunda",
+      "title": {
+        "ja": "円天井の下で",
+        "en": "Beneath the rotunda"
+      },
+      "category": "Streets & architecture",
+      "date": "2007-01-06",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.06666666666666667,
+      "aperture": 4,
+      "iso": 500,
+      "focal_length_mm": 10.5,
+      "image": "images/beneath-the-rotunda.jpg",
+      "width": 1063,
+      "height": 1600,
+      "thumbnail": "images/beneath-the-rotunda-800.jpg",
+      "thumbnail_width": 531,
+      "alt": {
+        "ja": "白い円天井の下で、長い牙と鼻を広げるゾウの展示を見上げる。",
+        "en": "Looking up at an elephant exhibit with long tusks and a raised trunk beneath a white rotunda."
+      }
+    },
+    {
+      "slug": "sky-from-the-water",
+      "title": {
+        "ja": "水面から見上げる空",
+        "en": "The sky from the water"
+      },
+      "category": "Nature",
+      "date": "2007-01-06",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002,
+      "aperture": 10,
+      "iso": 200,
+      "focal_length_mm": 10.5,
+      "image": "images/sky-from-the-water.jpg",
+      "width": 1287,
+      "height": 854,
+      "thumbnail": "images/sky-from-the-water-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "水面すれすれから、波紋と対岸の木々、その上の大きな雲を見渡す。",
+        "en": "Ripples, trees on the far bank and large clouds seen from just above the water."
+      }
+    },
+    {
+      "slug": "backlit-contemplation",
+      "title": {
+        "ja": "逆光の思索",
+        "en": "Backlit contemplation"
+      },
+      "category": "Streets & architecture",
+      "date": "2007-01-06",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.00285714,
+      "aperture": 8,
+      "iso": 200,
+      "focal_length_mm": 10.5,
+      "image": "images/backlit-contemplation.jpg",
+      "width": 1287,
+      "height": 854,
+      "thumbnail": "images/backlit-contemplation-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "逆光の木々を背に、座る彫像を斜め下から見上げたモノクロ写真。",
+        "en": "A monochrome view looking diagonally up at a seated statue against backlit trees."
+      }
+    },
+    {
+      "slug": "shadows-across-the-bridge",
+      "title": {
+        "ja": "橋を渡る影",
+        "en": "Shadows across the bridge"
+      },
+      "category": "Streets & architecture",
+      "date": "2007-03-19",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.00555555,
+      "aperture": 8,
+      "iso": 100,
+      "focal_length_mm": 28,
+      "image": "images/shadows-across-the-bridge.jpg",
+      "width": 1047,
+      "height": 1576,
+      "thumbnail": "images/shadows-across-the-bridge-800.jpg",
+      "thumbnail_width": 531,
+      "alt": {
+        "ja": "木造の橋の梁と手すりが奥へ続き、床に斜めの影を落とす。",
+        "en": "Wooden beams and railings receding along a bridge, casting diagonal shadows on the floor."
+      }
+    },
+    {
+      "slug": "road-to-the-clouds",
+      "title": {
+        "ja": "雲へ続く道",
+        "en": "A road to the clouds"
+      },
+      "category": "Nature",
+      "date": "2007-06-16",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.00125,
+      "aperture": 8,
+      "iso": 200,
+      "focal_length_mm": 10.5,
+      "image": "images/road-to-the-clouds.jpg",
+      "width": 1576,
+      "height": 1046,
+      "thumbnail": "images/road-to-the-clouds-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "広い草地と大きな雲の下で、道路が右手前から奥へ延びる。",
+        "en": "A road stretching from the lower right into open grassland beneath large clouds."
+      }
+    },
+    {
+      "slug": "goslings-in-the-grass",
+      "title": {
+        "ja": "草の中で寄り添う",
+        "en": "Nestled in the grass"
+      },
+      "category": "Nature",
+      "date": "2008-05-04",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002,
+      "aperture": 5,
+      "iso": 320,
+      "focal_length_mm": 200,
+      "image": "images/goslings-in-the-grass.jpg",
+      "width": 1409,
+      "height": 936,
+      "thumbnail": "images/goslings-in-the-grass-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "柔らかな緑の草に囲まれ、数羽のガンのひなが寄り添う。",
+        "en": "Goslings huddling together in soft green grass."
+      }
+    },
+    {
+      "slug": "meadow-cart",
+      "title": {
+        "ja": "草原の荷車",
+        "en": "A cart in the meadow"
+      },
+      "category": "Nature",
+      "date": "2008-08-03",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002,
+      "aperture": 7.1,
+      "iso": 200,
+      "focal_length_mm": 10.5,
+      "image": "images/meadow-cart.jpg",
+      "width": 1576,
+      "height": 1046,
+      "thumbnail": "images/meadow-cart-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "青空と広い草地の中に置かれた、木の車輪と荷台の荷車。",
+        "en": "A cart with wooden wheels and a wooden bed in a broad green meadow beneath blue sky."
+      }
+    },
+    {
+      "slug": "between-columns-and-light",
+      "title": {
+        "ja": "柱と光のあいだ",
+        "en": "Between columns and light"
+      },
+      "category": "Streets & architecture",
+      "date": "2008-08-03",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002,
+      "aperture": 6.3,
+      "iso": 320,
+      "focal_length_mm": 18,
+      "image": "images/between-columns-and-light.jpg",
+      "width": 1047,
+      "height": 1576,
+      "thumbnail": "images/between-columns-and-light-800.jpg",
+      "thumbnail_width": 531,
+      "alt": {
+        "ja": "暗い木造の建物の内側で、並ぶ柱の間から光が差し込み、床に影を作る。",
+        "en": "Light falling between wooden columns inside a dark building, casting shadows on the floor."
+      }
+    },
+    {
+      "slug": "shoreline-steps",
+      "title": {
+        "ja": "波打ち際の階段",
+        "en": "Steps at the water’s edge"
+      },
+      "category": "Nature",
+      "date": "2011-10-04",
+      "camera": "NIKON D40",
+      "exposure_seconds": 0.0025,
+      "aperture": 11,
+      "iso": 200,
+      "focal_length_mm": 18,
+      "image": "images/shoreline-steps.jpg",
+      "width": 1600,
+      "height": 1061,
+      "thumbnail": "images/shoreline-steps-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "海岸に沿って奥へ続くコンクリートの階段と、砂浜に寄せる小さな波。",
+        "en": "Concrete steps receding along a shoreline beside small waves on the sand."
+      }
+    },
+    {
+      "slug": "forms-in-the-sea",
+      "title": {
+        "ja": "海に浮かぶかたち",
+        "en": "Forms in the sea"
+      },
+      "category": "Nature",
+      "date": "2011-10-04",
+      "camera": "NIKON D40",
+      "exposure_seconds": 0.00125,
+      "aperture": 7.1,
+      "iso": 200,
+      "focal_length_mm": 200,
+      "image": "images/forms-in-the-sea.jpg",
+      "width": 1600,
+      "height": 1061,
+      "thumbnail": "images/forms-in-the-sea-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "淡い空と静かな海を背景に、水面から岩礁の輪郭が浮かぶ。",
+        "en": "The outline of a rocky outcrop above a quiet sea beneath a pale sky."
+      }
     }
   ]
 }
