@@ -762,6 +762,33 @@
       "chapter": "mountains"
     },
     {
+      "slug": "tree-and-distant-ridges",
+      "title": {
+        "ja": "大木の向こうの山",
+        "en": "A tree and distant ridges"
+      },
+      "place": {
+        "ja": "Shenandoah",
+        "en": "Shenandoah"
+      },
+      "alt": {
+        "ja": "木陰の芝生とベンチ、大きな木、その向こうに霞んで重なる山並み。",
+        "en": "A shaded lawn, a bench and a large tree overlooking layers of hazy mountain ridges."
+      },
+      "date": "2007-06-16",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0008,
+      "aperture": 4.5,
+      "iso": 320,
+      "focal_length_mm": 56,
+      "image": "../images/series-tree-and-distant-ridges.jpg",
+      "width": 1000,
+      "height": 664,
+      "thumbnail": "../images/series-tree-and-distant-ridges-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "mountains"
+    },
+    {
       "slug": "golden-grass-and-ridges",
       "title": {
         "ja": "金色の草と山並み",

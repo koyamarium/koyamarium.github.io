@@ -30,6 +30,33 @@
       "thumbnail_width": 532
     },
     {
+      "slug": "fisheye-intersection",
+      "title": {
+        "ja": "交差点の魚眼",
+        "en": "A fisheye intersection"
+      },
+      "place": {
+        "ja": "Georgetown, Washington, D.C.",
+        "en": "Georgetown, Washington, D.C."
+      },
+      "alt": {
+        "ja": "街灯を中央に、横断歩道、黄色いタクシー、レンガの家並みを広く捉えた魚眼の交差点。",
+        "en": "A fisheye view of an intersection with a street lamp, a yellow taxi and brick facades."
+      },
+      "date": "2008-04-19",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0005,
+      "aperture": 4.5,
+      "iso": 200,
+      "focal_length_mm": 10.5,
+      "image": "../images/series-fisheye-intersection.jpg",
+      "width": 1000,
+      "height": 664,
+      "thumbnail": "../images/series-fisheye-intersection-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "story"
+    },
+    {
       "slug": "traffic-and-townhouses",
       "title": {
         "ja": "車列と街並み",
@@ -179,6 +206,33 @@
       "height": 796,
       "thumbnail": "../images/series-underground-circles-and-grids-800.jpg",
       "thumbnail_width": 800,
+      "chapter": "story"
+    },
+    {
+      "slug": "night-road-lights",
+      "title": {
+        "ja": "夜の道路の灯り",
+        "en": "Lights along a night street"
+      },
+      "place": {
+        "ja": "Washington, D.C.",
+        "en": "Washington, D.C."
+      },
+      "alt": {
+        "ja": "暗い建物の間を奥へ連なる赤や金色の街路の灯りと、手前に重なる柵。",
+        "en": "Red and amber lights receding along a street between dark buildings, beyond a foreground fence."
+      },
+      "date": "2008-10-29",
+      "camera": "NIKON D40",
+      "exposure_seconds": 0.05,
+      "aperture": 5.6,
+      "iso": 1600,
+      "focal_length_mm": 200,
+      "image": "../images/series-night-road-lights.jpg",
+      "width": 598,
+      "height": 900,
+      "thumbnail": "../images/series-night-road-lights-800.jpg",
+      "thumbnail_width": 532,
       "chapter": "story"
     }
   ]
