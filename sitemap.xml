@@ -3,4 +3,7 @@
   <sitemap>
     <loc>https://koyamarium.github.io/sitemap-main.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://koyamarium.github.io/kitchen/sitemap.xml</loc>
+  </sitemap>
 </sitemapindex>

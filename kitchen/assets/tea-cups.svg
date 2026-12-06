@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="420" viewBox="0 0 620 420">
+<rect x="20" y="22" width="580" height="366" rx="160" fill="#f0eadc"/>
+<g stroke="#777563" stroke-width="2" stroke-linejoin="round">
+<path d="M68 190 Q79 285 181 287 Q279 285 291 190" fill="#eee9da"/>
+<ellipse cx="180" cy="190" rx="112" ry="35" fill="#dfdcc7"/>
+<ellipse cx="180" cy="190" rx="98" ry="26" fill="#6d7833" stroke="none"/>
+<path d="M141 280 L143 292 Q180 301 218 292 L220 280" fill="#ddd5c1"/>
+<path d="M316 168 L326 253 Q361 271 398 253 L408 168" fill="#f8f5ed"/>
+<ellipse cx="362" cy="168" rx="46" ry="17" fill="#e1dccb"/>
+<ellipse cx="362" cy="168" rx="39" ry="12" fill="#b6b65b" stroke="none"/>
+<path d="M456 154 L463 276 Q495 292 527 276 L534 154" fill="#f8f5ed"/>
+<path d="M461 192 L466 273 Q495 287 524 273 L529 192" fill="#a46a34" stroke="none"/>
+<ellipse cx="495" cy="192" rx="34" ry="11" fill="#bd8b4e"/>
+<ellipse cx="495" cy="154" rx="39" ry="13" fill="#faf7ef"/>
+<path d="M480 173 L493 170 L501 183 L486 187 Z M504 181 L519 184 L514 197 L500 193 Z" fill="#e5decb" stroke="none"/>
+<path d="M145 134 Q131 115 148 96 M177 127 Q165 103 184 81 M213 135 Q201 115 217 98 M352 132 Q343 116 354 103 M377 134 Q368 120 381 105" fill="none" stroke="#aaa78f" stroke-linecap="round"/>
+</g>
+<g fill="#cfda92"><circle cx="140" cy="189" r="3"/><circle cx="153" cy="180" r="2"/><circle cx="204" cy="197" r="3"/><circle cx="220" cy="185" r="2"/><circle cx="181" cy="179" r="2"/><circle cx="166" cy="201" r="2"/></g>
+<g fill="#59574a" font-family="Georgia,serif" font-size="18" text-anchor="middle"><text x="180" y="337">Matcha</text><text x="362" y="314">Sencha</text><text x="495" y="337">Mugicha</text></g>
+</svg>

@@ -1,0 +1,58 @@
+.tea-page { --tea-green: #4c5a32; }
+.tea-page .eyebrow { color: var(--tea-green); }
+.tea-skip { position: absolute; top: -6rem; left: 1rem; padding: .7rem 1rem; z-index: 2; background: var(--paper); }
+.tea-skip:focus { top: .5rem; }
+.tea-hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.tea-hero h1 { font-size: clamp(2.6rem, 5.8vw, 4.8rem); letter-spacing: -.04em; line-height: 1.08; }
+.tea-lead { max-width: 34rem; color: var(--muted); margin-top: 1.4rem; font-size: 1.1rem; }
+.tea-text-link { display: inline-block; margin: 1rem 0 0 1rem; text-underline-offset: .25em; }
+.tea-hero-art img { width: 100%; height: auto; }
+.tea-hero-art figcaption { text-align: center; color: var(--muted); font-family: var(--serif); font-size: 1.1rem; }
+.tea-basics, .tea-latte { display: grid; grid-template-columns: .8fr 1.2fr; gap: 1rem 3rem; }
+.tea-basics h2, .tea-latte h2 { margin-bottom: .5rem; }
+.tea-basics p + p { margin-top: .7rem; }
+.tea-section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .5rem 2rem; }
+.tea-section-heading h2 { margin-bottom: 0; }
+.tea-section-heading > p { max-width: 20rem; color: var(--muted); }
+.tea-jumps { margin-block: 1.5rem 2rem; }
+.tea-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.5rem 3rem; }
+.tea-entry { border-top: 1px solid var(--line); padding-top: 1.3rem; scroll-margin-top: 1.5rem; }
+.tea-entry-head { display: flex; align-items: center; gap: 1rem; }
+.tea-entry h3 { font-size: 1.8rem; }
+.tea-swatch { flex: 0 0 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--tea-color); border: 5px solid #e4ddce; }
+.tea-taste { font-weight: 700; margin-block: .85rem .3rem; }
+.tea-caffeine { margin-top: .8rem; font-size: .9rem; color: var(--tea-green); font-weight: 650; }
+.tea-entry details { margin-top: .8rem; }
+.tea-page summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.tea-page summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.tea-entry h4 { margin: .85rem 0 .2rem; font-size: 1rem; }
+.tea-entry a, .tea-sources a { color: var(--accent-deep); text-underline-offset: .2em; }
+.tea-footnote { font-size: .9rem; color: var(--muted); margin-top: 1.5rem; }
+.tea-latte ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+.tea-latte li + li { margin-top: .6rem; }
+.tea-reading-width { max-width: 48rem; }
+.tea-table-wrap { margin-top: 1.3rem; overflow-x: auto; }
+.tea-page table { width: 100%; border-collapse: collapse; text-align: left; }
+.tea-page caption { text-align: left; color: var(--muted); margin-bottom: .5rem; }
+.tea-page td, .tea-page th { border-bottom: 1px solid var(--line); padding: .7rem .8rem; }
+.tea-page thead { background: var(--band); }
+.tea-page td:last-child { white-space: nowrap; font-weight: 700; }
+.tea-reference { margin-top: .8rem; }
+.tea-reference p { margin-top: .6rem; }
+.tea-faq { max-width: 52rem; margin-top: 2.5rem; }
+.tea-faq h3 { font-size: 1.55rem; margin-bottom: 1rem; }
+.tea-faq details { border-top: 1px solid var(--line); padding-block: .8rem; }
+.tea-faq details p { margin-top: .65rem; }
+.tea-sources { border-top: 1px solid var(--line); padding-top: 2rem; }
+.tea-sources h2 { font-size: 1.55rem; margin-bottom: .8rem; }
+.tea-sources > p { max-width: 52rem; }
+.tea-sources ul { padding-left: 1.2rem; }
+@media (max-width: 740px) {
+  .tea-hero, .tea-basics, .tea-latte, .tea-grid { grid-template-columns: 1fr; }
+  .tea-hero { gap: 1.2rem; }
+  .tea-hero-art { max-width: 30rem; margin-inline: auto; }
+  .tea-basics, .tea-latte { gap: 1rem; }
+  .tea-page td, .tea-page th { padding: .6rem .4rem; }
+  .tea-text-link { margin-left: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

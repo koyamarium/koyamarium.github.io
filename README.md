@@ -124,3 +124,10 @@ The America collection now includes a six-photo **A kitchen and a table** chapte
 Food titles and comments in the American kitchen diary were reviewed photograph by photograph with the photographer on 2026-12-04. `color-balance.json` records individual sRGB display corrections for the 25 food photographs; `python3 scripts/build-kitchen-colors.py` regenerates the SVG definitions and shared CSS. Corrections apply to the diary, America gallery, their image viewers, and the Kitchen homepage teaser. Viewing JPEGs remain byte-identical; no generative image editing was used.
 
 The photographer additionally identified and approved **Agedashi tofu (fried tofu in broth)** (2008-06-04) and **Kakiage soba (soba noodles with tempura)** (2007-10-09). The April 2007 meal of burdock, omelet and cod roe was excluded at the photographer’s request. The diary now contains 26 photographs including the kitchen.
+
+
+## Japanese tea guide (2026-12-06)
+
+The public Kitchen at https://koyamarium.github.io/kitchen/ now links to the English tea guide at `/kitchen/tea/`: six teas, brewing and food pairings, a matcha latte, and caffeine reference values with serving sizes, extraction conditions, and sources. GitHub Pages requires no ChatGPT sign-in. Existing recipes, videos, and the American kitchen diary are retained.
+
+To refresh only the tea guide from its maintained build, run `python3 -B scripts/export-japanese-kitchen.py --source /path/to/kitchen/dist --target /path/to/this/checkout`. This copies only the tea HTML, CSS, and vector illustration, adds the homepage entry if absent, and updates the Kitchen sitemap. It does not replace existing recipes with an older Sites export. Keep caffeine serving sizes, extraction conditions, and source links together. Hosting credentials and private repository metadata are excluded.
