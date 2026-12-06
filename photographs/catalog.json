@@ -355,29 +355,6 @@
         "ja": "木々に挟まれ、起伏の向こうまで車列が続く道路。",
         "en": "Traffic stretching over the rises and dips of a tree-lined road."
       }
-    },
-    {
-      "slug": "moving-city-still-carriage",
-      "title": {
-        "ja": "動く街、止まる車内",
-        "en": "A moving city, a still carriage"
-      },
-      "category": "Streets & architecture",
-      "date": "2009-11-15",
-      "camera": "NIKON D40",
-      "exposure_seconds": 0.04,
-      "aperture": 4,
-      "iso": 400,
-      "focal_length_mm": 26,
-      "image": "images/moving-city-still-carriage.jpg",
-      "width": 1504,
-      "height": 1000,
-      "thumbnail": "images/moving-city-still-carriage-800.jpg",
-      "thumbnail_width": 800,
-      "alt": {
-        "ja": "茶色い座席と窓枠の向こうで、街の建物が横に流れる車窓。",
-        "en": "City buildings moving past a train window while the brown seats and window frame remain still."
-      }
     }
   ]
 }
