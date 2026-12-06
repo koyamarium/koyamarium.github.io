@@ -1,0 +1,185 @@
+{
+  "photographer": "Hiroshi Koyama",
+  "title": {
+    "ja": "街の表情と地下の光",
+    "en": "Street scenes and underground light"
+  },
+  "photos": [
+    {
+      "slug": "georgetown-flag",
+      "title": {
+        "ja": "星条旗のある街角",
+        "en": "A flag on a Georgetown street"
+      },
+      "category": "Streets & architecture",
+      "date": "2008-04-19",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.003125,
+      "aperture": 5.3,
+      "iso": 200.0,
+      "focal_length_mm": 120.0,
+      "image": "../images/georgetown-flag.jpg",
+      "width": 1063,
+      "height": 1600,
+      "alt": {
+        "ja": "レンガの家と淡い緑の鎧戸、その間の星条旗。",
+        "en": "An American flag between brickwork and pale green shutters."
+      },
+      "chapter": "story",
+      "thumbnail": "../images/georgetown-flag-800.jpg",
+      "thumbnail_width": 532
+    },
+    {
+      "slug": "traffic-and-townhouses",
+      "title": {
+        "ja": "車列と街並み",
+        "en": "Traffic and townhouses"
+      },
+      "place": {
+        "ja": "Georgetown, Washington, D.C.",
+        "en": "Georgetown, Washington, D.C."
+      },
+      "alt": {
+        "ja": "色の異なる家並みを背景に、バスや乗用車の列が道路に重なる。",
+        "en": "Buses and cars crowding a street in front of a row of colorful townhouses."
+      },
+      "date": "2008-04-19",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0013333333333333333,
+      "aperture": 5.3,
+      "iso": 200,
+      "focal_length_mm": 95,
+      "image": "../images/series-traffic-and-townhouses.jpg",
+      "width": 1000,
+      "height": 664,
+      "thumbnail": "../images/series-traffic-and-townhouses-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "story"
+    },
+    {
+      "slug": "rolling-city-road",
+      "title": {
+        "ja": "起伏の向こうへ",
+        "en": "Beyond the rise"
+      },
+      "category": "Streets & architecture",
+      "date": "2008-05-24",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0008,
+      "aperture": 6.3,
+      "iso": 200,
+      "focal_length_mm": 200,
+      "image": "../images/rolling-city-road.jpg",
+      "width": 1576,
+      "height": 1046,
+      "thumbnail": "../images/rolling-city-road-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "木々に挟まれ、起伏の向こうまで車列が続く道路。",
+        "en": "Traffic stretching over the rises and dips of a tree-lined road."
+      },
+      "chapter": "story"
+    },
+    {
+      "date": "2008-10-18",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0015625,
+      "aperture": 5.6,
+      "iso": 250,
+      "focal_length_mm": 40,
+      "width": 1062,
+      "height": 1600,
+      "slug": "w16",
+      "title": {
+        "ja": "P Street の信号",
+        "en": "A red light on P Street"
+      },
+      "alt": {
+        "ja": "レンガの建物の前に立つ赤信号と、緑のP Street標識。",
+        "en": "A red traffic signal and green P Street sign in front of a brick building."
+      },
+      "image": "../washington/images/w16.jpg",
+      "thumbnail": "../washington/images/w16-800.jpg",
+      "thumbnail_width": 531,
+      "chapter": "story"
+    },
+    {
+      "slug": "sidewalk-closed",
+      "title": {
+        "ja": "歩道は通行止め",
+        "en": "Sidewalk closed"
+      },
+      "place": {
+        "ja": "Washington, D.C.",
+        "en": "Washington, D.C."
+      },
+      "alt": {
+        "ja": "SIDEWALK CLOSEDと書かれた大きな標識の向こうに、尖った屋根の建物が見える。",
+        "en": "A large SIDEWALK CLOSED sign in front of a building with a pointed roof."
+      },
+      "date": "2008-05-24",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.00125,
+      "aperture": 5.6,
+      "iso": 200,
+      "focal_length_mm": 18,
+      "image": "../images/series-sidewalk-closed.jpg",
+      "width": 797,
+      "height": 1200,
+      "thumbnail": "../images/series-sidewalk-closed-800.jpg",
+      "thumbnail_width": 531,
+      "chapter": "story"
+    },
+    {
+      "slug": "washington-metro",
+      "title": {
+        "ja": "地下に広がる幾何学",
+        "en": "Geometry underground"
+      },
+      "category": "Streets & architecture",
+      "date": "2008-10-19",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.3333333333333333,
+      "aperture": 7.1,
+      "iso": 800.0,
+      "focal_length_mm": 10.5,
+      "image": "../images/washington-metro.jpg",
+      "width": 1063,
+      "height": 1600,
+      "alt": {
+        "ja": "ワシントンの地下鉄の格子状天井と駅名標識。",
+        "en": "A coffered ceiling and platform sign in the Washington Metro."
+      },
+      "chapter": "story",
+      "thumbnail": "../images/washington-metro-800.jpg",
+      "thumbnail_width": 532
+    },
+    {
+      "slug": "underground-circles-and-grids",
+      "title": {
+        "ja": "地下の円と格子",
+        "en": "Underground circles and grids"
+      },
+      "place": {
+        "ja": "Washington Metro",
+        "en": "Washington Metro"
+      },
+      "alt": {
+        "ja": "格子状のアーチ天井の下に、丸い案内板と列車、動く乗客の姿が重なる。",
+        "en": "A round information panel, a train and moving passengers beneath a coffered Metro vault."
+      },
+      "date": "2008-05-24",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.1,
+      "aperture": 5.6,
+      "iso": 800,
+      "focal_length_mm": 10.5,
+      "image": "../images/series-underground-circles-and-grids.jpg",
+      "width": 1200,
+      "height": 796,
+      "thumbnail": "../images/series-underground-circles-and-grids-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "story"
+    }
+  ]
+}

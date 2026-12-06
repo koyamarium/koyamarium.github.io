@@ -739,6 +739,61 @@
       "chapter": "mountains"
     },
     {
+      "slug": "golden-grass-and-ridges",
+      "title": {
+        "ja": "金色の草と山並み",
+        "en": "Golden grass and distant ridges"
+      },
+      "place": {
+        "ja": "Shenandoah",
+        "en": "Shenandoah"
+      },
+      "alt": {
+        "ja": "石の縁と金色の草の向こうに、緑の山並みと重い雲が幾重にも続く。",
+        "en": "Golden grass and a stone ledge above layers of green ridges and heavy clouds."
+      },
+      "date": "2007-06-16",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0025,
+      "aperture": 10,
+      "iso": 320,
+      "focal_length_mm": 28,
+      "image": "../images/series-golden-grass-and-ridges.jpg",
+      "width": 638,
+      "height": 1000,
+      "thumbnail": "../images/series-golden-grass-and-ridges-800.jpg",
+      "thumbnail_width": 510,
+      "chapter": "mountains"
+    },
+    {
+      "slug": "road-to-the-clouds",
+      "title": {
+        "ja": "雲へ続く道",
+        "en": "A road to the clouds"
+      },
+      "category": "Nature",
+      "date": "2007-06-16",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.00125,
+      "aperture": 8,
+      "iso": 200,
+      "focal_length_mm": 10.5,
+      "image": "../images/road-to-the-clouds.jpg",
+      "width": 1576,
+      "height": 1046,
+      "thumbnail": "../images/road-to-the-clouds-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "広い草地と大きな雲の下で、道路が右手前から奥へ延びる。",
+        "en": "A road stretching from the lower right into open grassland beneath large clouds."
+      },
+      "place": {
+        "ja": "Shenandoah",
+        "en": "Shenandoah"
+      },
+      "chapter": "mountains"
+    },
+    {
       "date": "2022-10-01",
       "camera": "NIKON Z 50",
       "exposure_seconds": 0.001,

@@ -75,6 +75,33 @@
       "chapter": "night"
     },
     {
+      "slug": "night-arches-and-fountains",
+      "title": {
+        "ja": "夜のアーチと噴水",
+        "en": "Night arches and fountains"
+      },
+      "place": {
+        "ja": "Washington, D.C.",
+        "en": "Washington, D.C."
+      },
+      "alt": {
+        "ja": "照らされた噴水の弧の向こうに、夜の石造アーチと柱が並ぶ。",
+        "en": "Illuminated arcs of water in front of a stone arch and pillars at night."
+      },
+      "date": "2008-10-29",
+      "camera": "NIKON D40",
+      "exposure_seconds": 0.2,
+      "aperture": 5,
+      "iso": 1600,
+      "focal_length_mm": 50,
+      "image": "../images/series-night-arches-and-fountains.jpg",
+      "width": 1200,
+      "height": 798,
+      "thumbnail": "../images/series-night-arches-and-fountains-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "night"
+    },
+    {
       "date": "2008-10-29",
       "camera": "NIKON D40",
       "exposure_seconds": 0.25,

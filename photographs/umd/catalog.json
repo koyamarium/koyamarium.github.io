@@ -1,8 +1,8 @@
 {
   "photographer": "Hiroshi Koyama",
   "title": {
-    "ja": "UMDの春",
-    "en": "Spring at UMD"
+    "ja": "UMDの春と日常",
+    "en": "Spring and daily life at UMD"
   },
   "photos": [
     {
@@ -303,6 +303,33 @@
       "thumbnail_height": 640,
       "thumbnail_width": 425,
       "width": 1047
+    },
+    {
+      "slug": "university-bookshop",
+      "title": {
+        "ja": "大学書店の通路",
+        "en": "An aisle in the university bookshop"
+      },
+      "place": {
+        "ja": "メリーランド大学カレッジパーク校",
+        "en": "University of Maryland, College Park"
+      },
+      "alt": {
+        "ja": "工学書などが並ぶ大学書店の棚と、奥へ続く通路。",
+        "en": "Shelves of engineering and other books lining an aisle in a university bookshop."
+      },
+      "date": "2007-08-01",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.016666666666666666,
+      "aperture": 5.6,
+      "iso": 800,
+      "focal_length_mm": 18,
+      "image": "../images/series-university-bookshop.jpg",
+      "width": 600,
+      "height": 398,
+      "thumbnail": "../images/series-university-bookshop-800.jpg",
+      "thumbnail_width": 480,
+      "chapter": "daily"
     }
   ]
 }

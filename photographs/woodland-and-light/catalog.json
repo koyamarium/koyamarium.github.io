@@ -1,0 +1,201 @@
+{
+  "photographer": "Hiroshi Koyama",
+  "title": {
+    "ja": "木立と光を歩く",
+    "en": "Walking among trees and light"
+  },
+  "photos": [
+    {
+      "slug": "pinecones-on-a-branch",
+      "title": {
+        "ja": "枝先の松ぼっくり",
+        "en": "Pinecones on a branch"
+      },
+      "place": {
+        "ja": "Great Falls",
+        "en": "Great Falls"
+      },
+      "alt": {
+        "ja": "青空と柔らかな緑を背景に、松の枝に二つの松ぼっくりが並ぶ。",
+        "en": "Two pinecones on a branch against blue sky and softly blurred foliage."
+      },
+      "date": "2007-03-19",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.001,
+      "aperture": 2.8,
+      "iso": 100,
+      "focal_length_mm": 105,
+      "image": "../images/series-pinecones-on-a-branch.jpg",
+      "width": 1200,
+      "height": 796,
+      "thumbnail": "../images/series-pinecones-on-a-branch-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "story"
+    },
+    {
+      "slug": "trees-and-the-sun",
+      "title": {
+        "ja": "木立と太陽",
+        "en": "Trees and the Sun"
+      },
+      "place": {
+        "ja": "Great Falls",
+        "en": "Great Falls"
+      },
+      "alt": {
+        "ja": "水辺の裸木を見上げ、曲がる幹の間に明るい太陽を捉えた風景。",
+        "en": "Bare trees curving above the water, with the bright Sun between their trunks."
+      },
+      "date": "2007-03-19",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002,
+      "aperture": 7.1,
+      "iso": 100,
+      "focal_length_mm": 10.5,
+      "image": "../images/series-trees-and-the-sun.jpg",
+      "width": 1000,
+      "height": 664,
+      "thumbnail": "../images/series-trees-and-the-sun-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "story"
+    },
+    {
+      "slug": "shadows-across-the-bridge",
+      "title": {
+        "ja": "橋を渡る影",
+        "en": "Shadows across the bridge"
+      },
+      "category": "Streets & architecture",
+      "date": "2007-03-19",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.00555555,
+      "aperture": 8,
+      "iso": 100,
+      "focal_length_mm": 28,
+      "image": "../images/shadows-across-the-bridge.jpg",
+      "width": 1047,
+      "height": 1576,
+      "thumbnail": "../images/shadows-across-the-bridge-800.jpg",
+      "thumbnail_width": 531,
+      "alt": {
+        "ja": "木造の橋の梁と手すりが奥へ続き、床に斜めの影を落とす。",
+        "en": "Wooden beams and railings receding along a bridge, casting diagonal shadows on the floor."
+      },
+      "place": {
+        "ja": "Great Falls",
+        "en": "Great Falls"
+      },
+      "chapter": "story"
+    },
+    {
+      "slug": "bridge-in-dappled-light",
+      "title": {
+        "ja": "木漏れ日の橋",
+        "en": "A bridge in dappled light"
+      },
+      "place": {
+        "ja": "Mount Vernon",
+        "en": "Mount Vernon"
+      },
+      "alt": {
+        "ja": "木陰の橋に光と影が落ち、手すりの先に明るい草地と柵が見える。",
+        "en": "Dappled light falling on a bridge leading out of shade toward a bright meadow and fence."
+      },
+      "date": "2008-08-03",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0025,
+      "aperture": 5.6,
+      "iso": 400,
+      "focal_length_mm": 70,
+      "image": "../images/series-bridge-in-dappled-light.jpg",
+      "width": 1200,
+      "height": 796,
+      "thumbnail": "../images/series-bridge-in-dappled-light-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "story"
+    },
+    {
+      "slug": "flowers-and-circles-of-light",
+      "title": {
+        "ja": "花と丸い光",
+        "en": "Flowers and circles of light"
+      },
+      "place": {
+        "ja": "Mount Vernon",
+        "en": "Mount Vernon"
+      },
+      "alt": {
+        "ja": "上方の赤い花の房から枝が斜めに伸び、背景に大きな丸い光がぼける。",
+        "en": "Red flower clusters above a diagonal branch and large circles of light in the blurred background."
+      },
+      "date": "2008-08-03",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.003125,
+      "aperture": 6.3,
+      "iso": 250,
+      "focal_length_mm": 200,
+      "image": "../images/series-flowers-and-circles-of-light.jpg",
+      "width": 664,
+      "height": 1000,
+      "thumbnail": "../images/series-flowers-and-circles-of-light-800.jpg",
+      "thumbnail_width": 531,
+      "chapter": "story"
+    },
+    {
+      "slug": "between-columns-and-light",
+      "title": {
+        "ja": "柱と光のあいだ",
+        "en": "Between columns and light"
+      },
+      "category": "Streets & architecture",
+      "date": "2008-08-03",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002,
+      "aperture": 6.3,
+      "iso": 320,
+      "focal_length_mm": 18,
+      "image": "../images/between-columns-and-light.jpg",
+      "width": 1047,
+      "height": 1576,
+      "thumbnail": "../images/between-columns-and-light-800.jpg",
+      "thumbnail_width": 531,
+      "alt": {
+        "ja": "暗い木造の建物の内側で、並ぶ柱の間から光が差し込み、床に影を作る。",
+        "en": "Light falling between wooden columns inside a dark building, casting shadows on the floor."
+      },
+      "place": {
+        "ja": "Mount Vernon",
+        "en": "Mount Vernon"
+      },
+      "chapter": "story"
+    },
+    {
+      "slug": "meadow-cart",
+      "title": {
+        "ja": "草原の荷車",
+        "en": "A cart in the meadow"
+      },
+      "category": "Nature",
+      "date": "2008-08-03",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002,
+      "aperture": 7.1,
+      "iso": 200,
+      "focal_length_mm": 10.5,
+      "image": "../images/meadow-cart.jpg",
+      "width": 1576,
+      "height": 1046,
+      "thumbnail": "../images/meadow-cart-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "青空と広い草地の中に置かれた、木の車輪と荷台の荷車。",
+        "en": "A cart with wooden wheels and a wooden bed in a broad green meadow beneath blue sky."
+      },
+      "place": {
+        "ja": "Mount Vernon",
+        "en": "Mount Vernon"
+      },
+      "chapter": "story"
+    }
+  ]
+}

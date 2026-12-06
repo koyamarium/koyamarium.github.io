@@ -1,0 +1,158 @@
+{
+  "photographer": "Hiroshi Koyama",
+  "title": {
+    "ja": "ガンの親子、水辺の朝",
+    "en": "Goslings by the water"
+  },
+  "photos": [
+    {
+      "slug": "come-this-way",
+      "title": {
+        "ja": "ついておいで",
+        "en": "Come this way"
+      },
+      "place": {
+        "ja": "米国の水辺",
+        "en": "Waterside, United States"
+      },
+      "alt": {
+        "ja": "舗装路を横切る親鳥が首を傾け、その左右をガンのひなが歩く。",
+        "en": "A goose lowering its head as goslings walk beside it across a paved road."
+      },
+      "date": "2008-05-04",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0008,
+      "aperture": 4.5,
+      "iso": 200,
+      "focal_length_mm": 200,
+      "image": "../images/series-come-this-way.jpg",
+      "width": 1200,
+      "height": 797,
+      "thumbnail": "../images/series-come-this-way-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "story"
+    },
+    {
+      "date": "2008-05-04",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.00039999998989452437,
+      "aperture": 5,
+      "iso": 320,
+      "focal_length_mm": 150,
+      "width": 1600,
+      "height": 1062,
+      "slug": "n17",
+      "title": {
+        "ja": "親子の行進",
+        "en": "Following the parent"
+      },
+      "alt": {
+        "ja": "舗装路を歩く親鳥と、その後ろを並んで追う三羽のひな。",
+        "en": "A goose walking along a paved path with three goslings following behind."
+      },
+      "image": "../nature-and-scenes/images/n17.jpg",
+      "thumbnail": "../nature-and-scenes/images/n17-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "story"
+    },
+    {
+      "slug": "running-gosling",
+      "title": {
+        "ja": "小さな一歩",
+        "en": "A small step"
+      },
+      "category": "Nature",
+      "date": "2008-05-04",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.0015625,
+      "aperture": 4.5,
+      "iso": 200,
+      "focal_length_mm": 200,
+      "image": "../images/running-gosling.jpg",
+      "width": 1600,
+      "height": 1132,
+      "thumbnail": "../images/running-gosling-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "舗装路で片脚を高く上げるガンのひなと、左へ伸びる影。",
+        "en": "A gosling lifting one leg high on a paved road, with its shadow stretching to the left."
+      },
+      "chapter": "story"
+    },
+    {
+      "slug": "goslings-in-the-grass",
+      "title": {
+        "ja": "草の中で寄り添う",
+        "en": "Nestled in the grass"
+      },
+      "category": "Nature",
+      "date": "2008-05-04",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002,
+      "aperture": 5,
+      "iso": 320,
+      "focal_length_mm": 200,
+      "image": "../images/goslings-in-the-grass.jpg",
+      "width": 1409,
+      "height": 936,
+      "thumbnail": "../images/goslings-in-the-grass-800.jpg",
+      "thumbnail_width": 800,
+      "alt": {
+        "ja": "柔らかな緑の草に囲まれ、数羽のガンのひなが寄り添う。",
+        "en": "Goslings huddling together in soft green grass."
+      },
+      "chapter": "story"
+    },
+    {
+      "slug": "small-life-at-the-water",
+      "title": {
+        "ja": "水辺の小さな姿",
+        "en": "A small life at the water"
+      },
+      "place": {
+        "ja": "米国の水辺",
+        "en": "Waterside, United States"
+      },
+      "alt": {
+        "ja": "親鳥の体と緑の前ぼけに囲まれ、岸辺に立つガンのひなが上を向く。",
+        "en": "A gosling looking up from the water’s edge, framed by a parent and blurred green leaves."
+      },
+      "date": "2008-05-04",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.002,
+      "aperture": 5,
+      "iso": 320,
+      "focal_length_mm": 200,
+      "image": "../images/series-small-life-at-the-water.jpg",
+      "width": 1200,
+      "height": 797,
+      "thumbnail": "../images/series-small-life-at-the-water-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "story"
+    },
+    {
+      "aperture": 5,
+      "camera": "NIKON D2X",
+      "date": "2008-05-04",
+      "exposure_seconds": 0.0004,
+      "focal_length_mm": 200,
+      "height": 1247,
+      "image": "../images/three-goslings.jpg",
+      "iso": 320,
+      "slug": "three-goslings",
+      "thumbnail": "../images/three-goslings-800.jpg",
+      "thumbnail_width": 800,
+      "width": 1553,
+      "title": {
+        "ja": "歩く3羽のひな",
+        "en": "Three goslings on the road"
+      },
+      "alt": {
+        "ja": "光を受けた舗装路を、背中を向けて歩く3羽のガンのひな。",
+        "en": "Three goslings walking away along a sunlit paved road."
+      },
+      "category": "Nature",
+      "chapter": "story"
+    }
+  ]
+}
