@@ -579,6 +579,29 @@
       "chapter": "mountains"
     },
     {
+      "slug": "droplets-of-time",
+      "title": {
+        "ja": "飛沫の時間",
+        "en": "An instant in spray"
+      },
+      "alt": {
+        "ja": "濡れた岩肌を伝う水が、細かな飛沫と粒に止まって見える。",
+        "en": "Water over wet stone, held as individual droplets and fine splashes."
+      },
+      "date": "2007-03-19",
+      "camera": "NIKON D2X",
+      "exposure_seconds": 0.001,
+      "aperture": 2.8,
+      "iso": 320,
+      "focal_length_mm": 98,
+      "image": "images/droplets-of-time.jpg",
+      "width": 1200,
+      "height": 796,
+      "thumbnail": "images/droplets-of-time-800.jpg",
+      "thumbnail_width": 800,
+      "chapter": "mountains"
+    },
+    {
       "date": "2007-03-19",
       "camera": "NIKON D2X",
       "exposure_seconds": 0.16666666666666666,
