@@ -8,7 +8,7 @@
 .nabe-japanese { font-size:1.15rem; letter-spacing:.18em; color:var(--muted); margin-bottom:.8rem; }
 .nabe-lead { font-family:var(--serif); font-size:clamp(1.35rem,2.3vw,1.8rem); line-height:1.5; margin-block:1.3rem .8rem; }
 .nabe-text-link { display:inline-block; margin:1rem 0 0 1rem; color:var(--accent-deep); text-underline-offset:.25em; }
-.nabe-hero-art img { width:100%; }
+.nabe-hero-art img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:3px; }
 .nabe-hero-art figcaption { text-align:center; color:var(--muted); font-size:.9rem; margin-top:.6rem; }
 .nabe-ribbon { background:var(--nabe-green); color:var(--paper); padding:1.2rem 0; }
 .nabe-ribbon .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem 1.5rem; font:1.05rem var(--serif); }
@@ -18,7 +18,7 @@
 .nabe-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; }
 .nabe-card { display:block; border:1px solid var(--line); text-decoration:none; background:var(--paper); }
 .nabe-card:hover { border-color:var(--accent); }
-.nabe-card img { width:100%; height:auto; aspect-ratio:1.9; object-fit:contain; background:var(--band); padding:.3rem; }
+.nabe-card img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:var(--band); }
 .nabe-card-copy { padding:1.4rem 1.6rem 1.6rem; }
 .nabe-card h3 { font-size:1.7rem; margin:.25rem 0 .6rem; }
 .nabe-card h3 span { display:inline-block; font: .95rem var(--sans); color:var(--muted); margin-left:.4rem; }
@@ -43,7 +43,7 @@
 .nabe-breadcrumb a { text-underline-offset:.2em; }
 .nabe-recipe-hero { display:grid; grid-template-columns:1.1fr 1fr; gap:2rem; align-items:center; padding-block:2rem; }
 .nabe-recipe-hero h1 { font-size:clamp(2.8rem,5.5vw,4.5rem); }
-.nabe-recipe-hero figure img { width:100%; }
+.nabe-recipe-hero figure img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:3px; }
 .nabe-recipe-hero figcaption { text-align:center; }
 .nabe-facts { border-block:1px solid var(--line); padding:.7rem 0; margin-top:1.4rem; font-weight:600; }
 .nabe-context { max-width:55rem; padding-block:1rem 2rem; color:var(--muted); }
@@ -76,7 +76,13 @@
 .nabe-related span { display:block; font:.9rem/1.6 var(--sans); color:var(--muted); margin-top:.4rem; }
 .nabe-sources { padding-bottom:2rem; }
 .nabe-sources ul { padding-left:1.2rem; }
-.nabe-home-feature img { width:100%; max-height:21rem; object-fit:contain; }
+.nabe-home-feature img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:3px; }
+.nabe-home-feature figcaption { margin-top:.4rem; }
+.nabe-image-note { margin-top:1rem; }
+.nabe-approach-note { padding-block:2rem; border-bottom:1px solid var(--line); }
+.nabe-approach-note h2 { font-size:1.5rem; margin-bottom:.7rem; }
+.nabe-approach-note p { max-width:54rem; }
+.nabe-approach-note a { color:var(--accent-deep); text-underline-offset:.2em; }
 @media(max-width:760px) {
  .nabe-hero,.nabe-recipe-hero,.nabe-heading,.nabe-last,.nabe-two,.nabe-cook-layout { grid-template-columns:1fr; gap:1.5rem; }
  .nabe-hero { padding-block:2.5rem; }

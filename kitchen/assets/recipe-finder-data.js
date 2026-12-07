@@ -670,7 +670,7 @@ const kitchenRecipeData = {
     {
       "title": "Sukiyaki",
       "label": "Nabe · 1 serving",
-      "image": "nabe-sukiyaki.svg",
+      "image": "nabe-sukiyaki-640.jpg",
       "path": "nabe/sukiyaki/",
       "options": [
         {
@@ -690,7 +690,7 @@ const kitchenRecipeData = {
     {
       "title": "Shabu-shabu",
       "label": "Nabe · 1 serving",
-      "image": "nabe-shabu-shabu.svg",
+      "image": "nabe-shabu-shabu-640.jpg",
       "path": "nabe/shabu-shabu/",
       "options": [
         {
@@ -714,7 +714,7 @@ const kitchenRecipeData = {
     {
       "title": "Mizutaki",
       "label": "Nabe · 1 serving",
-      "image": "nabe-mizutaki.svg",
+      "image": "nabe-mizutaki-640.jpg",
       "path": "nabe/mizutaki/",
       "options": [
         {
@@ -732,7 +732,7 @@ const kitchenRecipeData = {
     {
       "title": "Kimchi hot pot",
       "label": "Nabe · 1 serving",
-      "image": "nabe-kimchi-jjigae.svg",
+      "image": "nabe-kimchi-jjigae-640.jpg",
       "path": "nabe/kimchi-jjigae/",
       "options": [
         {
