@@ -283,6 +283,91 @@ const kitchenRecipeData = {
         "海苔",
         "のり"
       ]
+    },
+    "tofu": {
+      "name": "Firm tofu",
+      "terms": [
+        "tofu",
+        "firm tofu",
+        "豆腐"
+      ]
+    },
+    "napa": {
+      "name": "Napa cabbage",
+      "terms": [
+        "napa cabbage",
+        "chinese cabbage",
+        "白菜"
+      ]
+    },
+    "mushroom": {
+      "name": "Fresh mushrooms",
+      "terms": [
+        "mushrooms",
+        "mushroom",
+        "shiitake",
+        "cremini",
+        "きのこ",
+        "しいたけ"
+      ]
+    },
+    "scallion": {
+      "name": "Scallions",
+      "terms": [
+        "scallion",
+        "scallions",
+        "green onion",
+        "ねぎ"
+      ]
+    },
+    "mirin": {
+      "name": "Mirin",
+      "terms": [
+        "mirin",
+        "みりん"
+      ]
+    },
+    "kombu": {
+      "name": "Dried kombu",
+      "terms": [
+        "kombu",
+        "kelp",
+        "昆布"
+      ]
+    },
+    "hotpot-dip": {
+      "name": "Ponzu or sesame dipping sauce",
+      "terms": [
+        "hot pot dip",
+        "sesame dipping sauce",
+        "goma dare",
+        "ごまだれ"
+      ]
+    },
+    "ponzu": {
+      "name": "Ponzu",
+      "terms": [
+        "ponzu",
+        "ポン酢",
+        "ぽん酢"
+      ]
+    },
+    "pork-slices": {
+      "name": "Thin-sliced pork",
+      "terms": [
+        "pork shoulder",
+        "thin sliced pork",
+        "pork slices",
+        "豚肉",
+        "豚薄切り肉"
+      ]
+    },
+    "kimchi": {
+      "name": "Kimchi",
+      "terms": [
+        "kimchi",
+        "キムチ"
+      ]
     }
   },
   "recipes": [
@@ -579,6 +664,86 @@ const kitchenRecipeData = {
             "nori"
           ],
           "note": "Make the panda with rice and nori."
+        }
+      ]
+    },
+    {
+      "title": "Sukiyaki",
+      "label": "Nabe · 1 serving",
+      "image": "nabe-sukiyaki.svg",
+      "path": "nabe/sukiyaki/",
+      "options": [
+        {
+          "requires": [
+            "beef",
+            "tofu",
+            "napa",
+            "mushroom",
+            "scallion",
+            "soy",
+            "mirin",
+            "sugar"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Shabu-shabu",
+      "label": "Nabe · 1 serving",
+      "image": "nabe-shabu-shabu.svg",
+      "path": "nabe/shabu-shabu/",
+      "options": [
+        {
+          "requires": [
+            "beef",
+            "tofu",
+            "napa",
+            "mushroom",
+            "kombu",
+            {
+              "name": "Ponzu or sesame dipping sauce",
+              "anyOf": [
+                "ponzu",
+                "hotpot-dip"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mizutaki",
+      "label": "Nabe · 1 serving",
+      "image": "nabe-mizutaki.svg",
+      "path": "nabe/mizutaki/",
+      "options": [
+        {
+          "requires": [
+            "chicken-thigh",
+            "napa",
+            "tofu",
+            "mushroom",
+            "broth",
+            "ponzu"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Kimchi hot pot",
+      "label": "Nabe · 1 serving",
+      "image": "nabe-kimchi-jjigae.svg",
+      "path": "nabe/kimchi-jjigae/",
+      "options": [
+        {
+          "requires": [
+            "pork-slices",
+            "kimchi",
+            "tofu",
+            "napa",
+            "mushroom",
+            "broth"
+          ]
         }
       ]
     }
