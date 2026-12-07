@@ -88,6 +88,7 @@ nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
   .head-inner nav { flex-basis: 100%; flex-wrap: wrap; }
 }
 .ingredient-note { margin-top: .65rem; color: var(--muted); }
+.ingredient-card img.mentsuyu-product-photo { height:280px; aspect-ratio:auto; object-fit:contain; background:#fff; }
 :root { --serif: Georgia, "Times New Roman", serif; }
 .hero h1 { font-size: clamp(3rem, 6.4vw, 5.65rem); letter-spacing: -.035em; overflow-wrap: anywhere; }
 .hero h1.bento-title { font-size: clamp(3rem, 5.7vw, 5.2rem); letter-spacing: -.035em; }
