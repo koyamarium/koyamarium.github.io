@@ -320,13 +320,6 @@ const kitchenRecipeData = {
         "ねぎ"
       ]
     },
-    "mirin": {
-      "name": "Mirin",
-      "terms": [
-        "mirin",
-        "みりん"
-      ]
-    },
     "kombu": {
       "name": "Dried kombu",
       "terms": [
@@ -426,6 +419,15 @@ const kitchenRecipeData = {
         "cheese",
         "mozzarella",
         "チーズ"
+      ]
+    },
+    "panko": {
+      "name": "Panko breadcrumbs",
+      "terms": [
+        "panko",
+        "breadcrumbs",
+        "bread crumbs",
+        "パン粉"
       ]
     }
   },
@@ -740,7 +742,6 @@ const kitchenRecipeData = {
             "mushroom",
             "scallion",
             "soy",
-            "mirin",
             "sugar"
           ]
         }
@@ -869,6 +870,34 @@ const kitchenRecipeData = {
             "ketchup",
             "oil"
           ]
+        }
+      ]
+    },
+    {
+      "title": "Scoop korokke",
+      "label": "Remade in Japan · 1 serving",
+      "image": "remade-korokke-640.jpg",
+      "path": "recipes/korokke/",
+      "options": [
+        {
+          "requires": [
+            "potato",
+            "ground-beef",
+            "onion",
+            "panko",
+            "oil",
+            "salt"
+          ]
+        },
+        {
+          "requires": [
+            "potato",
+            "onion",
+            "panko",
+            "oil",
+            "salt"
+          ],
+          "note": "Use the meat-free potato version and water option; the serving sauce is optional."
         }
       ]
     }
