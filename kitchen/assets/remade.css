@@ -1,0 +1,42 @@
+
+.remade-skip { position:absolute; top:-5rem; left:1rem; padding:.5rem 1rem; background:var(--ink); color:var(--paper); z-index:5; }
+.remade-skip:focus { top:1rem; }
+.remade-page h1 { font-size:clamp(3rem,6.5vw,5.6rem); line-height:1.04; letter-spacing:-.04em; }
+.remade-hero,.remade-recipe-hero { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; padding-block:4rem; }
+.remade-ja { color:var(--muted); margin-bottom:1rem; }
+.remade-lead { font:1.5rem/1.5 var(--serif); margin:1.4rem 0 .8rem; }
+.remade-page figure img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:3px; }
+.remade-page figcaption { color:var(--muted); font-size:.9rem; margin-top:.45rem; }
+.remade-intro { display:grid; grid-template-columns:1fr 1.2fr; gap:3rem; }
+.remade-intro p+p { margin-top:1rem; }
+.remade-page a:not(.button) { text-underline-offset:.2em; }
+.remade-jumps { flex-wrap:wrap; gap:.6rem 1.5rem; margin:1.5rem 0 2rem; font-size:1rem; white-space:normal; }
+.remade-jumps a { padding:.3rem 0; border-bottom:1px solid var(--line); }
+.remade-entry { display:grid; grid-template-columns:1fr 1fr; gap:3rem; border-top:1px solid var(--line); padding-block:3rem; align-items:center; }
+.remade-entry:nth-child(even) figure { order:2; }
+.remade-entry h2 { margin-bottom:.5rem; }
+.remade-tag { font-family:var(--serif); font-size:1.25rem; margin-bottom:1rem; }
+.remade-entry dl { margin:0; }
+.remade-entry dl>div+div { margin-top:.75rem; }
+.remade-entry dt { font-size:.9rem; color:var(--accent-deep); font-weight:700; }
+.remade-entry dd { margin:.1rem 0 0; }
+.remade-source { display:inline-block; margin-left:1rem; font-size:.9rem; }
+.remade-notes { color:var(--muted); border-top:1px solid var(--line); }
+.remade-notes h2 { font:700 1.1rem var(--sans); margin:1.2rem 0 .7rem; }
+.remade-notes p+p { margin-top:.8rem; }
+.remade-crumb { padding-top:1.5rem; font-size:.9rem; color:var(--muted); }
+.remade-recipe-hero { padding-block:2rem; }
+.remade-recipe-hero h1 { font-size:clamp(2.6rem,5vw,4rem); }
+.remade-facts { border-block:1px solid var(--line); margin-top:1.3rem; padding:.6rem 0; }
+.remade-story { padding-block:1rem; max-width:54rem; color:var(--muted); }
+.remade-recipe .shortcut-notes h2 { margin-top:0; }
+.remade-ingredients { list-style:none; margin:0 0 1rem; padding:0; }
+.remade-ingredients li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.2rem 1rem; padding:.6rem 0; border-bottom:1px solid var(--line); }
+.remade-steps li { padding-left:.5rem; margin-bottom:1.5rem; }
+.remade-steps h3 { font-size:1.25rem; margin-bottom:.5rem; }
+.remade-related { flex-wrap:wrap; white-space:normal; margin-bottom:1rem; }
+.remade-allergens { margin-top:1rem; font-size:.95rem; }
+.remade-home img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:3px; }
+.remade-home figcaption { font-size:.9rem; color:var(--muted); margin-top:.4rem; }
+@media(max-width:760px) { .remade-hero,.remade-recipe-hero,.remade-intro,.remade-entry { grid-template-columns:1fr; gap:1.5rem; } .remade-hero { padding-block:2.5rem; } .remade-entry:nth-child(even) figure { order:0; } .remade-story { width:calc(100% - 2rem); } }
+@media print { .site-head,.remade-recipe-hero figure,.button,.remade-related,.footer { display:none; } .remade-recipe-hero { display:block; } }

@@ -1,0 +1,11 @@
+
+.shortcut-notes { margin:1.3rem 0; padding:1rem 1.2rem; background:var(--band); border-left:3px solid var(--accent); }
+.shortcut-notes h2 { font:700 1.1rem var(--sans); margin:0 0 .8rem; }
+.shortcut-notes dl { margin:0; }
+.shortcut-notes dl>div+div { margin-top:.7rem; }
+.shortcut-notes dt { font-weight:700; }
+.shortcut-notes dd { margin:.15rem 0 0; }
+.shortcut-notes .shortcut-approach { font-size:.9rem; margin-top:.8rem; }
+.shortcut-notes a { color:var(--accent-deep); text-underline-offset:.2em; }
+.nabe-page .shortcut-notes { width:min(1120px,calc(100% - 3rem)); margin:1rem auto 2rem; }
+@media(max-width:740px) { .nabe-page .shortcut-notes { width:calc(100% - 2rem); } }

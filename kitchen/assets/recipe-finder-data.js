@@ -368,6 +368,65 @@ const kitchenRecipeData = {
         "kimchi",
         "キムチ"
       ]
+    },
+    "spaghetti": {
+      "name": "Spaghetti",
+      "terms": [
+        "pasta",
+        "spaghetti",
+        "スパゲティ",
+        "パスタ"
+      ]
+    },
+    "green-pepper": {
+      "name": "Green bell pepper",
+      "terms": [
+        "green pepper",
+        "bell pepper",
+        "ピーマン"
+      ]
+    },
+    "ramen-packet": {
+      "name": "Ramen packet with soup",
+      "terms": [
+        "ramen",
+        "instant ramen",
+        "ラーメン"
+      ]
+    },
+    "frozen-spinach": {
+      "name": "Frozen spinach",
+      "terms": [
+        "spinach",
+        "frozen spinach",
+        "ほうれん草"
+      ]
+    },
+    "corn": {
+      "name": "Sweetcorn",
+      "terms": [
+        "corn",
+        "sweetcorn",
+        "コーン"
+      ]
+    },
+    "mochi": {
+      "name": "Plain cooking mochi",
+      "terms": [
+        "mochi",
+        "kirimochi",
+        "rice cakes",
+        "餅",
+        "もち"
+      ]
+    },
+    "cheese": {
+      "name": "Shredded cheese",
+      "terms": [
+        "cheese",
+        "mozzarella",
+        "チーズ"
+      ]
     }
   },
   "recipes": [
@@ -743,6 +802,72 @@ const kitchenRecipeData = {
             "napa",
             "mushroom",
             "broth"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Napolitan",
+      "label": "Remade in Japan · 1 serving",
+      "image": "remade-napolitan-640.jpg",
+      "path": "recipes/napolitan/",
+      "options": [
+        {
+          "requires": [
+            "spaghetti",
+            "sausage",
+            "onion",
+            "green-pepper",
+            "ketchup",
+            "oil"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Weeknight ramen",
+      "label": "Remade in Japan · 1 serving",
+      "image": "remade-quick-ramen-640.jpg",
+      "path": "recipes/quick-ramen/",
+      "options": [
+        {
+          "requires": [
+            "ramen-packet",
+            "frozen-spinach",
+            "corn"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mochi pizza",
+      "label": "Remade in Japan · 1 serving",
+      "image": "remade-mochi-pizza-640.jpg",
+      "path": "recipes/mochi-pizza/",
+      "options": [
+        {
+          "requires": [
+            "mochi",
+            "cheese",
+            "ketchup",
+            "oil"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "No-wrap omurice",
+      "label": "Remade in Japan · 1 serving",
+      "image": "remade-omurice-640.jpg",
+      "path": "recipes/omurice/",
+      "options": [
+        {
+          "requires": [
+            "rice",
+            "egg",
+            "onion",
+            "ketchup",
+            "oil"
           ]
         }
       ]
