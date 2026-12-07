@@ -1,11 +1,19 @@
 
 .shortcut-notes { margin:1.3rem 0; padding:1rem 1.2rem; background:var(--band); border-left:3px solid var(--accent); }
 .shortcut-notes h2 { font:700 1.1rem var(--sans); margin:0 0 .8rem; }
-.shortcut-notes dl { margin:0; }
-.shortcut-notes dl>div+div { margin-top:.7rem; }
+.shortcut-notes dl { margin:1rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 1.5rem; }
+.shortcut-notes dl>div { min-width:0; }
+.shortcut-notes dl>div:last-child { grid-column:1 / -1; }
 .shortcut-notes dt { font-weight:700; }
 .shortcut-notes dd { margin:.15rem 0 0; }
+.shortcut-notes .recipe-time { margin:0 0 .4rem; }
+.shortcut-notes .recipe-time strong { display:block; font-size:1.15rem; }
+.shortcut-notes .recipe-time span { display:block; font-size:.9rem; margin-top:.2rem; }
+.shortcut-notes .recipe-time-basis { margin:.35rem 0 0; }
+.shortcut-notes .recipe-time-detail { margin:.6rem 0; }
+.shortcut-notes .recipe-time-detail summary { cursor:pointer; text-decoration:underline; text-underline-offset:.15em; }
+.shortcut-notes .recipe-time-detail p { margin:.5rem 0; }
 .shortcut-notes .shortcut-approach { font-size:.9rem; margin-top:.8rem; }
 .shortcut-notes a { color:var(--accent-deep); text-underline-offset:.2em; }
 .nabe-page .shortcut-notes { width:min(1120px,calc(100% - 3rem)); margin:1rem auto 2rem; }
-@media(max-width:740px) { .nabe-page .shortcut-notes { width:calc(100% - 2rem); } }
+@media(max-width:740px) { .nabe-page .shortcut-notes { width:calc(100% - 2rem); } .shortcut-notes dl { grid-template-columns:1fr; } }

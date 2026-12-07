@@ -320,31 +320,6 @@ const kitchenRecipeData = {
         "ねぎ"
       ]
     },
-    "kombu": {
-      "name": "Dried kombu",
-      "terms": [
-        "kombu",
-        "kelp",
-        "昆布"
-      ]
-    },
-    "hotpot-dip": {
-      "name": "Ponzu or sesame dipping sauce",
-      "terms": [
-        "hot pot dip",
-        "sesame dipping sauce",
-        "goma dare",
-        "ごまだれ"
-      ]
-    },
-    "ponzu": {
-      "name": "Ponzu",
-      "terms": [
-        "ponzu",
-        "ポン酢",
-        "ぽん酢"
-      ]
-    },
     "pork-slices": {
       "name": "Thin-sliced pork",
       "terms": [
@@ -731,9 +706,7 @@ const kitchenRecipeData = {
             "tofu",
             "napa",
             "mushroom",
-            "scallion",
-            "soy",
-            "sugar"
+            "mentsuyu"
           ]
         }
       ]
@@ -750,14 +723,7 @@ const kitchenRecipeData = {
             "tofu",
             "napa",
             "mushroom",
-            "kombu",
-            {
-              "name": "Ponzu or sesame dipping sauce",
-              "anyOf": [
-                "ponzu",
-                "hotpot-dip"
-              ]
-            }
+            "mentsuyu"
           ]
         }
       ]
@@ -771,11 +737,10 @@ const kitchenRecipeData = {
         {
           "requires": [
             "chicken-thigh",
-            "napa",
             "tofu",
+            "napa",
             "mushroom",
-            "broth",
-            "ponzu"
+            "mentsuyu"
           ]
         }
       ]
@@ -793,7 +758,7 @@ const kitchenRecipeData = {
             "tofu",
             "napa",
             "mushroom",
-            "broth"
+            "mentsuyu"
           ]
         }
       ]
