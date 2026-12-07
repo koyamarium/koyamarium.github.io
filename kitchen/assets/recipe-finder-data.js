@@ -395,6 +395,36 @@ const kitchenRecipeData = {
         "mozzarella",
         "チーズ"
       ]
+    },
+    "daikon": {
+      "name": "Daikon radish",
+      "terms": [
+        "daikon",
+        "大根"
+      ]
+    },
+    "miso": {
+      "name": "White miso",
+      "terms": [
+        "shiro miso",
+        "white miso paste",
+        "白みそ"
+      ]
+    },
+    "kombu-powder": {
+      "name": "Kombu dashi powder",
+      "terms": [
+        "kombu stock powder",
+        "昆布だしの素"
+      ]
+    },
+    "uncooked-rice": {
+      "name": "Uncooked white rice",
+      "terms": [
+        "dry white rice",
+        "raw white rice",
+        "生米"
+      ]
     }
   },
   "recipes": [
@@ -826,6 +856,24 @@ const kitchenRecipeData = {
             "ketchup",
             "oil"
           ]
+        }
+      ]
+    },
+    {
+      "title": "Furofuki daikon",
+      "label": "Beyond basics · 2 servings · 95–125 min estimate",
+      "image": "techniques/furofuki-daikon.jpg",
+      "path": "recipes/furofuki-daikon/",
+      "options": [
+        {
+          "requires": [
+            "daikon",
+            "uncooked-rice",
+            "kombu-powder",
+            "miso",
+            "sugar"
+          ],
+          "note": "Two cooking stages and a separate miso glaze; not a quick recipe."
         }
       ]
     }
