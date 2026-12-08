@@ -425,6 +425,42 @@ const kitchenRecipeData = {
         "raw white rice",
         "生米"
       ]
+    },
+    "spinach": {
+      "name": "Fresh spinach",
+      "terms": [
+        "spinach",
+        "ほうれん草"
+      ]
+    },
+    "sesame": {
+      "name": "White sesame seeds",
+      "terms": [
+        "toasted sesame seeds",
+        "白ごま"
+      ]
+    },
+    "cod": {
+      "name": "Cod portions",
+      "terms": [
+        "cod",
+        "たら",
+        "鱈"
+      ]
+    },
+    "ginger": {
+      "name": "Fresh ginger",
+      "terms": [
+        "ginger",
+        "しょうが"
+      ]
+    },
+    "bok-choy": {
+      "name": "Baby bok choy",
+      "terms": [
+        "bok choy",
+        "青梗菜"
+      ]
     }
   },
   "recipes": [
@@ -874,6 +910,44 @@ const kitchenRecipeData = {
             "sugar"
           ],
           "note": "Two cooking stages and a separate miso glaze; not a quick recipe."
+        }
+      ]
+    },
+    {
+      "title": "Spinach & carrot shiraae",
+      "label": "The Japanese Table · 2 servings · 40–55 min estimate",
+      "image": "japanese-table/shiraae.jpg",
+      "path": "recipes/shiraae/",
+      "options": [
+        {
+          "requires": [
+            "tofu",
+            "spinach",
+            "carrot",
+            "sesame",
+            "miso",
+            "sugar",
+            "soy"
+          ],
+          "note": "Contains soy, sesame and wheat with standard soy sauce. Check the recipe and product labels."
+        }
+      ]
+    },
+    {
+      "title": "Ginger-simmered cod",
+      "label": "The Japanese Table · 2 servings · 35–45 min estimate; thawing extra",
+      "image": "japanese-table/ginger-cod.jpg",
+      "path": "recipes/ginger-cod/",
+      "options": [
+        {
+          "requires": [
+            "cod",
+            "bok-choy",
+            "ginger",
+            "soy",
+            "sugar"
+          ],
+          "note": "Contains fish, soy and wheat with standard soy sauce. Check the recipe and product labels."
         }
       ]
     }
