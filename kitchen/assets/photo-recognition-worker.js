@@ -10,7 +10,7 @@ self.onmessage = async event => {
   if (!Number.isInteger(id) || typeof image !== 'string' || !image.startsWith('data:image/jpeg;') || !Array.isArray(labels) || labels.length > 40) return;
   try {
     if (!detector) {
-      self.postMessage({id, type:'status', text:'Loading the recognition model for this browser…'});
+      self.postMessage({id, type:'status', text:'Preparing the recognition model; reusing saved files when available…'});
       detector = await pipeline('zero-shot-object-detection', 'Xenova/owlvit-base-patch32', {
         revision:'b75f4e52949639c3bb0b96546ea4149482f6e7ef', device:'wasm', dtype:'q8',
         progress_callback: progress => {

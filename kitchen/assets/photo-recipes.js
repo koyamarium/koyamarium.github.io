@@ -92,11 +92,11 @@
     if (!imageData) return; const id=++runId; invalidate();$('photo-analyze').disabled=true;$('photo-cancel').hidden=false;$('photo-progress').hidden=true;
     try {
       if (!worker) {
-        worker=new Worker(new URL('photo-recognition-worker.js?v=20261208-photo',scriptURL),{type:'module'});
+        worker=new Worker(new URL('photo-recognition-worker.js?v=20261208-cache',scriptURL),{type:'module'});
         worker.onmessage=event=>{
           const m=event.data;if(m.id!==runId)return;
           if(m.type==='status'){$('photo-model-status').textContent=m.text;}
-          if(m.type==='progress'){$('photo-progress').hidden=false;$('photo-progress').value=m.percent;$('photo-model-status').textContent='Downloading the recognition model: '+m.percent+'%';}
+          if(m.type==='progress'){$('photo-progress').hidden=false;$('photo-progress').value=m.percent;$('photo-model-status').textContent='Preparing the recognition model: '+m.percent+'%';}
           if(m.type==='error'){finish();$('photo-model-status').textContent=m.text;stopWorker();showReview();}
           if(m.type==='result'){finish();applyDetections(m.detections);idleTimeout=setTimeout(stopWorker,120000);}
         };
