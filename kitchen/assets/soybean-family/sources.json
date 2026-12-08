@@ -103,5 +103,36 @@
     "changes": "Wikimedia thumbnail only; no local image edits.",
     "checked": "2026-12-08",
     "bytes": 81830
+  },
+  {
+    "key": "soy-milk",
+    "file": "soy-milk.jpg",
+    "title": "File:Soy milk.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Soy_milk.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Soy_milk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Soy_milk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "artist": "LinasD",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "bae2b4ef53410662211ce45fcad751c5b04170c8592d16c5d47c98dbc6bc5947",
+    "changes": "Wikimedia-provided image; no local image edits.",
+    "checked": "2026-12-08",
+    "bytes": 252115
+  },
+  {
+    "key": "kinako",
+    "file": "kinako.jpg",
+    "title": "File:Kinako dango in Isezakicho.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kinako_dango_in_Isezakicho.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Kinako_dango_in_Isezakicho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Kinako_dango_in_Isezakicho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "artist": "akira yamada from Yokohama (横浜市中区伊勢佐木町 - Isezakicho)",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "f2bb9ca679b85bfbc07483bcd3daa02e818c0d5cb57c1fad6afd05fa03ce51eb",
+    "changes": "Wikimedia-provided image; no local image edits.",
+    "checked": "2026-12-08",
+    "bytes": 116981,
+    "caption": "Kinako is the roasted soybean powder coating the dango shown."
   }
 ]
