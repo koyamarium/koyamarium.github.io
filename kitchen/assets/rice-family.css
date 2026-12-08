@@ -2,3 +2,5 @@
 
 .rice-family-bridge{border-left:3px solid var(--accent);background:var(--band);padding:1rem;margin-top:1.2rem}.rice-family-bridge h3{margin:0;font-size:1.3rem}.rice-family-bridge p{font-size:1rem;line-height:1.7}
 .rice-at-glance{white-space:normal}
+
+.rice-fillings{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.5rem}.rice-fillings>h3{font-size:1.8rem;margin-top:0}.rice-fillings>p{max-width:850px}.rice-filling-group{margin-top:1.5rem}.rice-filling-group h4{font-family:var(--serif);font-size:1.35rem;margin:0 0 .8rem}.rice-filling-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 2rem;margin:0}.rice-filling-list>div{border-top:1px solid var(--line);padding-top:.8rem;min-width:0}.rice-filling-list dt{font-weight:700;font-size:1.1rem}.rice-filling-list dt span{display:block;font-weight:400;font-size:1rem;color:var(--muted)}.rice-filling-list dd{margin:.35rem 0 0}.rice-filling-list dd strong{font-size:1rem}.rice-filling-list dd p{font-size:1rem;margin-top:.3rem;line-height:1.7}@media(max-width:600px){.rice-filling-list{grid-template-columns:1fr}}
