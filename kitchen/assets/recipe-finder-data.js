@@ -11,14 +11,17 @@ const kitchenRecipeData = {
       ]
     },
     "rice": {
-      "name": "Rice",
+      "name": "Cooked rice",
       "terms": [
         "Cooked rice",
         "cooked white rice",
         "white rice",
         "ご飯",
         "ごはん",
-        "米"
+        "米",
+        "Rice",
+        "rice",
+        "cooked rice"
       ]
     },
     "chicken": {
@@ -29,19 +32,6 @@ const kitchenRecipeData = {
         "minced chicken",
         "鶏ひき肉",
         "鶏挽肉"
-      ]
-    },
-    "chicken-thigh": {
-      "name": "Boneless chicken thigh",
-      "terms": [
-        "Boneless, skinless chicken thigh",
-        "Boneless skinless chicken thighs",
-        "chicken thigh",
-        "chicken thighs",
-        "boneless chicken thighs",
-        "鶏もも肉",
-        "鶏もも",
-        "とりもも肉"
       ]
     },
     "pork": {
@@ -72,10 +62,7 @@ const kitchenRecipeData = {
         "shaved beef",
         "thin sliced steak",
         "牛肉",
-        "牛薄切り肉",
-        "shaved steak",
-        "beef shabu shabu",
-        "shabu shabu beef"
+        "牛薄切り肉"
       ]
     },
     "cucumber": {
@@ -99,24 +86,30 @@ const kitchenRecipeData = {
       ]
     },
     "potato": {
-      "name": "Potatoes",
+      "name": "Potato",
       "terms": [
         "Peeled yellow potato",
         "Yellow potato",
         "potato",
         "yellow potatoes",
         "じゃがいも",
-        "ジャガイモ"
+        "ジャガイモ",
+        "Potatoes",
+        "potatoes",
+        "Potato"
       ]
     },
     "onion": {
-      "name": "Onions",
+      "name": "Onion",
       "terms": [
         "Yellow onion",
         "onion",
         "yellow onions",
         "玉ねぎ",
-        "タマネギ"
+        "タマネギ",
+        "Onions",
+        "onions",
+        "Onion"
       ]
     },
     "broccoli": {
@@ -128,7 +121,7 @@ const kitchenRecipeData = {
       ]
     },
     "mentsuyu": {
-      "name": "Mentsuyu",
+      "name": "Mentsuyu (Japanese soup base)",
       "terms": [
         "Mentsuyu, 4× concentrate",
         "tsuyu",
@@ -136,7 +129,11 @@ const kitchenRecipeData = {
         "noodle soup base",
         "japanese noodle soup base",
         "めんつゆ",
-        "麺つゆ"
+        "麺つゆ",
+        "Mentsuyu",
+        "mentsuyu",
+        "Japanese soup base",
+        "Mentsuyu (Japanese soup base)"
       ]
     },
     "oil": {
@@ -320,6 +317,19 @@ const kitchenRecipeData = {
         "ねぎ"
       ]
     },
+    "chicken-thigh": {
+      "name": "Chicken thighs",
+      "terms": [
+        "chicken thigh",
+        "boneless chicken",
+        "鶏もも肉",
+        "鶏肉",
+        "Chicken thigh",
+        "chicken thighs",
+        "boneless chicken thighs",
+        "Chicken thighs"
+      ]
+    },
     "pork-slices": {
       "name": "Thin-sliced pork",
       "terms": [
@@ -465,6 +475,41 @@ const kitchenRecipeData = {
   },
   "recipes": [
     {
+      "title": "Chicken & egg rice bowl",
+      "label": "Oyakodon · 1 serving · 20–30 min estimate",
+      "image": "oyakodon.webp",
+      "path": "recipes/oyakodon/",
+      "options": [
+        {
+          "requires": [
+            "rice",
+            "chicken-thigh",
+            "onion",
+            "egg",
+            "mentsuyu"
+          ],
+          "note": "Start with thawed chicken thighs and warm cooked rice. Rice cooking and thawing are extra."
+        }
+      ]
+    },
+    {
+      "title": "Beef & onion rice bowl",
+      "label": "Gyudon · 1 serving · 20–25 min estimate",
+      "image": "gyudon.webp",
+      "path": "recipes/gyudon/",
+      "options": [
+        {
+          "requires": [
+            "rice",
+            "beef",
+            "onion",
+            "mentsuyu"
+          ],
+          "note": "Use thawed presliced beef and warm cooked rice. Rice cooking and thawing are extra."
+        }
+      ]
+    },
+    {
       "title": "Japanese rolled omelet",
       "label": "Dashimaki tamago · 1 serving",
       "image": "dashimaki.webp",
@@ -534,39 +579,6 @@ const kitchenRecipeData = {
         "ingredient": "cucumber",
         "note": "Add your cucumber for a three-color bowl."
       }
-    },
-    {
-      "title": "Chicken and egg rice bowl",
-      "label": "Oyakodon · One skillet · 1 serving",
-      "image": "oyakodon.webp",
-      "path": "recipes/oyakodon/",
-      "options": [
-        {
-          "requires": [
-            "rice",
-            "chicken-thigh",
-            "onion",
-            "egg",
-            "mentsuyu"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Beef and onion rice bowl",
-      "label": "Gyudon · One skillet · 1 serving",
-      "image": "gyudon.webp",
-      "path": "recipes/gyudon/",
-      "options": [
-        {
-          "requires": [
-            "rice",
-            "beef",
-            "onion",
-            "mentsuyu"
-          ]
-        }
-      ]
     },
     {
       "title": "Beef and onion in tomato gravy",
@@ -825,72 +837,6 @@ const kitchenRecipeData = {
             "napa",
             "mushroom",
             "mentsuyu"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Napolitan",
-      "label": "Remade in Japan · 1 serving",
-      "image": "remade-napolitan-640.jpg",
-      "path": "recipes/napolitan/",
-      "options": [
-        {
-          "requires": [
-            "spaghetti",
-            "sausage",
-            "onion",
-            "green-pepper",
-            "ketchup",
-            "oil"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Weeknight ramen",
-      "label": "Remade in Japan · 1 serving",
-      "image": "remade-quick-ramen-640.jpg",
-      "path": "recipes/quick-ramen/",
-      "options": [
-        {
-          "requires": [
-            "ramen-packet",
-            "frozen-spinach",
-            "corn"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Mochi pizza",
-      "label": "Remade in Japan · 1 serving",
-      "image": "remade-mochi-pizza-640.jpg",
-      "path": "recipes/mochi-pizza/",
-      "options": [
-        {
-          "requires": [
-            "mochi",
-            "cheese",
-            "ketchup",
-            "oil"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "No-wrap omurice",
-      "label": "Remade in Japan · 1 serving",
-      "image": "remade-omurice-640.jpg",
-      "path": "recipes/omurice/",
-      "options": [
-        {
-          "requires": [
-            "rice",
-            "egg",
-            "onion",
-            "ketchup",
-            "oil"
           ]
         }
       ]
