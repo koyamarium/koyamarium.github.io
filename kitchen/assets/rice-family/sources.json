@@ -53,5 +53,35 @@
     "changes": "Wikimedia-provided image; no local image edits.",
     "checked": "2026-12-08",
     "bytes": 278404
+  },
+  {
+    "key": "sushi-rolls",
+    "file": "sushi-rolls.jpg",
+    "title": "File:Makizushi.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Makizushi.jpg",
+    "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Makizushi.jpg/960px-Makizushi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Makizushi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "artist": "Till Krech",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "dfffb6606048043a246b441def92c9cfa5f9be77486c658ec344d69674ccdee2",
+    "checked": "2026-12-08",
+    "changes": "Wikimedia-provided thumbnail; no local image edits.",
+    "bytes": 103232
+  },
+  {
+    "key": "onigiri",
+    "file": "onigiri.jpg",
+    "title": "File:Onigiri 001.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Onigiri_001.jpg",
+    "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Onigiri_001.jpg/960px-Onigiri_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Onigiri_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "artist": "Ocdp",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "df06ad6ec66187d2d7dcb6f2eb015c7b691ada3c9823a48df155d9eddd624736",
+    "checked": "2026-12-08",
+    "changes": "Wikimedia-provided thumbnail; no local image edits.",
+    "bytes": 98142
   }
 ]
