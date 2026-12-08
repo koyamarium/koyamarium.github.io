@@ -88,5 +88,20 @@
     "changes": "Wikimedia thumbnail only; no local image edits.",
     "checked": "2026-12-08",
     "bytes": 132016
+  },
+  {
+    "key": "natto",
+    "file": "natto.jpg",
+    "title": "File:Natto mixed.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Natto_mixed.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Natto_mixed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Natto_mixed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "artist": "User:Gleam",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "ed232bdf9d533d45388ea0b79c3b7f8a07b39b07374ba4bce37b4d8d409ed11d",
+    "changes": "Wikimedia thumbnail only; no local image edits.",
+    "checked": "2026-12-08",
+    "bytes": 81830
   }
 ]
