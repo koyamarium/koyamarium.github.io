@@ -1,0 +1,68 @@
+[
+  {
+    "key": "hakusai",
+    "file": "hakusai.jpg",
+    "type": "AI-generated food illustration",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: photorealistic-natural. Asset type: one standalone landscape 4:3 editorial food photograph for an English Japanese-pickle gallery. An ordinary SMALL serving of Japanese tsukemono in a shallow simple white ceramic side dish, on a pale wood kitchen table. Close three-quarter overhead angle, natural soft window light, appetizing realistic vegetable texture, subtle brine sheen, food is the focus and fills the central 75% of the frame. No text, no jars, no cutlery, no raw whole vegetables, no hands, no rice, no other dishes, no garnish except the vegetable's own leaves if specified. Not a Western dill-pickle jar, no olives, no salad dressing. Show this one vegetable in the described finished pickle style: Hakusai-zuke, lightly salt-pickled NAPA CABBAGE: a modest folded mound of chopped pale white broad rib pieces and tender wrinkled pale yellow-green napa leaves, distinct crinkly leafy texture; moist lightly translucent softened ribs. Only napa cabbage, no carrots, no red chili, no kimchi-red paste. Ordinary pale Japanese hakusai pickles.",
+    "created": "2026-12-08",
+    "sha256": "46893799ee79f8bca496161be9dea02fd13a020d31ff01590feb728810ef15e1",
+    "bytes": 142235,
+    "processing": "Resized to 960 px maximum dimension and encoded as JPEG; no content changes."
+  },
+  {
+    "key": "cabbage",
+    "file": "cabbage.jpg",
+    "type": "AI-generated food illustration",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: photorealistic-natural. Asset type: one standalone landscape 4:3 editorial food photograph for an English Japanese-pickle gallery. An ordinary SMALL serving of Japanese tsukemono in a shallow simple white ceramic side dish, on a pale wood kitchen table. Close three-quarter overhead angle, natural soft window light, appetizing realistic vegetable texture, subtle brine sheen, food is the focus and fills the central 75% of the frame. No text, no jars, no cutlery, no raw whole vegetables, no hands, no rice, no other dishes, no garnish except the vegetable's own leaves if specified. Not a Western dill-pickle jar, no olives, no salad dressing. Show this one vegetable in the described finished pickle style: Lightly salt-pickled regular GREEN CABBAGE: thin short ribbons and small flat overlapping squares of pale green and white smooth round-cabbage leaves, fresh crisp thin layered texture with light brine sheen. Clearly regular cabbage leaves rather than thick wrinkled napa cabbage. No red cabbage, no carrots, no mayo, not coleslaw.",
+    "created": "2026-12-08",
+    "sha256": "26a184c8b9ed803a364029773970a46a694d7301c0806a3d6501a9ea5db5a3bb",
+    "bytes": 142458,
+    "processing": "Resized to 960 px maximum dimension and encoded as JPEG; no content changes."
+  },
+  {
+    "key": "cucumber",
+    "file": "cucumber.jpg",
+    "type": "AI-generated food illustration",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: photorealistic-natural. Asset type: one standalone landscape 4:3 editorial food photograph for an English Japanese-pickle gallery. An ordinary SMALL serving of Japanese tsukemono in a shallow simple white ceramic side dish, on a pale wood kitchen table. Close three-quarter overhead angle, natural soft window light, appetizing realistic vegetable texture, subtle brine sheen, food is the focus and fills the central 75% of the frame. No text, no jars, no cutlery, no raw whole vegetables, no hands, no rice, no other dishes, no garnish except the vegetable's own leaves if specified. Not a Western dill-pickle jar, no olives, no salad dressing. Show this one vegetable in the described finished pickle style: Japanese cucumber asazuke: crisp oblique bite-size cucumber slices, dark green bumpy skins and pale green juicy interiors with small seeds. A small mound of plain lightly salt-pickled Japanese cucumber. Not thick American dill chips, no dill, no garlic pieces, no red chili.",
+    "created": "2026-12-08",
+    "sha256": "d25a5c35a56bd0ab59289160cb0c3c27808c23a56b6c9f23a27f5f9c513d2173",
+    "bytes": 167029,
+    "processing": "Resized to 960 px maximum dimension and encoded as JPEG; no content changes."
+  },
+  {
+    "key": "carrot",
+    "file": "carrot.jpg",
+    "type": "AI-generated food illustration",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: photorealistic-natural. Asset type: one standalone landscape 4:3 editorial food photograph for an English Japanese-pickle gallery. An ordinary SMALL serving of Japanese tsukemono in a shallow simple white ceramic side dish, on a pale wood kitchen table. Close three-quarter overhead angle, natural soft window light, appetizing realistic vegetable texture, subtle brine sheen, food is the focus and fills the central 75% of the frame. No text, no jars, no cutlery, no raw whole vegetables, no hands, no rice, no other dishes, no garnish except the vegetable's own leaves if specified. Not a Western dill-pickle jar, no olives, no salad dressing. Show this one vegetable in the described finished pickle style: Japanese-style lightly pickled CARROT: thin short orange carrot batons in a small tidy mound, natural vivid orange all through, crisp and slightly translucent with light brine sheen. Only carrots, no white daikon, no grated salad, no raisins, no sesame or green herb confetti.",
+    "created": "2026-12-08",
+    "sha256": "e590b29308a73ac9e741c97e4bfc0ee4493926c898dfe27c1d6b53c9602f5574",
+    "bytes": 149109,
+    "processing": "Resized to 960 px maximum dimension and encoded as JPEG; no content changes."
+  },
+  {
+    "key": "daikon",
+    "file": "daikon.jpg",
+    "type": "AI-generated food illustration",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: photorealistic-natural. Asset type: one standalone landscape 4:3 editorial food photograph for an English Japanese-pickle gallery. An ordinary SMALL serving of Japanese tsukemono in a shallow simple white ceramic side dish, on a pale wood kitchen table. Close three-quarter overhead angle, natural soft window light, appetizing realistic vegetable texture, subtle brine sheen, food is the focus and fills the central 75% of the frame. No text, no jars, no cutlery, no raw whole vegetables, no hands, no rice, no other dishes, no garnish except the vegetable's own leaves if specified. Not a Western dill-pickle jar, no olives, no salad dressing. Show this one vegetable in the described finished pickle style: TAKUAN, the familiar golden-yellow Japanese pickled DAIKON RADISH: thin semicircular/half-moon slices, subtly wrinkled outer edges, opaque bright golden yellow vegetable flesh, small modest pile. Recognizable typical takuan, not mango, not lemon, no citrus peel, not cucumber, no carrot.",
+    "created": "2026-12-08",
+    "sha256": "d961a9308bfb1366310d0ea97039dbac27d0f4295bea5f4f49d68d98dd477672",
+    "bytes": 141741,
+    "processing": "Resized to 960 px maximum dimension and encoded as JPEG; no content changes."
+  },
+  {
+    "key": "turnip",
+    "file": "turnip.jpg",
+    "type": "AI-generated food illustration",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: photorealistic-natural. Asset type: one standalone landscape 4:3 editorial food photograph for an English Japanese-pickle gallery. An ordinary SMALL serving of Japanese tsukemono in a shallow simple white ceramic side dish, on a pale wood kitchen table. Close three-quarter overhead angle, natural soft window light, appetizing realistic vegetable texture, subtle brine sheen, food is the focus and fills the central 75% of the frame. No text, no jars, no cutlery, no raw whole vegetables, no hands, no rice, no other dishes, no garnish except the vegetable's own leaves if specified. Not a Western dill-pickle jar, no olives, no salad dressing. Show this one vegetable in the described finished pickle style: Japanese KABU TURNIP asazuke: small white turnips cut into thin rounded white wedges and half-round slices with a few small pieces of their own leafy green stems mixed in, smooth tender opaque white flesh. Clearly small turnip rounded pieces, no long daikon batons, no yellow color, no radish-red skin, no carrot.",
+    "created": "2026-12-08",
+    "sha256": "56f6c456b8d207393c9c46ecaa20053e2aeb255c9edd0a24d1b7957b6fb18b31",
+    "bytes": 134314,
+    "processing": "Resized to 960 px maximum dimension and encoded as JPEG; no content changes."
+  }
+]

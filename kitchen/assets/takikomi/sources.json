@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "file": "kayaku-gohan.jpg",
+    "type": "AI-generated food illustration",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: photorealistic-natural. Asset type: a landscape 4:3 editorial food photograph for a Japanese takikomi gohan introduction. A normal ceramic rice bowl full of freshly cooked Japanese kayaku/gomoku mixed rice, individual moist short-grain grains lightly tan from dashi and soy sauce, small thin orange carrot strips, modest pieces of cooked chicken, thin cooked shiitake mushroom slices, tiny pieces of aburaage fried tofu and burdock mixed naturally among the rice. A little gentle real-looking steam. Soft natural window light, pale wood kitchen table, neutral matte pottery. Appetizing ordinary homemade Japanese cooking, close three-quarter view, no text, no letters, no watermark, no hands, no raw ingredients, no whole vegetables, no green garnish, no other dishes. Balanced authentic proportions, mostly rice rather than a meat or vegetable bowl.",
+    "sha256": "368a67ccf0dd98620231f712f76cf5b6391c6ffe0446cc7407e870e471457471"
+  },
+  "products": [
+    {
+      "key": "mix-in",
+      "title": "MARUMIYA MAZEKOMI WAKAME 29G",
+      "product_url": "https://www.hanamarumart.us/products/marumiya-mazekomi-wakame-33g",
+      "image_url": "https://cdn.shopify.com/s/files/1/0271/3377/1875/files/Screenshot2024-04-09at1.11.34PM.png?v=1712682765",
+      "price_cents": 369,
+      "available": true,
+      "checked": "2026-12-08",
+      "file": "mix-in.jpg",
+      "sha256": "ffaef36055d75711772c9b0a6da3f81ae8061382b4056824971d9aa8aa7378ca"
+    },
+    {
+      "key": "cook-in",
+      "title": "MARUMIYA SHAKE GOMOKU KAMAMESHI",
+      "product_url": "https://tomatostoreus.com/products/marumiya-shake-gomoku-kamameshi",
+      "image_url": "https://cdn.shopify.com/s/files/1/0861/5818/0653/files/8F03F2DC-858D-4C88-9796-A1D1E266FE51.jpg?v=1781812739",
+      "price_cents": 639,
+      "available": true,
+      "checked": "2026-12-08",
+      "file": "cook-in.jpg",
+      "sha256": "57565e9ecc5f9b1f778b8934709d72bddd1e8b6f41e83f010ea2490368cce2f3"
+    },
+    {
+      "key": "furikake",
+      "file": "furikake.jpg",
+      "title": "MISHIMA FURIKAKE YUKARI PKG 20G",
+      "product_url": "https://www.hanamarumart.us/products/mishima-furikake-yukari-pkg-0-90oz",
+      "image_url": "https://cdn.shopify.com/s/files/1/0271/3377/1875/files/Screenshot2024-04-09at3.05.26PM.png?v=1712689533",
+      "price_cents": 319,
+      "available": true,
+      "checked": "2026-12-08",
+      "sha256": "2aacd0cdb7931b5562762e91365b6b5d24855b089f63f0915c695c6980b51ba8"
+    }
+  ]
+}
