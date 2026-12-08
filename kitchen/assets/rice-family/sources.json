@@ -1,0 +1,57 @@
+[
+  {
+    "key": "gohan",
+    "file": "gohan.webp",
+    "source_page": "../../rice/",
+    "artist": "A Little Japanese Kitchen",
+    "license": "AI-generated food illustration, reused from existing site artwork",
+    "checked": "2026-12-08",
+    "sha256": "700d71ffed5cea7965092c1054fc7e93de2c2d2febd144d27c036a564ef74948",
+    "bytes": 103174
+  },
+  {
+    "key": "mochi",
+    "file": "mochi.jpg",
+    "title": "File:Mochi 002.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mochi_002.jpg",
+    "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Mochi_002.jpg/960px-Mochi_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Mochi_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "artist": "Kropsoq",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "797010e9f8d0d972204cb7ecb8b185295e15eded421fba72756c8b6147f0cc34",
+    "changes": "Wikimedia-provided image; no local image edits.",
+    "checked": "2026-12-08",
+    "bytes": 37920
+  },
+  {
+    "key": "senbei",
+    "file": "senbei.jpg",
+    "title": "File:Senbei 001.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Senbei_001.jpg",
+    "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Senbei_001.jpg/960px-Senbei_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Senbei_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "artist": "Yusuke Kawasaki",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "24f7a31c2515f380f50ef87f72b7a5001487cf4c95a72587a91e65a762636cdf",
+    "changes": "Wikimedia-provided image; no local image edits.",
+    "checked": "2026-12-08",
+    "bytes": 216864
+  },
+  {
+    "key": "arare",
+    "file": "arare.jpg",
+    "title": "File:Arare.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Arare.jpg",
+    "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Arare.jpg/960px-Arare.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Arare.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "artist": "☆Andagi☆",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "5841e972c578c422cad7a249f8849e9b7431db6e83ed7526081e273ffa4e25fe",
+    "changes": "Wikimedia-provided image; no local image edits.",
+    "checked": "2026-12-08",
+    "bytes": 278404
+  }
+]
