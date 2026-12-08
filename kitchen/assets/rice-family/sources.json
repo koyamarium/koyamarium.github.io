@@ -83,5 +83,20 @@
     "checked": "2026-12-08",
     "changes": "Wikimedia-provided thumbnail; no local image edits.",
     "bytes": 98142
+  },
+  {
+    "key": "inari",
+    "file": "inari.jpg",
+    "title": "File:Inarizushi by stu spivack in Cleveland, Ohio.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Inarizushi_by_stu_spivack_in_Cleveland,_Ohio.jpg",
+    "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Inarizushi_by_stu_spivack_in_Cleveland%2C_Ohio.jpg/960px-Inarizushi_by_stu_spivack_in_Cleveland%2C_Ohio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Inarizushi_by_stu_spivack_in_Cleveland%2C_Ohio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "artist": "stu_spivack from Pacific East Restaurant, Cleveland Heights, Ohio",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "14792f03f9da3f1b22193d97b3c170747f08cb531e0b92b26d3570f30339db11",
+    "checked": "2026-12-08",
+    "changes": "Wikimedia-provided thumbnail; no local image edits.",
+    "bytes": 131480
   }
 ]
