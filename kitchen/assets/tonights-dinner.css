@@ -1,0 +1,24 @@
+.hk-dinner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+.hk-dinner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
+}
+.hk-dinner h2 { margin-block: .25rem .75rem; }
+.hk-dinner ul {
+  margin: .85rem 0 0;
+  padding-inline-start: 1.25rem;
+  line-height: 1.5;
+}
+.hk-dinner li + li { margin-top: .2rem; }
+@media (max-width: 700px) {
+  .hk-dinner { grid-template-columns: 1fr; }
+}
