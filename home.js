@@ -44,7 +44,7 @@
     "entryBooksNote": "物理の空想から研究者の暮らしまで。",
     "homeNav": "ホーム",
     "researchPageTitle": "教材・アプリ | 小山 洋",
-    "researchPageDescription": "小山洋の教材・研究記録・Web作品と、開発中のiPhoneアプリ「ほしったー」「Sotairon Trip」を紹介します。",
+    "researchPageDescription": "小山洋の教材・研究記録・Web作品と、開発中のiPhoneアプリ「ほしったー」「Sotairon Trip」「Science Puzzle Lab」を紹介します。",
     "researchHeading": "教材・アプリ",
     "researchIntro": "式をたどり、図を動かし、科学で遊ぶ。公開中の教材・研究記録と、開発中のiPhoneアプリをまとめています。",
     "resources": "教材・図鑑",
@@ -96,7 +96,7 @@
     "entryBooksNote": "From imagined worlds to life in research.",
     "homeNav": "Home",
     "researchPageTitle": "Learning & Apps | Hiroshi Koyama",
-    "researchPageDescription": "Learning resources, research records, web works and two iPhone apps in development: HoshiSitter and Sotairon Trip.",
+    "researchPageDescription": "Learning resources, research records, web works and three iPhone apps in development: HoshiSitter, Sotairon Trip and Science Puzzle Lab.",
     "researchHeading": "Learning & apps",
     "researchIntro": "Follow an equation, adjust a figure and play with science. Explore published learning resources, research archives and iPhone apps in development.",
     "resources": "Learning resources & atlases",
@@ -105,13 +105,18 @@
     "backHome": "Back to the portfolio"
   }
 };
-  const upcomingCopy = {"ja": {"upcomingTitle": "これからの作品", "upcomingIntro": "読む。育てる。体験する。科学から生まれる、3つの新作。", "scienceState": "予告 · Kindle刊行予定", "scienceTeaser": "AIが科学研究を担う時代、人間が科学をする意味を問うSF。", "scienceAction": "作品紹介を読む", "hoshiState": "予告 · iPhone向け・無料配信予定", "hoshiTitle": "ほしったー", "hoshiTeaser": "あなたの宇宙に、最初のいのちを。小さな惑星を育てるゲーム。", "hoshiAction": "紹介と動画を見る", "tripState": "予告 · iPhone向け・開発中", "tripTeaser": "旅するたびに、時は少し変わる。移動から相対論的な時間差を計算。", "tripAction": "どんなアプリ？", "upcomingNote": "いずれも制作・開発中です。発売・配信時期は、各紹介ページでお知らせします。"}, "en": {"upcomingTitle": "In the making", "upcomingIntro": "Read, nurture, explore. Three new projects inspired by science.", "scienceState": "Coming soon · Japanese Kindle edition", "scienceTeaser": "Science fiction about the meaning of human research in an age of AI.", "scienceAction": "Meet the story", "hoshiState": "Coming soon · Free iPhone app planned", "hoshiTitle": "HoshiSitter", "hoshiTeaser": "The very first life in your universe. A game about raising a little planet.", "hoshiAction": "Explore the game & film", "tripState": "Coming soon · iPhone app in development", "tripTeaser": "Every journey changes your time. Explore the relativistic difference through movement.", "tripAction": "Discover the app", "upcomingNote": "All three projects are in progress. Release details will be announced on their pages."}};
+  const upcomingCopy = {"ja": {"upcomingTitle": "これからの作品", "upcomingIntro": "読む。育てる。体験する。科学から生まれる、4つの新作。", "scienceState": "予告 · Kindle刊行予定", "scienceTeaser": "AIが科学研究を担う時代、人間が科学をする意味を問うSF。", "scienceAction": "作品紹介を読む", "hoshiState": "予告 · iPhone向け・無料配信予定", "hoshiTitle": "ほしったー", "hoshiTeaser": "あなたの宇宙に、最初のいのちを。小さな惑星を育てるゲーム。", "hoshiAction": "紹介と動画を見る", "tripState": "予告 · iPhone向け・開発中", "tripTeaser": "旅するたびに、時は少し変わる。移動から相対論的な時間差を計算。", "tripAction": "どんなアプリ？", "upcomingNote": "いずれも制作・開発中です。発売・配信時期は、各紹介ページでお知らせします。"}, "en": {"upcomingTitle": "In the making", "upcomingIntro": "Read, nurture, explore. Four new projects inspired by science.", "scienceState": "Coming soon · Japanese Kindle edition", "scienceTeaser": "Science fiction about the meaning of human research in an age of AI.", "scienceAction": "Meet the story", "hoshiState": "Coming soon · Free iPhone app planned", "hoshiTitle": "HoshiSitter", "hoshiTeaser": "The very first life in your universe. A game about raising a little planet.", "hoshiAction": "Explore the game & film", "tripState": "Coming soon · iPhone app in development", "tripTeaser": "Every journey changes your time. Explore the relativistic difference through movement.", "tripAction": "Discover the app", "upcomingNote": "All projects are in progress. Release details will be announced on their pages."}};
   for (const lang of ["ja", "en"]) Object.assign(copy[lang], upcomingCopy[lang]);
   const appsCopy = {
-    ja: { appsHeading: 'アプリ', appsIntro: '科学を、手のひらの遊びと体験に。iPhone向けに開発中の2つのアプリです。', appsNote: 'どちらも開発中です。配信時期は各紹介ページでお知らせします。' },
-    en: { appsHeading: 'Apps', appsIntro: 'Science to play with and explore, in the palm of your hand. Two iPhone apps in development.', appsNote: 'Both apps are in development. Release details will be announced on their introduction pages.' }
+    ja: { appsHeading: 'アプリ', appsIntro: '科学を、手のひらの遊びと体験に。iPhone向けに開発中の3つのアプリです。', appsNote: 'いずれも開発中です。配信時期は各紹介ページでお知らせします。' },
+    en: { appsHeading: 'Apps', appsIntro: 'Science to play with and explore, in the palm of your hand. Three iPhone apps in development.', appsNote: 'All apps are in development. Release details will be announced on their introduction pages.' }
   };
   for (const lang of ['ja', 'en']) Object.assign(copy[lang], appsCopy[lang]);
+  const puzzleCopy = {
+    ja: {puzzleState: '予告 · iPhone向け・開発中', puzzleTeaser: '隙間の時間を科学で埋めよう。数・分子・元素・反粒子をテーマにした6つの仮想パズル。', puzzleAction: '6つのパズルを見る'},
+    en: {puzzleState: 'Coming soon · iPhone app in development', puzzleTeaser: 'Fill your spare moments with science. Six fictional puzzles inspired by numbers, molecules, elements and antiparticles.', puzzleAction: 'Explore the six puzzles'}
+  };
+  for (const lang of ['ja','en']) Object.assign(copy[lang], puzzleCopy[lang]);
   const directory = document.body.dataset.page === 'research';
   function setLanguage(lang, save = false) {
     const strings = copy[lang];

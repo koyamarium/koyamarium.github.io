@@ -56,3 +56,7 @@ header{padding:24px 0;border-bottom:1px solid var(--line);display:flex;align-ite
 .social-heading h2{font:400 21px/1.5 var(--serif);margin:0 0 4px}.social-heading p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
 .social-links{display:flex;flex-wrap:wrap;gap:12px}.social-links a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border:1px solid var(--line);background:#faf9f4;font-size:14px;line-height:1.5;text-decoration:none;transition:background .2s,border-color .2s}.social-links a:hover{background:#e9ede3;border-color:var(--accent)}.social-links svg{width:20px;height:20px;flex-shrink:0}
 @media(max-width:700px){.social-profiles{align-items:stretch;flex-direction:column;gap:16px;padding:20px 0}.social-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.social-links a{flex-direction:column;gap:7px;padding:12px 6px}}
+
+/* Science Puzzle Lab joins the upcoming works and app directory. */
+#upcoming .upcoming-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.upcoming-puzzle{background:#20352f}.upcoming-puzzle img{height:154px;width:154px;object-fit:contain;border-radius:30px}.apps-directory .upcoming-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.apps-directory .upcoming-puzzle img{height:200px;width:200px;border-radius:40px}
+@media(max-width:700px){#upcoming .upcoming-grid{grid-template-columns:1fr}}
