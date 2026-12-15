@@ -117,6 +117,8 @@
     en: {puzzleState: 'Coming soon · iPhone app in development', puzzleTeaser: 'Fill your spare moments with science. Six fictional puzzles inspired by numbers, molecules, elements and antiparticles.', puzzleAction: 'Explore the six puzzles'}
   };
   for (const lang of ['ja','en']) Object.assign(copy[lang], puzzleCopy[lang]);
+  Object.assign(copy.ja, {bgmDescription:'数式と乱数から生まれる音楽。店舗でも無料で使える自動作曲プレーヤー。',bgmAction:'音楽を聴く'});
+  Object.assign(copy.en, {bgmDescription:'Music created from mathematics and randomness. A generative player free for use as background music in businesses.',bgmAction:'Listen'});
   const directory = document.body.dataset.page === 'research';
   function setLanguage(lang, save = false) {
     const strings = copy[lang];
@@ -142,6 +144,7 @@
       url.searchParams.set('lang', lang);
       link.href = url.pathname + url.search + url.hash;
     });
+    document.querySelectorAll('[data-bgm-link]').forEach(link => { link.href = lang === 'en' ? '/bgm/en/' : '/bgm/'; });
     document.querySelectorAll('[data-image-ja][data-image-en]').forEach(image => { image.src = image.dataset[lang === 'en' ? 'imageEn' : 'imageJa']; });
     document.querySelectorAll('[data-alt-ja]').forEach(image => { image.alt = image.dataset[lang === 'en' ? 'altEn' : 'altJa']; });
     document.querySelector('meta[name="description"]').content = description;
