@@ -17,7 +17,7 @@ function createSong(previous,requested){
  const key=pick(related.length?related:keys), isMinor=rand()<.32, pool=isMinor?minor:major;
  const prog=pick(pool), bridge=pick(pool.filter(p=>p!==prog));
  const raw=s.bpm[0]+rand()*(s.bpm[1]-s.bpm[0]);
- const bpm=Math.round(previous?clamp(raw,Math.max(s.bpm[0],previous.bpm-24),Math.min(s.bpm[1],Math.max(s.bpm[0],previous.bpm+24))):raw);
+ const bpm=Math.round(previous?clamp(previous.bpm+clamp(raw-previous.bpm,-24,24),s.bpm[0],s.bpm[1]):raw);
  const bars=Math.max(16,Math.round(300*bpm/(60*s.beats)/4)*4);
  const motif=Array.from({length:4*s.beats},()=>({degree:Math.floor(rand()*4),oct:rand()<.25?12:0,on:rand()<.78,off:rand()<.3}));
  const namesA=['Quiet','Amber','Silver','Morning','Passing','Soft','Evening','Gentle','Autumn','Distant','Velvet','Hidden'],namesB=['Light','Terrace','Window','Rain','Garden','River','Clouds','Steps','Harbor','Breeze','Coffee','Horizon'];
