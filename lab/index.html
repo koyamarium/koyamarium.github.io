@@ -1,10 +1,11 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>実験室 | koyamarium</title><meta name="description" content="中学受験の理科に出てくる器具・装置を、ブラウザで動かして観察できる21の教材。"><link rel="canonical" href="https://koyamarium.github.io/lab/"><link rel="icon" href="/favicon.svg">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f6f4ed;color:#22343a;font:16px/1.58 system-ui,sans-serif}a{color:#245c57;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #b36b17;outline-offset:3px}header{border-bottom:1px solid #d8d5c8;padding:12px max(4vw,calc((100vw - 1100px)/2));white-space:nowrap}header a{font-family:Georgia,serif;font-size:22px;font-weight:bold;text-decoration:none;color:#222e2c}main{max-width:1100px;margin:auto;padding:32px 16px}h1{font-size:clamp(32px,6vw,54px);margin:0;line-height:1.2}main>p{margin:8px 0 24px}.layout{display:grid;grid-template-columns:minmax(205px,255px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:#fffdf8;border:1px solid #dcd8ca;border-radius:15px;padding:18px}h2{margin:0 0 8px;font-size:clamp(22px,3vw,34px)}nav h2{font-size:19px}nav h3{font-size:14px;margin:14px 0 3px;color:#4f615d}nav ul{margin:0;padding:0;list-style:none}nav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;font-size:14px}nav a:hover,nav a[aria-current=true]{background:#dfede5;color:#154b41}figure{margin:12px 0;background:#f0f7f7;border:1px solid #d3e2df;border-radius:12px;overflow:hidden}canvas{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}fieldset{padding:0;margin:0;border:0}legend{font-weight:700;margin-bottom:6px}#controls{display:flex;flex-wrap:wrap;gap:7px}button{font:inherit;border:1px solid #8da6a0;border-radius:8px;background:#fff;padding:7px 11px;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#1e6155;color:white;border-color:#1e6155}summary{width:fit-content;cursor:pointer;color:#245c57;font-weight:700}#question{font-weight:650;margin-bottom:6px}#answer{margin:6px 0}footer{padding:20px 0;font-size:14px;color:#4d5e58}@media(max-width:700px){main{padding-top:20px}.layout{display:flex;flex-direction:column-reverse}.layout>*{width:100%}nav ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
-</style></head><body><header><a href="/">koyamarium</a></header><main>
+.real-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin:14px 0;padding:12px;border:1px solid #d3e2df;border-radius:12px;background:#f0f7f7}.real-item:has(>div:only-child){grid-template-columns:1fr}.real-item h3{margin:0 0 5px;font-size:17px}.real-item ol{margin:0;padding-left:23px}.real-item li{margin:4px 0}.real-item figure{margin:0;background:#fff}.real-item img{display:block;width:100%;height:228px;object-fit:contain}.real-item figcaption{padding:5px 8px;font-size:12px}@media(max-width:480px){.real-item{grid-template-columns:1fr}.real-item img{height:200px}}</style></head><body><header><a href="/">koyamarium</a></header><main>
 <h1>実験室</h1><p>中学受験の理科に出てくる21の器具と装置。動かす前に予想して、図の変化を確かめよう。</p>
 <div class="layout"><nav id="catalog" class="panel" aria-label="実験の一覧"><h2>実験を選ぶ</h2><h3>実験器具と気体</h3><ul><li><a href="#stopcock">コック付きロート管と気体発生</a></li><li><a href="#displacement">水上置換</a></li><li><a href="#fork">ふたまた試験管</a></li><li><a href="#microscope">顕微鏡</a></li><li><a href="#balance">上皿てんびん</a></li><li><a href="#cylinder">メスシリンダー</a></li><li><a href="#filter">ろ過装置</a></li><li><a href="#burner">ガスバーナー</a></li><li><a href="#lamp">アルコールランプ</a></li><li><a href="#detector">気体検知管と採取器</a></li><li><a href="#heating">加熱する試験管</a></li></ul><h3>力と電気</h3><ul><li><a href="#pulley">定滑車・動滑車</a></li><li><a href="#lever">てこ・輪軸</a></li><li><a href="#spring">ばねばかりと水中のおもり</a></li><li><a href="#circuit">電池・豆電球・スイッチ</a></li><li><a href="#meter">電流計・電圧計</a></li><li><a href="#magnet">電磁石・方位磁針</a></li></ul><h3>光と天体・地層</h3><ul><li><a href="#lens">凸レンズとスクリーン</a></li><li><a href="#star">星座早見盤</a></li><li><a href="#moon">太陽・地球・月の模型</a></li><li><a href="#strata">地層の柱状図とボーリング</a></li></ul></nav>
-<section class="panel" aria-labelledby="experiment-title"><h2 id="experiment-title" tabindex="-1"></h2><p id="question"></p>
+<section class="panel" aria-labelledby="experiment-title"><h2 id="experiment-title" tabindex="-1"></h2><p id="first-look"></p><div id="real-microscope" class="real-item" hidden><figure class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Microscope_-_school_laboratory_%281%29.jpg" width="865" height="1443" alt="学校の顕微鏡。上にのぞき口があり、台のすぐ上に複数の対物レンズが並ぶ。"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Microscope_-_school_laboratory_(1).jpg">実物写真：Kvr.lohith</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><div><h3>写真で３か所を探そう</h3><ol><li><strong>接眼レンズ</strong> 上にある、目でのぞくところ。</li><li><strong>対物レンズ</strong> 標本のすぐ上にある短いレンズ。回して切り替えると倍率が変わる。</li><li><strong>ステージ</strong> 標本をのせたガラス板（プレパラート）を置く台。</li></ol></div></div>
+<div id="real-water" class="real-item" hidden><div><h3>実物の実験を見る</h3><p>水そうの中で逆さにしたびんと、その口の下に置いた管の先に注目。</p><a href="https://www.youtube.com/watch?v=wJSaqj_-bTs">水上置換の実験動画（理科の実験観察）</a></div></div><p id="question"></p>
 <figure id="diagram" role="img" aria-label="実験の模式図"><canvas width="960" height="600" aria-hidden="true"></canvas></figure>
 <fieldset><legend id="mode"></legend><div id="controls"></div></fieldset>
 <details><summary>答えを見る</summary><p id="answer"></p></details>
@@ -60,7 +61,55 @@ displacement(n,t){
   text(n?"気体が水を押し出す":"びんの中は水でいっぱい",235,293);
 },
 fork(n){ctx.save();ctx.translate(223,170);ctx.rotate(n*.46);path([[-58,-102],[-58,40],[-47,54],[47,54],[58,40],[58,-102]]);path([[-31,-102],[-31,10],[31,10],[31,-102]]);path([[-62,-102],[-26,-102]]);path([[26,-102],[63,-102]]);if(n<2)box(-54,-42-n*12,20,79+n*12,light);else path([[-44,23],[-22,40],[34,40]],blue,10);for(let i=0;i<4;i++)oval(38+i%2*10,32+Math.floor(i/2)*9,4,amber);ctx.restore();text(n===2?"液が反対側の物質に触れる":"液体と固体を別々の枝に入れる",240,274);},
-microscope(n){const shift=n?30:0;box(66,100,140,70,"#dceff4",ink);oval(135+shift,135,9,red);arrow(128,190,167,190);oval(324,134,79,"#f8fbfc",ink);oval(324-shift*(n===2?1.5:1),134,n===2?24:9,red);text("プレパラート",136,78);text("顕微鏡の視野",324,238);},
+microscope(n){
+  const shift=n ? 14 : 0;
+  // Draw the body, then the objective, slide and lamp in their physical order.
+  path([[158,55],[199,76],[226,117],[229,189],[193,242],[119,247]],"#526b75",21);
+  path([[159,56],[196,78],[218,117]],"#8aa1a8",5);
+  box(109,48,46,53,"#a6bec4",ink);
+  path([[119,58],[95,34]],ink,18);
+  path([[85,39],[101,24]],"#526b75",9);
+  oval(138,105,22,"#748e98",ink);
+  box(108,107,13,29,"#9bb0b6",ink);
+  box(150,109,13,24,"#9bb0b6",ink);
+  box(130,110,14,n===2?36:28,"#587382",ink);
+  box(131,n===2?141:133,12,4,n===2?amber:blue);
+  box(79,160,105,11,"#536d77",ink);
+  box(92+shift,151,55,8,"#b8e4ef",ink);
+  oval(118+shift,154,3,red);
+  oval(201,165,15,"#334f5d",ink);
+  oval(201,165,7,"#819ca4",ink);
+  box(113,212,36,17,"#f0cc88",ink);
+  box(77,237,119,18,"#8ba4ac",ink);
+  if(n)arrow(106,187,144,187);
+  path([[100,32],[129,23],[152,23]],muted,1);
+  text("① 接眼レンズ",200,28);
+  path([[107,122],[65,122]],muted,1);
+  text("② 対物レンズ",69,106);
+  path([[83,163],[59,163],[59,183]],muted,1);
+  text("③ ステージ",62,200);
+  text("のぞいたときの視野",352,63);
+  oval(352,148,69,"#fffdf2",ink);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(352,148,67,0,Math.PI*2);
+  ctx.clip();
+  const size=n===2?2.0:1;
+  const x=352-shift*size*1.45;
+  ctx.strokeStyle=red;
+  ctx.lineWidth=3*size;
+  ctx.font=(30*size)+"px system-ui";
+  ctx.textAlign="center";
+  ctx.save();
+  ctx.translate(x,148);
+  ctx.rotate(Math.PI);
+  ctx.fillStyle=red;
+  ctx.fillText("F",0,10*size);
+  ctx.restore();
+  ctx.restore();
+  box(301,238,102,16,"#b8e4ef",ink);
+  text("標本の向き  F",352,278);
+},
 balance(n){const tilt=(n-1)*18;path([[240,139],[203,244],[277,244],[240,139]]);path([[105,139-tilt],[369,139+tilt]],ink,6);path([[240,140],[240+tilt,89]],red);for(const [x,y,k] of [[125,137-tilt,2],[350,137+tilt,n+1]]){path([[x-45,y],[x+45,y]],ink,4);for(let i=0;i<k;i++)box(x-23+i*18,y-17,16,16,amber,ink);}text("はかる物",125,211);text("分銅",350,211);},
 cylinder(n){box(198,143,83,101,light);path([[198,47],[198,244],[281,244],[281,47]]);for(let i=0;i<8;i++)path([[257-(i%2)*8,60+22*i],[281,60+22*i]],muted,2);ctx.beginPath();ctx.moveTo(198,133);ctx.quadraticCurveTo(239,153,281,133);ctx.strokeStyle=blue;ctx.stroke();const y=70+n*72;oval(104,y,11,null,ink);oval(104,y,4,ink);arrow(119,y,238,143);text("液面のへこみの底",308,273);},
 filter(n,t){if(!n){oval(240,133,72,"#f3f0df",ink);path([[169,133],[311,133]],muted);path([[240,62],[240,204]],muted);text("円いろ紙を折る",240,246);return;}path([[161,66],[214,146],[214,185],[226,185],[226,146],[279,66]]);path([[172,69],[220,135],[268,69]],amber,5);path([[169,190],[169,252],[271,252],[271,190]]);if(n===2){path([[145,39],[202,97]],muted,7);path([[148,44],[202,100]],blue,3);oval(220,185+t*65%53,4,blue);box(171,236,98,14,light);for(let i=0;i<5;i++)oval(207+i*6,113+Math.abs(i-2)*-3,3,amber);}text("ろ紙",320,99);text("ろ液",312,247);},
@@ -81,6 +130,7 @@ strata(n){for(const [x,marker,label] of [[147,100,"地点A"],[301,n?100:65,"地�
 };
 
 
+const firstLook=["上のじょうごに入れた液を、下の容器に少しずつ落とす器具。途中のつまみがコックです。","水そうの中で、水を入れたびんを逆さにして気体を集める装置。泡は細い管の先から出ます。","底がつながった二股のガラス容器。液体と固体を別々に入れ、傾けて触れさせます。","肉眼では見えにくい小さなものを大きく見る道具。上の接眼レンズをのぞき、台に置いた薄いガラス板の上の標本を見ます。","左右に小さな皿があるはかり。片方の皿に調べたい物、もう片方に重さが分かっている分銅を置きます。","細長い透明な筒に目盛りがついた器具。液体を入れて、その体積を測ります。","じょうご（ろうと）にろ紙を入れ、液体と、液に混じった固体の粒を分ける装置です。","台の上に金属の筒が立った加熱器具。ガスと空気が筒の中で混ざり、先端で燃えます。","アルコールを入れるびんに芯がついた加熱器具。芯から出る炎で物を温めます。","薬剤が入った細いガラス管と、気体を吸い込むポンプの組み合わせ。気体が通ると管の中の色が変わります。","片方の口が開いた細長いガラス容器を、ばさみで持って温める実験です。","みぞのある車輪にひもをかけ、重い物を持ち上げる装置。車輪が固定されたものと、荷物と一緒に動くものがあります。","てこは支点を中心に動く棒。輪軸は、大きな輪と細い軸が一緒に回る装置です。","ばねの先に物をつり下げ、ばねの伸びから力を測る道具。ここではつり下げた物を水に入れます。","電池、電球、スイッチを導線でつないだ装置。導線がひと続きの道になると電流が流れます。","電流計は電流の大きさを測る器具、電圧計は二つの場所の間の電圧を測る器具です。","鉄の芯に導線を巻いた電磁石は、電流を流すと磁石になります。小さな方位磁針で周りの磁力の向きを調べます。","中央が厚い凸レンズに光を通し、白い板（スクリーン）に像を映す装置です。","星の地図と、見える範囲を示す窓が重なった回転式の道具。日付と時刻を合わせて星を探します。","太陽の光が月のどちら側に当たり、地球からどう見えるかを調べる模型です。","地面を細い筒状に掘り、出てきた土や岩の重なりを、縦長の図にしたものが柱状図です。"];
 const title=document.querySelector("#experiment-title");
 const controls=document.querySelector("#controls");
 const question=document.querySelector("#question");
@@ -101,6 +151,9 @@ function show(fromLink=false){
   const id=location.hash.slice(1);
   active=experiments.find(row=>row[0]===id)||experiments[0];
   title.textContent=active[1];
+  document.querySelector("#first-look").textContent=firstLook[experiments.indexOf(active)];
+  document.querySelector("#real-microscope").hidden=active[0]!=="microscope";
+  document.querySelector("#real-water").hidden=active[0]!=="displacement";
   mode.textContent=active[2];
   question.textContent=active[4];
   answer.textContent=active[5];
