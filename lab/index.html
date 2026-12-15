@@ -25,7 +25,40 @@ function bulb(x,y,on){oval(x,y,14,on?"#ffdc73":"#e9eff0",ink);path([[x-6,y+4],[x
 function flame(x,y,h,color){ctx.beginPath();ctx.moveTo(x,y-h);ctx.bezierCurveTo(x+4,y-h*.55,x+24,y-12,x+10,y);ctx.quadraticCurveTo(x,y+6,x-10,y);ctx.bezierCurveTo(x-24,y-12,x-4,y-h*.55,x,y-h);ctx.fillStyle=color;ctx.fill();}
 const views={
 stopcock(n,t){flask(220,251);path([[170,48],[207,104],[207,151],[233,151],[233,104],[270,48]]);path([[180,63],[260,63]],blue,5);oval(220,125,15,"#edf3f5",ink);const a=[0,1.06,Math.PI/2][n];path([[220-12*Math.cos(a),125-12*Math.sin(a)],[220+12*Math.cos(a),125+12*Math.sin(a)]],blue,5);path([[234,172],[234,155],[347,155],[347,203]],ink);if(n){oval(220,154+(t*(n===1?32:85)%24),4,blue);arrow(260,155,329,155);oval(223,221-(t*25%20),4,null,blue);}text("液の通り道",124,127);text("気体の出口",341,228);},
-displacement(n,t){box(102,158,276,99,light);path([[103,144],[103,257],[378,257],[378,144]]);const h=44*n;box(234,55,78,195,"#eaf8fa");box(234,55+h,78,195-h,light);path([[234,250],[234,55],[312,55],[312,250]]);path([[157,102],[157,227],[270,227],[270,201]],ink,5);if(n){oval(270,200-(t*48% (140-h)),6,null,blue);arrow(299,234,299,254);}text("逆さの集気びん",270,37);text(n?"気体が水を押し出す":"びんの中は水でいっぱい",235,282);},
+displacement(n,t){
+  box(102,151,276,119,light);
+  path([[103,139],[103,270],[378,270],[378,139]]);
+  const surface=55+52*n;
+  box(234,55,78,180,"#eaf8fa");
+  box(234,surface,78,235-surface,light);
+  path([[234,235],[234,55],[312,55],[312,235]]);
+  // The tube bends below the open mouth of the jar before pointing upward.
+  const tube=[[151,104],[151,254],[273,254],[273,212]];
+  path(tube,ink,17);
+  path(tube,"#e6f7fa",11);
+  ctx.beginPath();
+  ctx.ellipse(273,212,8.5,4,0,0,Math.PI*2);
+  ctx.fillStyle="#f9fdfd";
+  ctx.fill();
+  ctx.strokeStyle=ink;
+  ctx.lineWidth=2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(273,212,5.3,2.2,0,0,Math.PI*2);
+  ctx.fillStyle=muted;
+  ctx.fill();
+  if(n){
+    const rise=212-surface;
+    for(let i=0;i<3;i++){
+      const progress=(t*48+i*rise/3)%rise;
+      if(progress>5 && progress<rise-5) oval(273,212-progress,4+progress/rise*2,null,blue);
+    }
+    arrow(301,219,301,251);
+  }
+  text("逆さの集気びん",270,36);
+  text("気体が通る管",82,99);
+  text(n?"気体が水を押し出す":"びんの中は水でいっぱい",235,293);
+},
 fork(n){ctx.save();ctx.translate(223,170);ctx.rotate(n*.46);path([[-58,-102],[-58,40],[-47,54],[47,54],[58,40],[58,-102]]);path([[-31,-102],[-31,10],[31,10],[31,-102]]);path([[-62,-102],[-26,-102]]);path([[26,-102],[63,-102]]);if(n<2)box(-54,-42-n*12,20,79+n*12,light);else path([[-44,23],[-22,40],[34,40]],blue,10);for(let i=0;i<4;i++)oval(38+i%2*10,32+Math.floor(i/2)*9,4,amber);ctx.restore();text(n===2?"液が反対側の物質に触れる":"液体と固体を別々の枝に入れる",240,274);},
 microscope(n){const shift=n?30:0;box(66,100,140,70,"#dceff4",ink);oval(135+shift,135,9,red);arrow(128,190,167,190);oval(324,134,79,"#f8fbfc",ink);oval(324-shift*(n===2?1.5:1),134,n===2?24:9,red);text("プレパラート",136,78);text("顕微鏡の視野",324,238);},
 balance(n){const tilt=(n-1)*18;path([[240,139],[203,244],[277,244],[240,139]]);path([[105,139-tilt],[369,139+tilt]],ink,6);path([[240,140],[240+tilt,89]],red);for(const [x,y,k] of [[125,137-tilt,2],[350,137+tilt,n+1]]){path([[x-45,y],[x+45,y]],ink,4);for(let i=0;i<k;i++)box(x-23+i*18,y-17,16,16,amber,ink);}text("はかる物",125,211);text("分銅",350,211);},
