@@ -1,0 +1,16 @@
+'use strict';
+(()=>{const $=id=>document.getElementById(id),en=document.documentElement.lang==='en';let ctx,active=[],data,serial=0;
+const hz=n=>440*2**((n-69)/12);
+function graph(){const n=+$('partials').value,a=+$('alpha').value;$('nval').textContent=n;$('aval').textContent=a.toFixed(1);const wave=[];for(let i=0;i<=400;i++){let t=i/400*4*Math.PI,y=0;for(let k=1;k<=n;k++)y+=Math.sin(k*t)/k**a;wave.push((i?'L':'M')+(10+i*.8).toFixed(2)+' '+(70-y*32).toFixed(2))}$('wave').setAttribute('d',wave.join(' '));$('spectrum').replaceChildren(...Array.from({length:n},(_,i)=>{let el=document.createElementNS('http://www.w3.org/2000/svg','rect');el.setAttribute('x',10+i*320/n);el.setAttribute('y',90-75/(i+1)**a);el.setAttribute('width',Math.max(2,320/n*.72));el.setAttribute('height',75/(i+1)**a);el.setAttribute('fill','#9bcdb3');return el}))}
+$('partials').oninput=graph;$('alpha').oninput=graph;graph();
+function stop(){serial++;for(const o of active){try{o.stop()}catch{}}active=[]}
+$('stop').onclick=stop;
+async function play(mode){stop();const run=serial;try{if(!ctx||ctx.state==='closed')ctx=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();if(mode==='measured'&&!data){const r=await fetch('/bgm/amy-piano-params.json');if(!r.ok)throw Error('Data unavailable');data=await r.json()}if(run!==serial)return;
+const n=+$('note').value,t=ctx.currentTime+.05,d=1.8;let p=[];
+if(mode==='measured'){let ni=0;for(let i=1;i<data.notes.length;i++)if(Math.abs(data.notes[i]-n)<Math.abs(data.notes[ni]-n))ni=i;const idx=ni*3+1,off=data.num_harmonics.slice(0,idx).reduce((a,b)=>a+b,0);for(let i=off;i<off+data.num_harmonics[idx];i++){const a=data.harmonics_mags[i].map(x=>10**((x-130)/20));p.push({f:440*2**((data.harmonics_freq[i]-6900)/1200+(n-data.notes[ni])/12),a,peak:Math.max(...a)})}p=p.sort((a,b)=>b.peak-a.peak).slice(0,24)}
+else{let amplitudes=mode==='initial'?[.75,.20,.07,.035]:mode==='physics'?[1,.38,.23,.13,.09,.05]:Array.from({length:+$('partials').value},(_,i)=>1/(i+1)**+$('alpha').value);p=amplitudes.map((v,i)=>({f:hz(n)*(i+1)*(mode==='physics'?Math.sqrt((1+.00012*(i+1)**2)/(1+.00012)):1),peak:v,k:i+1}))}
+p=p.filter(q=>q.f<ctx.sampleRate*.45);const norm=p.reduce((s,q)=>s+q.peak,0)||1;
+for(const q of p){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=q.f;o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(0,t);if(q.a){const scale=.22/norm;for(let i=0;i<data.sample_times_ms.length;i++){const s=data.sample_times_ms[i]/1000;if(s>d)break;g.gain.linearRampToValueAtTime(q.a[i]*scale,t+s)}g.gain.setTargetAtTime(0,t+d,.035)}else{const duration=mode==='physics'?d/(1+.19*(q.k-1)):d;g.gain.linearRampToValueAtTime(.22*q.peak/norm,t+.012);g.gain.exponentialRampToValueAtTime(.00001,t+duration)}o.start(t);o.stop(t+d+.2);active.push(o);o.onended=()=>{o.disconnect();g.disconnect();active=active.filter(x=>x!==o)}}$('status').textContent=en?'Playing '+mode:'再生中：'+mode;
+}catch(e){$('status').textContent=e.message}}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>play(b.dataset.mode));
+})();
