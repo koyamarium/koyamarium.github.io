@@ -32,9 +32,22 @@ function stringBuffer(n,kind){
  for(let i=0;i<len;i++){let x=ring[idx],y=ring[(idx+1)%N];ring[idx]=decay*(x+y)*.5;idx=(idx+1)%N;body+=.075*(x-body);out[i]=(kind==='bass'?.72*body+.28*x:.68*x+.32*body)*.8;prev=x}
  if(cache.size>=64)cache.delete(cache.keys().next().value);cache.set(id,buf);return buf;
 }
+let pianoData=null,pianoLoad=null,pianoOffsets=[];
+function loadPiano(){if(pianoLoad)return pianoLoad;pianoLoad=fetch('/bgm/amy-piano-params.json').then(r=>{if(!r.ok)throw Error('Piano parameters unavailable');return r.json()}).then(p=>{let sum=0;pianoOffsets=p.num_harmonics.map(n=>{const start=sum;sum+=n;return start});if(sum!==p.harmonics_freq.length||sum!==p.harmonics_mags.length)throw Error('Invalid piano data');pianoData=p;return p}).catch(e=>{pianoLoad=null;throw e});return pianoLoad}
+function measuredPiano(n,t,d,v,pan){
+ const p=pianoData;let ni=0;for(let i=1;i<p.notes.length;i++)if(Math.abs(p.notes[i]-n)<Math.abs(p.notes[ni]-n))ni=i;
+ const vi=v>.065?2:v>.035?1:0, index=ni*p.velocities.length+vi, offset=pianoOffsets[index], count=p.num_harmonics[index], ratio=2**((n-p.notes[ni])/12), times=p.sample_times_ms;
+ const profiles=[];for(let j=0;j<count;j++){const i=offset+j,f=440*2**((p.harmonics_freq[i]-6900)/1200)*ratio;if(f>ctx.sampleRate*.45)continue;const a=p.harmonics_mags[i].map(x=>10**((x-130)/20));profiles.push({f,a,peak:Math.max(...a)})}
+ profiles.sort((a,b)=>b.peak-a.peak);const selected=profiles.slice(0,24),norm=Math.max(.000001,selected.reduce((s,p)=>s+p.peak,0));
+ const bus=ctx.createGain(),panner=ctx.createStereoPanner?ctx.createStereoPanner():null;if(panner){panner.pan.value=pan;bus.connect(panner);panner.connect(master);panner.connect(wet)}else{bus.connect(master);bus.connect(wet)}
+ let left=selected.length;if(!left){bus.disconnect();if(panner)panner.disconnect();return}
+ const release=Math.min(4.096,Math.max(.09,d)),end=t+release+.11;
+ for(const q of selected){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=q.f;o.connect(g).connect(bus);const scale=v*2.3/norm;g.gain.setValueAtTime(0,t);let last=0;for(let j=0;j<times.length;j++){const sec=times[j]/1000;if(sec>release){const prev=j?times[j-1]/1000:0;const a0=j?q.a[j-1]:0;last=(a0+(q.a[j]-a0)*(release-prev)/(sec-prev))*scale;g.gain.linearRampToValueAtTime(last,t+release);break}last=q.a[j]*scale;g.gain.linearRampToValueAtTime(last,t+sec)}g.gain.setTargetAtTime(0,t+release,.025);o.onended=()=>{o.disconnect();g.disconnect();if(--left===0){bus.disconnect();if(panner)panner.disconnect()}};o.start(t);o.stop(end)}
+}
 function tone(n,t,d,v,kind='piano',pan=0){
  if(!playing||!Number.isFinite(n))return;
  t=Math.max(ctx.currentTime+.003,t+(rand()-.5)*.024);d=Math.max(.09,d);v*=.83+rand()*.34;
+ if(kind==='piano'&&pianoData){measuredPiano(n,t,d,v,pan);return}
  if(kind==='guitar'||kind==='bass'){
   const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=stringBuffer(n,kind);src.playbackRate.value=hz(n)/(ctx.sampleRate/(Math.round(ctx.sampleRate/hz(n)-.5)+.5));const clean=wire(src,g,t,d,v,pan);src.onended=clean;src.start(t);src.stop(t+Math.min(d+.03,src.buffer.duration));return;
  }
@@ -68,7 +81,7 @@ $('style').onchange=()=>{if(playing)skip=true};
 $('nextSong').onclick=()=>{if(playing)skip=true};
 $('play').onclick=async()=>{if(starting)return;starting=true;const button=$('play');button.disabled=true;
  try{if(playing){playing=false;clearInterval(timer);master.gain.setTargetAtTime(.0001,ctx.currentTime,.02);const old=ctx;await new Promise(r=>setTimeout(r,130));await old.close();cache.clear();document.body.classList.remove('on');$('status').textContent=tr('停止中','Stopped');button.textContent=tr('▶ 再生する','▶ Play');$('nextSong').disabled=true}
- else{ctx=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();cache.clear();master=ctx.createGain();master.gain.value=Number($('volume').value)/100*.72;const comp=ctx.createDynamicsCompressor();master.connect(comp).connect(ctx.destination);
+ else{ctx=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();await loadPiano();cache.clear();master=ctx.createGain();master.gain.value=Number($('volume').value)/100*.72;const comp=ctx.createDynamicsCompressor();master.connect(comp).connect(ctx.destination);
  wet=ctx.createGain();wet.gain.value=.12;const rev=ctx.createConvolver(),ir=ctx.createBuffer(2,Math.ceil(ctx.sampleRate*1.1),ctx.sampleRate);for(let ch=0;ch<2;ch++){const a=ir.getChannelData(ch);for(let i=0;i<a.length;i++)a[i]=(rand()*2-1)*Math.pow(1-i/a.length,3)*.36}rev.buffer=ir;wet.connect(rev).connect(master);
  noise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.12),ctx.sampleRate);const a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=rand()*2-1;
  song=null;track=0;playing=true;startSong();next=ctx.currentTime+.12;timer=setInterval(tick,35);tick();document.body.classList.add('on');button.textContent=tr('■ 停止する','■ Stop');$('status').textContent=tr('● リアルタイム作曲中','● Composing in real time');$('nextSong').disabled=false}
