@@ -1,13 +1,13 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>実験室 | koyamarium</title><meta name="description" content="中学受験の理科に出てくる器具・装置を、ブラウザで動かして観察できる21の教材。"><link rel="canonical" href="https://koyamarium.github.io/lab/"><link rel="icon" href="/favicon.svg">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f6f4ed;color:#22343a;font:16px/1.58 system-ui,sans-serif}a{color:#245c57;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #b36b17;outline-offset:3px}header{border-bottom:1px solid #d8d5c8;padding:12px max(4vw,calc((100vw - 1100px)/2));white-space:nowrap}header a{font-family:Georgia,serif;font-size:22px;font-weight:bold;text-decoration:none;color:#222e2c}main{max-width:1100px;margin:auto;padding:32px 16px}h1{font-size:clamp(32px,6vw,54px);margin:0;line-height:1.2}main>p{margin:8px 0 24px}.layout{display:grid;grid-template-columns:minmax(205px,255px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:#fffdf8;border:1px solid #dcd8ca;border-radius:15px;padding:18px}h2{margin:0 0 8px;font-size:clamp(22px,3vw,34px)}nav h2{font-size:19px}nav h3{font-size:14px;margin:14px 0 3px;color:#4f615d}nav ul{margin:0;padding:0;list-style:none}nav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;font-size:14px}nav a:hover,nav a[aria-current=true]{background:#dfede5;color:#154b41}figure{margin:12px 0;background:#f0f7f7;border:1px solid #d3e2df;border-radius:12px;overflow:hidden}canvas{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}fieldset{padding:0;margin:0;border:0}legend{font-weight:700;margin-bottom:6px}#controls{display:flex;flex-wrap:wrap;gap:7px}button{font:inherit;border:1px solid #8da6a0;border-radius:8px;background:#fff;padding:7px 11px;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#1e6155;color:white;border-color:#1e6155}summary{width:fit-content;cursor:pointer;color:#245c57;font-weight:700}#question{font-weight:650;margin-bottom:6px}#answer{margin:6px 0}footer{padding:20px 0;font-size:14px;color:#4d5e58}@media(max-width:700px){main{padding-top:20px}.layout{display:flex;flex-direction:column-reverse}.layout>*{width:100%}nav ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
-.real-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin:14px 0;padding:12px;border:1px solid #d3e2df;border-radius:12px;background:#f0f7f7}.real-item:has(>div:only-child){grid-template-columns:1fr}.real-item h3{margin:0 0 5px;font-size:17px}.real-item ol{margin:0;padding-left:23px}.real-item li{margin:4px 0}.real-item figure{margin:0;background:#fff}.real-item img{display:block;width:100%;height:228px;object-fit:contain}.real-item figcaption{padding:5px 8px;font-size:12px}@media(max-width:480px){.real-item{grid-template-columns:1fr}.real-item img{height:200px}}</style></head><body><header><a href="/">koyamarium</a></header><main>
+.real-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin:14px 0;padding:12px;border:1px solid #d3e2df;border-radius:12px;background:#f0f7f7}.real-item:has(>div:only-child){grid-template-columns:1fr}.real-item h3{margin:0 0 5px;font-size:17px}.real-item ol{margin:0;padding-left:23px}.real-item li{margin:4px 0}.real-item figure{margin:0;background:#fff}.real-item img{display:block;width:100%;height:228px;object-fit:contain}.real-item figcaption{padding:5px 8px;font-size:12px}@media(max-width:480px){.real-item{grid-template-columns:1fr}.real-item img{height:200px}}#controls label{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:4px 12px;width:min(100%,34em);font-weight:600}#controls input[type=range]{grid-column:1;grid-row:2;width:100%;min-height:32px;margin:0;accent-color:#1e6155}#controls output{grid-column:2;grid-row:2;align-self:center;text-align:right}#feedback{background:#e3eee6;padding:7px 10px;border-radius:7px}canvas.slide-drag{touch-action:pan-y;cursor:ew-resize}</style></head><body><header><a href="/">koyamarium</a></header><main>
 <h1>実験室</h1><p>中学受験の理科に出てくる21の器具と装置。動かす前に予想して、図の変化を確かめよう。</p>
 <div class="layout"><nav id="catalog" class="panel" aria-label="実験の一覧"><h2>実験を選ぶ</h2><h3>実験器具と気体</h3><ul><li><a href="#stopcock">コック付きロート管と気体発生</a></li><li><a href="#displacement">水上置換</a></li><li><a href="#fork">ふたまた試験管</a></li><li><a href="#microscope">顕微鏡</a></li><li><a href="#balance">上皿てんびん</a></li><li><a href="#cylinder">メスシリンダー</a></li><li><a href="#filter">ろ過装置</a></li><li><a href="#burner">ガスバーナー</a></li><li><a href="#lamp">アルコールランプ</a></li><li><a href="#detector">気体検知管と採取器</a></li><li><a href="#heating">加熱する試験管</a></li></ul><h3>力と電気</h3><ul><li><a href="#pulley">定滑車・動滑車</a></li><li><a href="#lever">てこ・輪軸</a></li><li><a href="#spring">ばねばかりと水中のおもり</a></li><li><a href="#circuit">電池・豆電球・スイッチ</a></li><li><a href="#meter">電流計・電圧計</a></li><li><a href="#magnet">電磁石・方位磁針</a></li></ul><h3>光と天体・地層</h3><ul><li><a href="#lens">凸レンズとスクリーン</a></li><li><a href="#star">星座早見盤</a></li><li><a href="#moon">太陽・地球・月の模型</a></li><li><a href="#strata">地層の柱状図とボーリング</a></li></ul></nav>
 <section class="panel" aria-labelledby="experiment-title"><h2 id="experiment-title" tabindex="-1"></h2><p id="first-look"></p><div id="real-microscope" class="real-item" hidden><figure class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Microscope_-_school_laboratory_%281%29.jpg" width="865" height="1443" alt="学校の顕微鏡。上にのぞき口があり、台のすぐ上に複数の対物レンズが並ぶ。"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Microscope_-_school_laboratory_(1).jpg">実物写真：Kvr.lohith</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><div><h3>写真で３か所を探そう</h3><ol><li><strong>接眼レンズ</strong> 上にある、目でのぞくところ。</li><li><strong>対物レンズ</strong> 標本のすぐ上にある短いレンズ。回して切り替えると倍率が変わる。</li><li><strong>ステージ</strong> 標本をのせたガラス板（プレパラート）を置く台。</li></ol></div></div>
 <div id="real-water" class="real-item" hidden><div><h3>実物の実験を見る</h3><p>水そうの中で逆さにしたびんと、その口の下に置いた管の先に注目。</p><a href="https://www.youtube.com/watch?v=wJSaqj_-bTs">水上置換の実験動画（理科の実験観察）</a></div></div><p id="question"></p>
 <figure id="diagram" role="img" aria-label="実験の模式図"><canvas width="960" height="600" aria-hidden="true"></canvas></figure>
-<fieldset><legend id="mode"></legend><div id="controls"></div></fieldset>
+<fieldset><legend id="mode"></legend><div id="controls"></div><p id="feedback" role="status" hidden></p></fieldset>
 <details><summary>答えを見る</summary><p id="answer"></p></details>
 <p id="model"><a href="./stopcock-3d.html">ロート管を3Dで回して見る</a></p><noscript>実験を動かすにはJavaScriptを有効にしてください。</noscript></section></div>
 <footer>操作で変化を比べるため、器具の形や大きさは模式化しています。</footer></main>
@@ -25,44 +25,61 @@ function flask(x,y,fill=light){box(x-45,y-24,90,25,fill);path([[x-16,y-88],[x-16
 function bulb(x,y,on){oval(x,y,14,on?"#ffdc73":"#e9eff0",ink);path([[x-6,y+4],[x+6,y-4]],muted,2);}
 function flame(x,y,h,color){ctx.beginPath();ctx.moveTo(x,y-h);ctx.bezierCurveTo(x+4,y-h*.55,x+24,y-12,x+10,y);ctx.quadraticCurveTo(x,y+6,x-10,y);ctx.bezierCurveTo(x-24,y-12,x-4,y-h*.55,x,y-h);ctx.fillStyle=color;ctx.fill();}
 const views={
-stopcock(n,t){flask(220,251);path([[170,48],[207,104],[207,151],[233,151],[233,104],[270,48]]);path([[180,63],[260,63]],blue,5);oval(220,125,15,"#edf3f5",ink);const a=[0,1.06,Math.PI/2][n];path([[220-12*Math.cos(a),125-12*Math.sin(a)],[220+12*Math.cos(a),125+12*Math.sin(a)]],blue,5);path([[234,172],[234,155],[347,155],[347,203]],ink);if(n){oval(220,154+(t*(n===1?32:85)%24),4,blue);arrow(260,155,329,155);oval(223,221-(t*25%20),4,null,blue);}text("液の通り道",124,127);text("気体の出口",341,228);},
+stopcock(n,t){
+  flask(220,251);
+  path([[170,48],[207,104],[207,151],[233,151],[233,104],[270,48]]);
+  path([[180,63],[260,63]],blue,5);
+  oval(220,125,17,"#edf3f5",ink);
+  const a=valve*Math.PI/180;
+  path([[220-14*Math.cos(a),125-14*Math.sin(a)],[220+14*Math.cos(a),125+14*Math.sin(a)]],blue,6);
+  path([[234,172],[234,155],[347,155],[347,203]]);
+  if(valve){
+    const interval=1.2-valve/100;
+    const progress=(t%interval)/interval;
+    if(progress<0.75)oval(220,151+progress*29,4,blue);
+    arrow(260,155,329,155);
+    oval(223,222-(t*25%20),4,null,blue);
+  }
+  text("穴の向きを見る",105,128);
+  text("気体の出口",343,228);
+},
 displacement(n,t){
-  box(102,151,276,119,light);
-  path([[103,139],[103,270],[378,270],[378,139]]);
-  const surface=55+52*n;
-  box(234,55,78,180,"#eaf8fa");
-  box(234,surface,78,235-surface,light);
-  path([[234,235],[234,55],[312,55],[312,235]]);
-  // The tube bends below the open mouth of the jar before pointing upward.
-  const tube=[[151,104],[151,254],[273,254],[273,212]];
-  path(tube,ink,17);
-  path(tube,"#e6f7fa",11);
+  const mouth=235-jarLift*1.15, top=mouth-125, surface=155;
+  box(103,surface,275,115,light);
+  path([[103,140],[103,270],[378,270],[378,140]]);
+  box(234,top,78,125,"#f4fafb");
+  const waterHeight=jarLift<70?125-gas*35:0;
+  if(waterHeight)box(234,mouth-waterHeight,78,waterHeight,light);
+  path([[234,mouth],[234,top],[312,top],[312,mouth]]);
+  const tube=[[127,110],[127,255],[tubeX,255],[tubeX,241]];
+  path(tube,ink,16);
+  path(tube,"#e6f7fa",10);
   ctx.beginPath();
-  ctx.ellipse(273,212,8.5,4,0,0,Math.PI*2);
+  ctx.ellipse(tubeX,241,7.5,4,0,0,Math.PI*2);
   ctx.fillStyle="#f9fdfd";
   ctx.fill();
   ctx.strokeStyle=ink;
   ctx.lineWidth=2;
   ctx.stroke();
   ctx.beginPath();
-  ctx.ellipse(273,212,5.3,2.2,0,0,Math.PI*2);
+  ctx.ellipse(tubeX,241,4.7,2.1,0,0,Math.PI*2);
   ctx.fillStyle=muted;
   ctx.fill();
-  if(n){
-    const rise=212-surface;
+  if(bubbling && t>=0 && t<1.6){
+    const ceiling=underJar()?Math.max(surface-44,mouth-waterHeight):surface;
     for(let i=0;i<3;i++){
-      const progress=(t*48+i*rise/3)%rise;
-      if(progress>5 && progress<rise-5) oval(273,212-progress,4+progress/rise*2,null,blue);
+      const y=237-(t-i*.14)*88;
+      if(y<234&&y>ceiling+5)oval(tubeX,y,5,null,blue);
     }
-    arrow(301,219,301,251);
   }
-  text("逆さの集気びん",270,36);
-  text("気体が通る管",82,99);
-  text(n?"気体が水を押し出す":"びんの中は水でいっぱい",235,293);
+  if(gas>0&&jarLift<70)arrow(303,mouth-13,303,mouth+12);
+  text("逆さの集気びん",274,top-14);
+  text("気体が通る管",111,99);
+  text("水そう",336,291);
 },
 fork(n){ctx.save();ctx.translate(223,170);ctx.rotate(n*.46);path([[-58,-102],[-58,40],[-47,54],[47,54],[58,40],[58,-102]]);path([[-31,-102],[-31,10],[31,10],[31,-102]]);path([[-62,-102],[-26,-102]]);path([[26,-102],[63,-102]]);if(n<2)box(-54,-42-n*12,20,79+n*12,light);else path([[-44,23],[-22,40],[34,40]],blue,10);for(let i=0;i<4;i++)oval(38+i%2*10,32+Math.floor(i/2)*9,4,amber);ctx.restore();text(n===2?"液が反対側の物質に触れる":"液体と固体を別々の枝に入れる",240,274);},
 microscope(n){
-  const shift=n ? 14 : 0;
+  const shift=slide;
   // Draw the body, then the objective, slide and lamp in their physical order.
   path([[158,55],[199,76],[226,117],[229,189],[193,242],[119,247]],"#526b75",21);
   path([[159,56],[196,78],[218,117]],"#8aa1a8",5);
@@ -72,8 +89,8 @@ microscope(n){
   oval(138,105,22,"#748e98",ink);
   box(108,107,13,29,"#9bb0b6",ink);
   box(150,109,13,24,"#9bb0b6",ink);
-  box(130,110,14,n===2?36:28,"#587382",ink);
-  box(131,n===2?141:133,12,4,n===2?amber:blue);
+  box(130,110,14,magnification>1?36:28,"#587382",ink);
+  box(131,magnification>1?141:133,12,4,magnification>1?amber:blue);
   box(79,160,105,11,"#536d77",ink);
   box(92+shift,151,55,8,"#b8e4ef",ink);
   oval(118+shift,154,3,red);
@@ -81,7 +98,7 @@ microscope(n){
   oval(201,165,7,"#819ca4",ink);
   box(113,212,36,17,"#f0cc88",ink);
   box(77,237,119,18,"#8ba4ac",ink);
-  if(n)arrow(106,187,144,187);
+  if(shift)arrow(119,187,119+shift,187);
   path([[100,32],[129,23],[152,23]],muted,1);
   text("① 接眼レンズ",200,28);
   path([[107,122],[65,122]],muted,1);
@@ -94,7 +111,7 @@ microscope(n){
   ctx.beginPath();
   ctx.arc(352,148,67,0,Math.PI*2);
   ctx.clip();
-  const size=n===2?2.0:1;
+  const size=magnification;
   const x=352-shift*size*1.45;
   ctx.strokeStyle=red;
   ctx.lineWidth=3*size;
@@ -107,6 +124,8 @@ microscope(n){
   ctx.fillText("F",0,10*size);
   ctx.restore();
   ctx.restore();
+  path([[344,148],[360,148]],muted,1);
+  path([[352,140],[352,156]],muted,1);
   box(301,238,102,16,"#b8e4ef",ink);
   text("標本の向き  F",352,278);
 },
@@ -139,6 +158,87 @@ const mode=document.querySelector("#mode");
 const diagram=document.querySelector("#diagram");
 const model=document.querySelector("#model");
 let active, state=0, since=0;
+let slide=-25, magnification=1, tubeX=165, jarLift=0, gas=0, valve=0, bubbling=false;
+const feedback=document.querySelector("#feedback");
+let slideControl;
+const underJar=()=>tubeX>=242 && tubeX<=304 && jarLift<70;
+function range(label,min,max,value,change,unit=""){
+  const wrap=document.createElement("label");
+  const input=document.createElement("input");
+  const output=document.createElement("output");
+  input.type="range";
+  input.min=min;
+  input.max=max;
+  input.value=value;
+  const refresh=()=>{
+    output.textContent=input.value+unit;
+    change(Number(input.value));
+    render(performance.now());
+  };
+  input.addEventListener("input",refresh);
+  output.textContent=input.value+unit;
+  wrap.append(label,input,output);
+  controls.append(wrap);
+  return input;
+}
+function action(label,run){
+  const button=document.createElement("button");
+  button.type="button";
+  button.textContent=label;
+  button.onclick=()=>{run();render(performance.now());};
+  controls.append(button);
+}
+function microscopeFeedback(){
+  feedback.textContent=Math.abs(slide)<=2?"標本が視野の中央に入りました。倍率を変えて比べよう。":"ガラス板を動かして、視野の中央に F を戻そう。";
+}
+function configurePractice(){
+  const id=active[0];
+  feedback.hidden=!["microscope","displacement","stopcock"].includes(id);
+  if(feedback.hidden)return false;
+  controls.replaceChildren();
+  switch(id){
+    case "microscope":
+      slide=-25;
+      magnification=1;
+      question.textContent="右に見える F を中央に戻すには、ガラス板をどちらへ動かす？";
+      mode.textContent="ガラス板と倍率を別々に動かす";
+      slideControl=range("ガラス板の左右位置",-35,35,slide,x=>{slide=x;microscopeFeedback();});
+      range("倍率（低倍率を1とした比）",1,3,1,x=>{magnification=x;},"倍");
+      microscopeFeedback();
+      break;
+    case "displacement":
+      tubeX=165;
+      jarLift=0;
+      gas=0;
+      bubbling=false;
+      question.textContent="泡を逃がさずに集めるには、管の先とびんの口をどこに置く？";
+      answer.textContent="びんの口を水面より下に置き、管の先を逆さのびんの口の下に合わせる。泡が上がるとびんの水が押し出される。";
+      mode.textContent="管と集気びんを置いてから、泡を出す";
+      range("管の先の左右位置",165,325,tubeX,x=>{tubeX=x;bubbling=false;feedback.textContent="位置を変えました。「泡を出す」で確かめよう。";});
+      range("びんを持ち上げる高さ",0,70,0,x=>{jarLift=x;bubbling=false;if(x===70)gas=0;feedback.textContent=x===70?"びんの口が水から出ました。中の水が流れ落ちます。":"びんの口は水の中です。水が出た場合は満たし直した状態で試せます。";});
+      action("泡を出す",()=>{
+        if(underJar())gas=Math.min(3,gas+1);
+        bubbling=true;
+        since=performance.now();
+        feedback.textContent=underJar()?(gas===3?"びんに気体がたまりました。":"泡がびんに入り、水が押し出されました。"):"泡がびんにたまりません。管とびんの位置を見直そう。";
+      });
+      feedback.textContent="管の先を動かしてから「泡を出す」を押してみよう。";
+      break;
+    case "stopcock":
+      valve=0;
+      mode.textContent="コックを回して流れを比べる";
+      range("コックの角度",0,90,0,x=>{
+        valve=x;
+        feedback.textContent=x===0?"穴が横を向き、液が止まります。":x<60?"穴が少し重なり、滴がゆっくり落ちます。":"穴が大きく重なり、滴が速く落ちます。";
+      },"°");
+      feedback.textContent="穴が横を向き、液が止まっています。";
+      break;
+  }
+  diagram.setAttribute("aria-label",active[1]+"の操作図");
+  since=performance.now();
+  render(since);
+  return true;
+}
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
 function updateState(next) {
   state=next;
@@ -163,6 +263,8 @@ function show(fromLink=false){
     if(link.hash==="#"+active[0])link.setAttribute("aria-current","true");
     else link.removeAttribute("aria-current");
   });
+  canvas.classList.toggle("slide-drag",active[0]==="microscope");
+  if(!configurePractice()){
   controls.replaceChildren(...active[3].split("|").map((label,i)=>{
     const button=document.createElement("button");
     button.type="button";
@@ -171,6 +273,7 @@ function show(fromLink=false){
     return button;
   }));
   updateState(0);
+  }
   if(fromLink && id)title.focus();
 }
 function render(time){
@@ -182,6 +285,23 @@ function animate(time){
   if(!reduceMotion.matches && ["stopcock","displacement","filter","heating"].includes(active[0]))render(time);
   requestAnimationFrame(animate);
 }
+let slideDrag;
+canvas.addEventListener("pointerdown",event=>{
+  if(active[0]!=="microscope")return;
+  const rect=canvas.getBoundingClientRect();
+  const x=(event.clientX-rect.left)*480/rect.width;
+  const y=(event.clientY-rect.top)*300/rect.height;
+  if(x<45||x>193||y<135||y>190)return;
+  slideDrag={id:event.pointerId,x:event.clientX,slide};
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener("pointermove",event=>{
+  if(active[0]!=="microscope"||slideDrag?.id!==event.pointerId)return;
+  const delta=(event.clientX-slideDrag.x)*480/canvas.getBoundingClientRect().width;
+  slideControl.value=Math.max(-35,Math.min(35,Math.round(slideDrag.slide+delta)));
+  slideControl.dispatchEvent(new Event("input"));
+});
+canvas.addEventListener("lostpointercapture",()=>{slideDrag=undefined;});
 addEventListener("hashchange",()=>show(true));
 show();
 requestAnimationFrame(animate);
