@@ -1,0 +1,103 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>実験室 | koyamarium</title><meta name="description" content="中学受験の理科に出てくる器具・装置を、ブラウザで動かして観察できる21の教材。"><link rel="canonical" href="https://koyamarium.github.io/lab/"><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f6f4ed;color:#22343a;font:16px/1.58 system-ui,sans-serif}a{color:#245c57;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #b36b17;outline-offset:3px}header{border-bottom:1px solid #d8d5c8;padding:12px max(4vw,calc((100vw - 1100px)/2));white-space:nowrap}header a{font-family:Georgia,serif;font-size:22px;font-weight:bold;text-decoration:none;color:#222e2c}main{max-width:1100px;margin:auto;padding:32px 16px}h1{font-size:clamp(32px,6vw,54px);margin:0;line-height:1.2}main>p{margin:8px 0 24px}.layout{display:grid;grid-template-columns:minmax(205px,255px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:#fffdf8;border:1px solid #dcd8ca;border-radius:15px;padding:18px}h2{margin:0 0 8px;font-size:clamp(22px,3vw,34px)}nav h2{font-size:19px}nav h3{font-size:14px;margin:14px 0 3px;color:#4f615d}nav ul{margin:0;padding:0;list-style:none}nav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;font-size:14px}nav a:hover,nav a[aria-current=true]{background:#dfede5;color:#154b41}figure{margin:12px 0;background:#f0f7f7;border:1px solid #d3e2df;border-radius:12px;overflow:hidden}canvas{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}fieldset{padding:0;margin:0;border:0}legend{font-weight:700;margin-bottom:6px}#controls{display:flex;flex-wrap:wrap;gap:7px}button{font:inherit;border:1px solid #8da6a0;border-radius:8px;background:#fff;padding:7px 11px;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#1e6155;color:white;border-color:#1e6155}summary{width:fit-content;cursor:pointer;color:#245c57;font-weight:700}#question{font-weight:650;margin-bottom:6px}#answer{margin:6px 0}footer{padding:20px 0;font-size:14px;color:#4d5e58}@media(max-width:700px){main{padding-top:20px}.layout{display:flex;flex-direction:column-reverse}.layout>*{width:100%}nav ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
+</style></head><body><header><a href="/">koyamarium</a></header><main>
+<h1>実験室</h1><p>中学受験の理科に出てくる21の器具と装置。動かす前に予想して、図の変化を確かめよう。</p>
+<div class="layout"><nav id="catalog" class="panel" aria-label="実験の一覧"><h2>実験を選ぶ</h2><h3>実験器具と気体</h3><ul><li><a href="#stopcock">コック付きロート管と気体発生</a></li><li><a href="#displacement">水上置換</a></li><li><a href="#fork">ふたまた試験管</a></li><li><a href="#microscope">顕微鏡</a></li><li><a href="#balance">上皿てんびん</a></li><li><a href="#cylinder">メスシリンダー</a></li><li><a href="#filter">ろ過装置</a></li><li><a href="#burner">ガスバーナー</a></li><li><a href="#lamp">アルコールランプ</a></li><li><a href="#detector">気体検知管と採取器</a></li><li><a href="#heating">加熱する試験管</a></li></ul><h3>力と電気</h3><ul><li><a href="#pulley">定滑車・動滑車</a></li><li><a href="#lever">てこ・輪軸</a></li><li><a href="#spring">ばねばかりと水中のおもり</a></li><li><a href="#circuit">電池・豆電球・スイッチ</a></li><li><a href="#meter">電流計・電圧計</a></li><li><a href="#magnet">電磁石・方位磁針</a></li></ul><h3>光と天体・地層</h3><ul><li><a href="#lens">凸レンズとスクリーン</a></li><li><a href="#star">星座早見盤</a></li><li><a href="#moon">太陽・地球・月の模型</a></li><li><a href="#strata">地層の柱状図とボーリング</a></li></ul></nav>
+<section class="panel" aria-labelledby="experiment-title"><h2 id="experiment-title" tabindex="-1"></h2><p id="question"></p>
+<figure id="diagram" role="img" aria-label="実験の模式図"><canvas width="960" height="600" aria-hidden="true"></canvas></figure>
+<fieldset><legend id="mode"></legend><div id="controls"></div></fieldset>
+<details><summary>答えを見る</summary><p id="answer"></p></details>
+<p id="model"><a href="./stopcock-3d.html">ロート管を3Dで回して見る</a></p><noscript>実験を動かすにはJavaScriptを有効にしてください。</noscript></section></div>
+<footer>操作で変化を比べるため、器具の形や大きさは模式化しています。</footer></main>
+<script>
+const experiments=[["stopcock","コック付きロート管と気体発生","コックを回す","閉じる|少し開く|全開","液を少しずつ送りたいときは？","コックを少し開く。液が下に落ち、発生した気体は別の管を通る。"],["displacement","水上置換","集める気体の量","集める前|少し集める|多く集める","逆さのびんの水はどこへ？","入ってきた気体に押され、水はびんの口から水そうへ出る。"],["fork","ふたまた試験管","試験管を傾ける","直立|少し傾ける|大きく傾ける","二つの物質はいつ触れる？","傾けると片方の液が合流部を通り、もう片方の物質に触れる。"],["microscope","顕微鏡","プレパラートと倍率","中央|右へ動かす| 倍率を上げる","標本を右に動かすと、像は？","像は左へ動く。倍率を上げると見える範囲は狭くなる。"],["balance","上皿てんびん","右皿の分銅","少ない|同じ|多い","釣り合ったとき指針は？","止まれば中央。揺れている間は左右に同じ幅で振れる。"],["cylinder","メスシリンダー","目の高さ","上から|液面と同じ|下から","どの高さから目盛りを読む？","液面と同じ高さから、水面のへこみの底を読む。"],["filter","ろ過装置","ろ紙をセットする","平らなろ紙|折って開く|液を注ぐ","固体の粒はどこに残る？","ろ紙に残る。通り抜けた液をろ液という。"],["burner","ガスバーナー","ガス・空気を調節","ガスを少し|ガスを増やす|空気を入れる","空気を十分に混ぜると炎は？","黄色い炎から青い炎に変わる。図は炎の見え方を比べる模式図。"],["lamp","アルコールランプ","ふたを動かす","外す|近づける|かぶせる","ふたをすると炎が消えるのはなぜ？","燃え続けるのに必要な空気が供給されなくなるから。"],["detector","気体検知管と採取器","採取器を引く","引く前|引く途中|色を読む","濃さはどこで読む？","色が変わった部分の端に対応する目盛りを読む。"],["heating","加熱する試験管","試験管の口の向き","下向き|水平|上向き","固体を加熱して水ができるとき、口を少し下げるのはなぜ？","口の近くでできた水滴が熱い底へ戻るのを防ぐため。"],["pulley","定滑車・動滑車","ひもを引く","引く前|20 cm引く|40 cm引く","動滑車の荷物はひもと同じだけ動く？","2本で支える配置では、動滑車の荷物は引いた長さの半分だけ上がる。"],["lever","てこ・輪軸","力を加える位置","中心に近い|中くらい|中心から遠い","同じ重りを持ち上げるにはどこを押す？","中心から遠いほど、小さな力で同じ回すはたらきが得られる。"],["spring","ばねばかりと水中のおもり","おもりを沈める","水の上|半分入れる|全部入れる","沈めると、ばねばかりの値は？","沈んだ体積が増えると浮力が大きくなり、ばねばかりの値は小さくなる。"],["circuit","電池・豆電球・スイッチ","回路をつなぎ替える","切る|直列につなぐ|並列につなぐ","並列で片方の電球を外したら？","もう片方に電気の通り道が残るので、点灯を続ける。"],["meter","電流計・電圧計","測るものを切り替える","電流|電圧","豆電球の電圧は、どこにつないで測る？","豆電球の両端に電圧計を並列につなぐ。電流計は回路の途中に入れる。"],["magnet","電磁石・方位磁針","電池の向き","電流なし|正向き|逆向き","電池を逆にすると磁針は？","電流の向きと電磁石の極が逆になり、磁針の向きが変わる。"],["lens","凸レンズとスクリーン","スクリーンを前後に動かす","手前|像ができる位置|奥","像がはっきりするのはどこ？","光が集まる位置。ここでは物体を焦点より外側に置き、倒立した像ができる。"],["star","星座早見盤","同じ日の時刻を変える","19時|21時|23時","盤を回すと、なぜ見える星が変わる？","地球の自転で星は見かけ上動く。観察する方角を下にして盤と空を比べる。図は北の空の模式図。"],["moon","太陽・地球・月の模型","月の位置を変える","新月|上弦|満月","月の明るい側はどちら？","太陽の方。地球から見える明るい部分の割合が変わる。"],["strata","地層の柱状図とボーリング","柱を並べる基準","地表からの深さ|標高","深さが違っても、同じ標高にある層は？","標高で並べると、深さ20 mと10 mにある目印の層が同じ高さだとわかる。"]];
+
+const canvas=document.querySelector("canvas"), ctx=canvas.getContext("2d");
+const ink="#18394a", blue="#298eb8", light="#bfeaf5", amber="#e4a44e", red="#b94c41", muted="#52717e";
+function path(points,color=ink,w=3){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineWidth=w;ctx.strokeStyle=color;ctx.stroke();}
+function box(x,y,w,h,fill,stroke){if(fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);}if(stroke){ctx.lineWidth=2;ctx.strokeStyle=stroke;ctx.strokeRect(x,y,w,h);}}
+function oval(x,y,r,fill,stroke){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
+function text(s,x,y,color=ink){ctx.fillStyle=color;ctx.font="600 15px system-ui";ctx.textAlign="center";ctx.fillText(s,x,y);}
+function arrow(x,y,a,b,color=blue){const angle=Math.atan2(b-y,a-x);path([[x,y],[a,b]],color);path([[a-9*Math.cos(angle-.48),b-9*Math.sin(angle-.48)],[a,b],[a-9*Math.cos(angle+.48),b-9*Math.sin(angle+.48)]],color);}
+function flask(x,y,fill=light){box(x-45,y-24,90,25,fill);path([[x-16,y-88],[x-16,y-67],[x-47,y-30],[x-47,y],[x+47,y],[x+47,y-30],[x+16,y-67],[x+16,y-88]]);}
+function bulb(x,y,on){oval(x,y,14,on?"#ffdc73":"#e9eff0",ink);path([[x-6,y+4],[x+6,y-4]],muted,2);}
+function flame(x,y,h,color){ctx.beginPath();ctx.moveTo(x,y-h);ctx.bezierCurveTo(x+4,y-h*.55,x+24,y-12,x+10,y);ctx.quadraticCurveTo(x,y+6,x-10,y);ctx.bezierCurveTo(x-24,y-12,x-4,y-h*.55,x,y-h);ctx.fillStyle=color;ctx.fill();}
+const views={
+stopcock(n,t){flask(220,251);path([[170,48],[207,104],[207,151],[233,151],[233,104],[270,48]]);path([[180,63],[260,63]],blue,5);oval(220,125,15,"#edf3f5",ink);const a=[0,1.06,Math.PI/2][n];path([[220-12*Math.cos(a),125-12*Math.sin(a)],[220+12*Math.cos(a),125+12*Math.sin(a)]],blue,5);path([[234,172],[234,155],[347,155],[347,203]],ink);if(n){oval(220,154+(t*(n===1?32:85)%24),4,blue);arrow(260,155,329,155);oval(223,221-(t*25%20),4,null,blue);}text("液の通り道",124,127);text("気体の出口",341,228);},
+displacement(n,t){box(102,158,276,99,light);path([[103,144],[103,257],[378,257],[378,144]]);const h=44*n;box(234,55,78,195,"#eaf8fa");box(234,55+h,78,195-h,light);path([[234,250],[234,55],[312,55],[312,250]]);path([[157,102],[157,227],[270,227],[270,201]],ink,5);if(n){oval(270,200-(t*48% (140-h)),6,null,blue);arrow(299,234,299,254);}text("逆さの集気びん",270,37);text(n?"気体が水を押し出す":"びんの中は水でいっぱい",235,282);},
+fork(n){ctx.save();ctx.translate(223,170);ctx.rotate(n*.46);path([[-58,-102],[-58,40],[-47,54],[47,54],[58,40],[58,-102]]);path([[-31,-102],[-31,10],[31,10],[31,-102]]);path([[-62,-102],[-26,-102]]);path([[26,-102],[63,-102]]);if(n<2)box(-54,-42-n*12,20,79+n*12,light);else path([[-44,23],[-22,40],[34,40]],blue,10);for(let i=0;i<4;i++)oval(38+i%2*10,32+Math.floor(i/2)*9,4,amber);ctx.restore();text(n===2?"液が反対側の物質に触れる":"液体と固体を別々の枝に入れる",240,274);},
+microscope(n){const shift=n?30:0;box(66,100,140,70,"#dceff4",ink);oval(135+shift,135,9,red);arrow(128,190,167,190);oval(324,134,79,"#f8fbfc",ink);oval(324-shift*(n===2?1.5:1),134,n===2?24:9,red);text("プレパラート",136,78);text("顕微鏡の視野",324,238);},
+balance(n){const tilt=(n-1)*18;path([[240,139],[203,244],[277,244],[240,139]]);path([[105,139-tilt],[369,139+tilt]],ink,6);path([[240,140],[240+tilt,89]],red);for(const [x,y,k] of [[125,137-tilt,2],[350,137+tilt,n+1]]){path([[x-45,y],[x+45,y]],ink,4);for(let i=0;i<k;i++)box(x-23+i*18,y-17,16,16,amber,ink);}text("はかる物",125,211);text("分銅",350,211);},
+cylinder(n){box(198,143,83,101,light);path([[198,47],[198,244],[281,244],[281,47]]);for(let i=0;i<8;i++)path([[257-(i%2)*8,60+22*i],[281,60+22*i]],muted,2);ctx.beginPath();ctx.moveTo(198,133);ctx.quadraticCurveTo(239,153,281,133);ctx.strokeStyle=blue;ctx.stroke();const y=70+n*72;oval(104,y,11,null,ink);oval(104,y,4,ink);arrow(119,y,238,143);text("液面のへこみの底",308,273);},
+filter(n,t){if(!n){oval(240,133,72,"#f3f0df",ink);path([[169,133],[311,133]],muted);path([[240,62],[240,204]],muted);text("円いろ紙を折る",240,246);return;}path([[161,66],[214,146],[214,185],[226,185],[226,146],[279,66]]);path([[172,69],[220,135],[268,69]],amber,5);path([[169,190],[169,252],[271,252],[271,190]]);if(n===2){path([[145,39],[202,97]],muted,7);path([[148,44],[202,100]],blue,3);oval(220,185+t*65%53,4,blue);box(171,236,98,14,light);for(let i=0;i<5;i++)oval(207+i*6,113+Math.abs(i-2)*-3,3,amber);}text("ろ紙",320,99);text("ろ液",312,247);},
+burner(n){box(218,121,43,123,"#b7c9ce",ink);box(191,241,97,12,muted);flame(239,120,[43,82,66][n],n===2?blue:amber);for(const [y,s] of [[173,"空気の調節"],[222,"ガスの調節"]]){oval(258,y,8,amber,ink);text(s,332,y+6);}text(n===2?"青い炎":"黄色い炎",128,81);},
+lamp(n){oval(238,211,48,light,ink);box(224,151,29,29,"#8b9799",ink);path([[238,154],[238,136]],ink);if(n<2)flame(238,135,52,amber);box([322,267,219][n],[89,105,110][n],39,48,"#b5c6ca",ink);text("ふた",342,79);text(n===2?"炎が消える":"芯が燃えている",240,283);},
+detector(n){box(67,128,166,29,"#e1edf1",ink);box(70,132,n*74,21,"#d6a451");for(let i=0;i<8;i++)path([[80+i*19,128],[80+i*19,136]],ink,1);box(233,109,119,68,"#d1e0e3",ink);path([[352,142],[375+n*23,142]],muted,7);path([[375+n*23,123],[375+n*23,162]],ink,6);text("検知管",148,108);text("採取器",293,97);if(n===2)arrow(217,209,217,158);},
+heating(n,t){const a=(n-1)*.23;ctx.save();ctx.translate(225,135);ctx.rotate(-a);path([[131,-23],[-104,-23],[-121,-12],[-121,10],[-106,23],[131,23]]);box(-115,5,35,15,amber);ctx.restore();const x=n===2?329-(t*48%190):295+(t*32%47);oval(x,135-(x-225)*Math.sin(a)+13,4,blue);flame(110,218,46,amber);text(n===2?"水滴が熱い側へ戻る":"水滴は口の近くにできる",242,263);},
+pulley(n){const lift=n*25;for(const [x,name] of [[122,"定滑車"],[346,"動滑車"]]){path([[x-75,50],[x+75,50]],muted);oval(x,90,22,null,ink);text(name,x,28);}path([[100,90],[100,215-lift],[144,215-lift]]);path([[144,90],[144,211+lift*.7]],blue);box(80,214-lift,40,27,amber,ink);const y=212-lift*.5;oval(346,y,22,null,ink);path([[324,52],[324,y],[368,y],[368,90],[368+n*13,137+n*14]],blue);box(328,y+22,36,24,amber,ink);},
+lever(n){const distance=60+n*30;path([[80,157],[399,157]],ink,7);path([[238,159],[207,212],[269,212],[238,159]]);box(114,124,40,29,amber,ink);arrow(238+distance,78,238+distance,147);oval(332,237,38,null,muted);oval(332,237,16,null,ink);oval(332+[13,25,37][n],237,4,red);text("支点",238,238);text("輪軸の断面",332,291);},
+spring(n){box(122,174,235,93,light);path([[122,163],[122,267],[357,267],[357,163]]);const y=[107,165,207][n],start=[24,77,112][n];path([[240,start-10],[240,start]]);const z=Array.from({length:17},(_,i)=>[240+(i===0||i===16?0:i%2?7:-7),start+i*(y-start-10)/16]);path(z,muted,2);box(219,y,42,33,amber,ink);text(["目盛り 6","目盛り 5","目盛り 4"][n],331,93);if(n)arrow(207,y+27,207,y-4);},
+circuit(n){path([[95,235],[95,150],[94,150],[94,74],[390,74],[390,235],[95,235]]);if(!n){box(84,126,22,38,"#f0f7f7");path([[95,162],[118,130]],ink);}if(n<2){bulb(197,74,!!n);bulb(294,74,!!n);}else{path([[95,149],[390,149]]);bulb(239,74,true);bulb(239,149,true);}box(211,218,59,34,light,ink);text("電池",239,241);},
+meter(n){path([[95,235],[95,76],[392,76],[392,235],[95,235]]);bulb(190,76,true);if(n){path([[155,76],[155,144],[240,144],[240,76]]);oval(196,144,19,"white",ink);text("V",196,150);}else{oval(304,76,19,"white",ink);text("A",304,82);}box(211,218,59,34,light,ink);text("電池",239,241);},
+magnet(n){box(76,107,168,46,"#c0ccce",ink);for(let i=0;i<9;i++)oval(90+i*16,130,12,null,amber);path([[86,141],[86,238],[243,238],[243,143]]);text(n===1?"+  電池  −":n===2?"−  電池  +":"スイッチを切る",164,223);if(n)text(n===1?"N":"S",258,136,red);oval(357,130,54,null,ink);const a=[-Math.PI/2,Math.PI,0][n];arrow(357-33*Math.cos(a),130-33*Math.sin(a),357+33*Math.cos(a),130+33*Math.sin(a),red);text("磁針",357,216);},
+lens(n){const screen=[315,363,411][n];path([[42,150],[439,150]],muted,1);arrow(85,150,85,88,red);path([[224,68],[224,229]],blue,6);path([[85,88],[224,88],[363,212],[430,272]],amber,2);path([[85,88],[224,150],[363,212],[430,242]],amber,2);path([[screen,72],[screen,253]],ink,4);if(n===1)arrow(screen,151,screen,211,red);text("物体",85,178);text("凸レンズ",224,260);text(n===1?"像がくっきり":"スクリーン",screen,52);},
+star(n){oval(240,149,108,"#16384b");const stars=[[0,0],[35,46],[63,42],[78,18],[47,13],[79,-15],[93,-33],[103,-58]];const a=-n*.55;const p=stars.map(([x,y])=>[240+.78*(x*Math.cos(a)-y*Math.sin(a)),149+.78*(x*Math.sin(a)+y*Math.cos(a))]);path(p.slice(1),"#8ac0d2",1);for(const [x,y] of p)oval(x,y,3,"#fff3c5");text("北極星",236,136,"white");text("北",240,282);},
+moon(n){oval(73,151,37,"#ffd276");for(let y=105;y<204;y+=40)arrow(118,y,158,y,amber);oval(260,151,25,blue);text("地球",259,190);const [x,y]=[[190,151],[260,230],[332,151]][n];oval(260,151,72,null,muted);oval(x,y,14,"#55636a");ctx.beginPath();ctx.arc(x,y,14,Math.PI/2,Math.PI*1.5);ctx.fillStyle="#ffdf91";ctx.fill();oval(420,151,22,n===2?"#ffdf91":"#55636a");if(n===1){ctx.beginPath();ctx.arc(420,151,22,-Math.PI/2,Math.PI/2);ctx.fillStyle="#ffdf91";ctx.fill();}text("太陽",73,215);text("地球からの見え方",403,197);},
+strata(n){for(const [x,marker,label] of [[147,100,"地点A"],[301,n?100:65,"地点B"]]){const top=marker-(x===147?70:35);box(x,top+25,40,191,"#d4bd99",ink);box(x+1,marker+25,38,21,muted);text(label,x+20,top+12);text(x===147?"深さ 20 m":"深さ 10 m",x+20,267);}if(n)path([[188,135],[300,135]],blue,2);text(n?"同じ標高にそろう":"地表にそろえると層の高さがずれる",240,294);}
+};
+
+
+const title=document.querySelector("#experiment-title");
+const controls=document.querySelector("#controls");
+const question=document.querySelector("#question");
+const answer=document.querySelector("#answer");
+const mode=document.querySelector("#mode");
+const diagram=document.querySelector("#diagram");
+const model=document.querySelector("#model");
+let active, state=0, since=0;
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
+function updateState(next) {
+  state=next;
+  since=performance.now();
+  controls.querySelectorAll("button").forEach((button,i)=>button.setAttribute("aria-pressed",String(i===state)));
+  diagram.setAttribute("aria-label",active[1]+"、"+active[3].split("|")[state].trim());
+  render(since);
+}
+function show(fromLink=false){
+  const id=location.hash.slice(1);
+  active=experiments.find(row=>row[0]===id)||experiments[0];
+  title.textContent=active[1];
+  mode.textContent=active[2];
+  question.textContent=active[4];
+  answer.textContent=active[5];
+  answer.parentElement.open=false;
+  model.hidden=active[0]!=="stopcock";
+  document.querySelectorAll("#catalog a").forEach(link=>{
+    if(link.hash==="#"+active[0])link.setAttribute("aria-current","true");
+    else link.removeAttribute("aria-current");
+  });
+  controls.replaceChildren(...active[3].split("|").map((label,i)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=label.trim();
+    button.addEventListener("click",()=>updateState(i));
+    return button;
+  }));
+  updateState(0);
+  if(fromLink && id)title.focus();
+}
+function render(time){
+  ctx.setTransform(canvas.width/480,0,0,canvas.height/300,0,0);
+  ctx.clearRect(0,0,480,300);
+  views[active[0]](state,reduceMotion.matches?0.4:(time-since)/1000);
+}
+function animate(time){
+  if(!reduceMotion.matches && ["stopcock","displacement","filter","heating"].includes(active[0]))render(time);
+  requestAnimationFrame(animate);
+}
+addEventListener("hashchange",()=>show(true));
+show();
+requestAnimationFrame(animate);
+
+</script></body></html>
