@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id), en=document.documentElement.lang==='en', tr=(ja,english)=>en?english:ja;
+const $=id=>document.getElementById(id), tr=(ja,english)=>document.documentElement.lang==='en'?english:ja;
 const rand=Math.random,pick=a=>a[Math.floor(rand()*a.length)], hz=n=>440*2**((n-69)/12), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 for(let i=0;i<17;i++){const b=document.createElement('i');b.style.setProperty('--i',Math.min(i,16-i));$('bars').append(b)}
 const types={maj:[0,4,7,11],min:[0,3,7,10],dom:[0,4,7,10],six:[0,4,7,9],min6:[0,3,7,9]};
@@ -97,11 +97,34 @@ $('tempo').oninput=()=>{$('bpm').textContent=$('tempo').value+' BPM'};
 $('volume').oninput=()=>{$('vol').textContent=$('volume').value+'%';if(playing)master.gain.setTargetAtTime(Number($('volume').value)/100*.72,ctx.currentTime,.08)};
 $('style').onchange=()=>{if(playing)skip=true};
 $('nextSong').onclick=()=>{if(playing)skip=true};
-$('play').onclick=async()=>{if(starting)return;starting=true;const button=$('play');button.disabled=true;
- try{if(playing){playing=false;clearInterval(timer);master.gain.setTargetAtTime(.0001,ctx.currentTime,.02);const old=ctx;await new Promise(r=>setTimeout(r,130));await old.close();cache.clear();document.body.classList.remove('on');$('status').textContent=tr('停止中','Stopped');button.textContent=tr('▶ 再生する','▶ Play');$('nextSong').disabled=true}
- else{ctx=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();await loadPiano();cache.clear();master=ctx.createGain();master.gain.value=Number($('volume').value)/100*.72;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=2.5;comp.attack.value=.025;comp.release.value=.25;master.connect(comp).connect(ctx.destination);
+let playbackGeneration=0;
+function stopPlayback(){
+ playbackGeneration++;playing=false;starting=false;clearInterval(timer);timer=null;
+ const old=ctx;ctx=null;
+ // Silence the output synchronously: lifecycle events may freeze timers immediately.
+ try{if(master&&old){master.gain.cancelScheduledValues(old.currentTime);master.gain.setValueAtTime(0,old.currentTime);master.disconnect()}}catch{}
+ if(old&&old.state!=='closed')old.close().catch(()=>{});
+ master=null;trackBus=null;trackWet=null;wet=null;rev=null;noise=null;cache.clear();
+ document.body.classList.remove('on');$('status').textContent=tr('停止中','Stopped');$('play').textContent=tr('▶ 再生する','▶ Play');$('play').disabled=false;$('nextSong').disabled=true;
+}
+$('play').onclick=async()=>{
+ if(playing||starting){stopPlayback();return}
+ const generation=++playbackGeneration;starting=true;const button=$('play');button.disabled=true;
+ try{
+  const current=new(window.AudioContext||window.webkitAudioContext)();ctx=current;
+  await current.resume();if(generation!==playbackGeneration)return;
+  await loadPiano();if(generation!==playbackGeneration||ctx!==current||current.state==='closed')return;
+  cache.clear();master=ctx.createGain();master.gain.value=Number($('volume').value)/100*.72;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=2.5;comp.attack.value=.025;comp.release.value=.25;master.connect(comp).connect(ctx.destination);
  wet=ctx.createGain();wet.gain.value=.68;rev=ctx.createConvolver();const ir=ctx.createBuffer(2,Math.ceil(ctx.sampleRate*1.35),ctx.sampleRate);for(let ch=0;ch<2;ch++){const a=ir.getChannelData(ch),sr=ctx.sampleRate;let low=0;for(let i=Math.floor(sr*.027);i<a.length;i++){low+=.17*((rand()*2-1)-low);a[i]=low*Math.exp(-6.91*i/(sr*1.05))*.4}for(const [ms,v] of [[12,.32],[23,.24],[39,.16],[57,.10]])a[Math.round(sr*(ms+(ch?3:0))/1000)]+=v}rev.buffer=ir;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;wet.connect(rev).connect(hp).connect(master);
  noise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.12),ctx.sampleRate);const a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=rand()*2-1;
- song=null;trackBus=null;trackWet=null;track=0;playing=true;next=ctx.currentTime+.12;startSong(next);timer=setInterval(tick,35);tick();document.body.classList.add('on');button.textContent=tr('■ 停止する','■ Stop');$('status').textContent=tr('● リアルタイム作曲中','● Composing in real time');$('nextSong').disabled=false}
- }catch(e){playing=false;clearInterval(timer);if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});$('status').textContent=tr('再生エラー：','Playback error: ')+e.message;document.body.classList.remove('on');button.textContent=tr('▶ 再生する','▶ Play');$('nextSong').disabled=true}finally{starting=false;button.disabled=false}};
+ song=null;trackBus=null;trackWet=null;track=0;playing=true;next=ctx.currentTime+.12;startSong(next);timer=setInterval(tick,35);tick();document.body.classList.add('on');button.textContent=tr('■ 停止する','■ Stop');$('status').textContent=tr('● リアルタイム作曲中','● Composing in real time');$('nextSong').disabled=false;
+
+ }catch(e){
+  if(generation!==playbackGeneration)return;
+  stopPlayback();$('status').textContent=tr('再生エラー：','Playback error: ')+e.message;
+ }finally{if(generation===playbackGeneration){starting=false;button.disabled=false}}
+};
+document.addEventListener('auto-bgm-stop',stopPlayback);
+window.addEventListener('pagehide',stopPlayback);
+window.addEventListener('beforeunload',stopPlayback);
 document.addEventListener('visibilitychange',()=>{if(playing&&!document.hidden&&next<ctx.currentTime-.3)next=ctx.currentTime+.1});

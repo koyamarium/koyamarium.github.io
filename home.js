@@ -119,8 +119,8 @@
   for (const lang of ['ja','en']) Object.assign(copy[lang], puzzleCopy[lang]);
   Object.assign(copy.ja, {bgmDescription:'数式と乱数から生まれる音楽。店舗でも無料で使える自動作曲プレーヤー。',bgmAction:'音楽を聴く'});
   Object.assign(copy.en, {bgmDescription:'Music created from mathematics and randomness. A generative player free for use as background music in businesses.',bgmAction:'Listen'});
-  Object.assign(copy.ja, {pondTitle:'小さな池',pondDescription:'泳いで、食べて、また生まれる。人工生命が暮らす池を、スマホでも、ずっと。',pondAction:'池を眺める',pondMathAction:'計算のしくみを読む'});
-  Object.assign(copy.en, {pondTitle:'The Living Pond',pondDescription:'Swim, feed, and begin again. A quiet artificial-life pond to watch on your phone or computer. Japanese and English.',pondAction:'Watch the pond',pondMathAction:'Explore the calculations'});
+  Object.assign(copy.ja, {pondTitle:'小さな池',pondDescription:'泳いで、食べて、また生まれる。人工生命が暮らす池を、スマホでも、ずっと。',pondAction:'池を眺める',pondMathAction:'計算のしくみを読む',pondSoundNotice:'♪ Auto BGMを再生すると音が鳴ります。'});
+  Object.assign(copy.en, {pondTitle:'The Living Pond',pondDescription:'Swim, feed, and begin again. A quiet artificial-life pond to watch on your phone or computer. Japanese and English.',pondAction:'Watch the pond',pondMathAction:'Explore the calculations',pondSoundNotice:'♪ Auto BGM plays sound when you press Play.'});
   const directory = document.body.dataset.page === 'research';
   function setLanguage(lang, save = false) {
     const strings = copy[lang];

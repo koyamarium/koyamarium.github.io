@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="ja" href="https://koyamarium.github.io/pond/?lang=ja">
   <link rel="alternate" hreflang="en" href="https://koyamarium.github.io/pond/?lang=en">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="pond.css?v=20261217-en">
+  <link rel="stylesheet" href="pond.css?v=20261217-music">
 </head>
 <body>
   <div class="page">
@@ -27,6 +27,7 @@
         <div><p class="eyebrow">THE LIVING POND</p><h1 id="title" data-l10n="heading">ひとつの池を、ずっと。</h1></div>
         <p class="intro-copy" data-l10n="introduction">泳いで、食べて、また生まれる。<br>小さな命の営みを、少しだけ覗いてみませんか。</p>
       </section>
+      <p class="pond-audio-notice"><span aria-hidden="true">♫</span> <span data-l10n="musicWarning">Auto BGMを再生すると音が鳴ります。音量にご注意ください。</span></p>
       <section data-l10n-aria="pondLabel" id="pond" class="pond" aria-label="人工生命の池">
         <canvas data-l10n-aria="canvasLabel" data-l10n="canvasFallback" id="water" tabindex="0" aria-label="人工生命の池。生き物を選んで観察できます。水面をクリックするか、餌のボタンで餌を落とせます。">この池の表示には、JavaScriptとCanvasに対応したブラウザが必要です。</canvas>
         <div class="pond-heading"><div><span class="live-dot"></span><span id="running-label">池は生きています</span></div><span class="pond-number">KOYAMARIUM / POND 001</span></div>
@@ -39,7 +40,16 @@
           <div data-l10n-aria="energyLabel" class="energy-track" aria-label="エネルギー"><span id="specimen-energy"></span></div>
           <p class="specimen-hint" id="specimen-hint"></p>
         </aside>
-        <div class="pond-bottom"><span id="water-hint" data-l10n="waterHint">生き物をタップして、観察する。</span><button id="immersive" class="glass-button" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="immersive-label">池だけ眺める</span></button></div>
+        <div class="pond-bottom"><span id="water-hint" data-l10n="waterHint">生き物をタップして、観察する。</span><div class="pond-view-tools"><button id="music-open" class="glass-button" aria-expanded="false" aria-controls="pond-music" hidden><span aria-hidden="true">♫</span> Auto BGM <span id="music-state" class="music-badge">OFF</span></button><button id="immersive" class="glass-button" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="immersive-label">池だけ眺める</span></button></div></div>
+        <section id="pond-music" class="pond-music" data-l10n-aria="musicPanelLabel" aria-label="Auto BGMの操作" hidden>
+          <div class="music-panel-heading"><h2>Auto BGM</h2><button id="music-close" class="icon-button" data-l10n-aria="musicClose" aria-label="音楽の操作を閉じる">×</button></div>
+          <p id="track" class="music-track" aria-live="polite">静かなピアノで、ひと息。</p>
+          <div class="music-playback"><button id="play" class="music-play" aria-pressed="false">▶ 再生する</button><button id="nextSong" class="music-next" data-l10n="musicNext" disabled>次の曲</button></div>
+          <div class="music-mix"><label><span data-l10n="musicMood">曲調</span><select id="style" data-l10n-aria="musicMood" aria-label="曲調"><option value="piano" data-l10n="musicPiano" selected>静かなピアノ</option><option value="ambient" data-l10n="musicAmbient">アンビエント</option><option value="jazz" data-l10n="musicJazz">カフェ・ジャズ</option><option value="bossa" data-l10n="musicBossa">ボサノヴァ</option><option value="waltz" data-l10n="musicWaltz">カフェ・ワルツ</option><option value="auto" data-l10n="musicAuto">おまかせミックス</option></select></label><label><span class="music-volume-label"><span data-l10n="musicVolume">音量</span><output id="vol" for="volume">35%</output></span><input id="volume" type="range" min="0" max="100" step="1" value="35" data-l10n-aria="musicVolume" aria-label="音量"></label></div>
+          <div class="music-meta"><span id="status" role="status">停止中</span><a id="music-about" href="/bgm/" target="_blank" rel="noopener" data-l10n="musicAbout">プレーヤーとしくみ</a></div>
+          <p class="music-note"><span data-l10n="musicNote">タブを離れると停止します。音色データ：</span> <a href="/bgm/AMY-LICENSE.txt" target="_blank" rel="noopener">AMY (MIT)</a></p>
+          <div hidden aria-hidden="true"><div id="bars"></div><input id="tempo" type="hidden" value="66"><span id="bpm"></span><span id="count"></span><span id="harmony"></span></div>
+        </section>
         <div id="toast" class="toast" role="status"></div>
         <noscript><p class="no-script" data-l10n="noScript">池を動かすには、JavaScriptを有効にしてください。</p></noscript>
       </section>
@@ -48,11 +58,13 @@
         <div class="controls"><button id="feed" class="feed-button"><span aria-hidden="true">⠿</span> <span data-l10n="feed">餌をひとつまみ</span></button><span class="control-divider"></span><button id="pause" class="text-button" aria-pressed="false"><span id="pause-symbol" aria-hidden="true">Ⅱ</span><span id="pause-label">一時停止</span></button><button data-l10n-title="speedTitle" id="speed" class="speed-button" aria-label="時間の速さ：1倍。押すと3倍" title="時間の速さを切り替える">1×</button></div>
       </div>
       <div class="under-pond"><p id="save-status">このブラウザに、池の続きを記録します。</p><button id="observe" class="quiet-button" data-l10n="observe">一匹を観察する <span aria-hidden="true">↗</span></button></div>
-      <details class="about"><summary><span data-l10n="aboutTitle">この小さな世界のしくみ</span> <span aria-hidden="true">＋</span></summary><div class="about-body"><p data-l10n="aboutLife">ミドリコは水中の餌を食べ、アカネはミドリコを追いかけます。エネルギーが貯まると分裂し、泳ぐ速さや大きさが少しずつ違う子孫を残します。寿命や飢えで命を終えると、栄養は池へ還ります。</p><p data-l10n="aboutDay">１日は池の時間で４分。夜は自然に増える餌が少なくなります。水面をタップすると餌を落とせます。個体数が少なくなると休眠卵から新しい命が生まれるため、静かな時間にも変化が続きます。</p><p data-l10n="aboutModel">これは単純なルールから生まれる人工生命の実験です。実際の生態系を再現するものではありません。池は開いている間だけ進み、非表示のタブでは休みます。状態はこのブラウザに自動保存され、閉じている間の時間は進みません。今は見る人それぞれの池です。</p><p><a data-l10n="aboutLink" data-pond-guide-body href="how-it-works/">泳ぎ・エネルギー・分裂を、計算から見てみる →</a></p><div class="about-actions"><span data-l10n="silent">音はありません。どうぞ、そのまま。</span><button id="new-pond" class="quiet-button">新しい池をつくる</button></div></div></details>
+      <details class="about"><summary><span data-l10n="aboutTitle">この小さな世界のしくみ</span> <span aria-hidden="true">＋</span></summary><div class="about-body"><p data-l10n="aboutLife">ミドリコは水中の餌を食べ、アカネはミドリコを追いかけます。エネルギーが貯まると分裂し、泳ぐ速さや大きさが少しずつ違う子孫を残します。寿命や飢えで命を終えると、栄養は池へ還ります。</p><p data-l10n="aboutDay">１日は池の時間で４分。夜は自然に増える餌が少なくなります。水面をタップすると餌を落とせます。個体数が少なくなると休眠卵から新しい命が生まれるため、静かな時間にも変化が続きます。</p><p data-l10n="aboutModel">これは単純なルールから生まれる人工生命の実験です。実際の生態系を再現するものではありません。池は開いている間だけ進み、非表示のタブでは休みます。状態はこのブラウザに自動保存され、閉じている間の時間は進みません。今は見る人それぞれの池です。</p><p><a data-l10n="aboutLink" data-pond-guide-body href="how-it-works/">泳ぎ・エネルギー・分裂を、計算から見てみる →</a></p><div class="about-actions"><span data-l10n="silent">Auto BGMは、聴きたいときだけ。</span><button id="new-pond" class="quiet-button">新しい池をつくる</button></div></div></details>
     </main>
     <footer><span>koyamarium <span class="footer-slash">/</span> Small rules. A living world.</span><a data-l10n="rights" href="../rights/">利用条件</a><span>PROTOTYPE 0.1</span></footer>
     <p class="credits">Website development · Built with assistance from ChatGPT and Codex.</p>
   </div>
-  <script type="module" src="pond.js?v=20261217-en"></script>
+  <script src="/bgm/engine.js?v=20261217-pond" defer></script>
+  <script type="module" src="pond.js?v=20261217-music"></script>
+  <script type="module" src="music.js?v=20261217-music"></script>
 </body>
 </html>
