@@ -4,7 +4,7 @@ const english = {
   musicPanelLabel: 'Auto BGM controls', musicClose: 'Close the music controls',
   musicNext: 'Next track', musicMood: 'Mood', musicVolume: 'Volume',
   musicPiano: 'Quiet piano', musicAmbient: 'Ambient', musicJazz: 'Cafe jazz', musicBossa: 'Bossa nova', musicWaltz: 'Cafe waltz', musicAuto: 'Auto mix',
-  musicAbout: 'Player & details', musicNote: 'Music stops when you leave this tab. Timbre data:',
+  musicAbout: 'Player & details', musicNote: 'In embedded browsers, press Stop before changing tabs. Timbre data:',
   musicPlay: '▶ Play', musicStop: '■ Stop', musicWait: 'Please wait…',
   musicPlayLabel: 'Play Auto BGM', musicStopLabel: 'Stop Auto BGM',
   musicPlaying: 'Composing', musicStopped: 'Stopped', musicReady: 'A little quiet piano, when you are ready.',

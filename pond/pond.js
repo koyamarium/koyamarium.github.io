@@ -1,5 +1,5 @@
 import { Ecosystem, WIDTH, HEIGHT, DAY } from './ecosystem.mjs';
-import { t } from './language.mjs?v=20261217-music';
+import { t } from './language.mjs?v=20261217-music-notice';
 
 const $ = id => document.getElementById(id);
 const canvas = $('water');

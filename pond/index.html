@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="ja" href="https://koyamarium.github.io/pond/?lang=ja">
   <link rel="alternate" hreflang="en" href="https://koyamarium.github.io/pond/?lang=en">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="pond.css?v=20261217-music">
+  <link rel="stylesheet" href="pond.css?v=20261217-music-notice">
 </head>
 <body>
   <div class="page">
@@ -47,7 +47,7 @@
           <div class="music-playback"><button id="play" class="music-play" aria-pressed="false">▶ 再生する</button><button id="nextSong" class="music-next" data-l10n="musicNext" disabled>次の曲</button></div>
           <div class="music-mix"><label><span data-l10n="musicMood">曲調</span><select id="style" data-l10n-aria="musicMood" aria-label="曲調"><option value="piano" data-l10n="musicPiano" selected>静かなピアノ</option><option value="ambient" data-l10n="musicAmbient">アンビエント</option><option value="jazz" data-l10n="musicJazz">カフェ・ジャズ</option><option value="bossa" data-l10n="musicBossa">ボサノヴァ</option><option value="waltz" data-l10n="musicWaltz">カフェ・ワルツ</option><option value="auto" data-l10n="musicAuto">おまかせミックス</option></select></label><label><span class="music-volume-label"><span data-l10n="musicVolume">音量</span><output id="vol" for="volume">35%</output></span><input id="volume" type="range" min="0" max="100" step="1" value="35" data-l10n-aria="musicVolume" aria-label="音量"></label></div>
           <div class="music-meta"><span id="status" role="status">停止中</span><a id="music-about" href="/bgm/" target="_blank" rel="noopener" data-l10n="musicAbout">プレーヤーとしくみ</a></div>
-          <p class="music-note"><span data-l10n="musicNote">タブを離れると停止します。音色データ：</span> <a href="/bgm/AMY-LICENSE.txt" target="_blank" rel="noopener">AMY (MIT)</a></p>
+          <p class="music-note"><span data-l10n="musicNote">内蔵ブラウザでは、タブ移動前に停止してください。音色データ：</span> <a href="/bgm/AMY-LICENSE.txt" target="_blank" rel="noopener">AMY (MIT)</a></p>
           <div hidden aria-hidden="true"><div id="bars"></div><input id="tempo" type="hidden" value="66"><span id="bpm"></span><span id="count"></span><span id="harmony"></span></div>
         </section>
         <div id="toast" class="toast" role="status"></div>
@@ -64,7 +64,7 @@
     <p class="credits">Website development · Built with assistance from ChatGPT and Codex.</p>
   </div>
   <script src="/bgm/engine.js?v=20261217-pond" defer></script>
-  <script type="module" src="pond.js?v=20261217-music"></script>
-  <script type="module" src="music.js?v=20261217-music"></script>
+  <script type="module" src="pond.js?v=20261217-music-notice"></script>
+  <script type="module" src="music.js?v=20261217-music-notice"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { t, getLanguage } from './language.mjs?v=20261217-music';
+import { t, getLanguage } from './language.mjs?v=20261217-music-notice';
 
 // Use the existing Auto BGM controls and engine; music never changes pond state.
 const $ = id => document.getElementById(id);
