@@ -145,3 +145,10 @@ On 2026-12-06, three further approved series photographs were published. Street 
 `/science-puzzle-lab/` introduces six science-inspired puzzles for iPhone, still in development with no announced release date or App Store download link. The homepage upcoming works and `/research/#apps` link to the Japanese and English introduction. The page labels its screenshots as web-prototype development screens and explains fictional/forced reactions and the limits of the scientific models.
 
 `/science-puzzle-lab/privacy/` contains the bilingual privacy policy. Both pages use the same operator and public contact as the other app introductions. The public folder contains only HTML, styles, language-switching JavaScript, the K icon and six screenshots; private game source, native builds, device information and verification records are excluded.
+
+
+## The Living Pond (2026-12-17)
+
+`/pond/` is a dependency-free Canvas artificial-life pond, linked directly from the homepage and the web works directory. Two species forage, flee, hunt, reproduce with small inherited variations, and return nutrients on death. Daylight changes food supply; a documented dormant egg bank prevents permanent extinction. Touch targets, safe-area spacing, bounded resolution and drawing at up to 30fps support mobile viewing.
+
+`/pond/how-it-works/` explains the actual v0.1 rules, formulas, limits and local saving in Japanese. Its two interactive calculations use the same model functions as the pond. English portfolio navigation labels the Japanese interface and explanation. Both pages have canonical URLs and sitemap entries. The pond is local to each browser; it has no shared server state, tracking, audio or external runtime dependencies. See `pond/README.md` for controls and maintenance. Run `node --test pond/ecosystem.test.mjs` for three one-hour fixed-step simulations and save/restore, validation, feeding and recovery checks.
