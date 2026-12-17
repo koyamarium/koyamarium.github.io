@@ -1,4 +1,5 @@
 import { Ecosystem, WIDTH, HEIGHT, DAY } from './ecosystem.mjs';
+import { t } from './language.mjs';
 
 const $ = id => document.getElementById(id);
 const canvas = $('water');
@@ -25,6 +26,7 @@ try {
 let speed = 1, selected = null, selectedMemory = null;
 let lastFrame = 0, accumulator = 0, uiClock = 0, saveClock = 0;
 let visualTime = 0, toastUntil = 0, lastFeed = -Infinity;
+let toastKey = null, saveKey = restored ? 'saveWelcome' : storageAvailable ? 'saveInitial' : 'saveUnavailable';
 const ripples = [], motes = [], plants = [];
 let decorativeSeed = 3187;
 function random() { decorativeSeed = (Math.imul(decorativeSeed, 1664525) + 1013904223) >>> 0; return decorativeSeed / 4294967296; }
@@ -192,26 +194,27 @@ function render() {
   ctx.fillStyle = vignette; ctx.fillRect(0, 0, width, height);
 }
 
-function toast(message) {
-  $('toast').textContent = message; $('toast').classList.add('visible'); toastUntil = performance.now() + 3500;
+function toast(key) {
+  toastKey = key;
+  $('toast').textContent = t(key); $('toast').classList.add('visible'); toastUntil = performance.now() + 3500;
 }
 function save() {
   try {
     localStorage.setItem(STORAGE, JSON.stringify(world.snapshot()));
     storageAvailable = true;
-    $('save-status').textContent = 'このブラウザに、池の続きを記録しています。';
+    saveKey = 'saveActive'; $('save-status').textContent = t(saveKey);
   } catch {
     storageAvailable = false;
-    $('save-status').textContent = '保存できないため、この池は開いている間だけ続きます。';
+    saveKey = 'saveUnavailable'; $('save-status').textContent = t(saveKey);
   }
 }
 function phase() {
   const p = (world.time % DAY) / DAY;
-  if (p < .19) return '朝の光';
-  if (p < .4) return '昼の水面';
-  if (p < .56) return '夕暮れ';
-  if (p < .88) return '静かな夜';
-  return '夜明け前';
+  if (p < .19) return t('morning');
+  if (p < .4) return t('midday');
+  if (p < .56) return t('evening');
+  if (p < .88) return t('night');
+  return t('dawn');
 }
 function updateUI() {
   const c = world.counts;
@@ -225,14 +228,11 @@ function updateUI() {
     $(id).setAttribute('d', h.map((p, i) => `${i ? 'L' : 'M'}${(i / Math.max(1, h.length - 1) * 118 + 1).toFixed(1)},${(26 - p[series] / max * 24).toFixed(1)}`).join(' '));
   }
   if (selected !== null) updateSpecimen();
-  if (world.events.length) toast(world.events.shift());
-  const thoughts = [
-    '急がなくていい。\nここでは、池の時間が流れています。',
-    '小さな泳ぎにも、\nそれぞれの行き先がある。',
-    '同じように見えて、\nさっきとは少し違う池。',
-    '光が移り、命が巡る。\n何も起きない時間も、池の一部。',
-  ];
-  $('pond-thought').textContent = thoughts[Math.floor(world.time / 65) % thoughts.length];
+  if (world.events.length) {
+    const event = world.events.shift();
+    toast(event.includes('アカネ') ? 'eggHunter' : 'eggGrazer');
+  }
+  $('pond-thought').textContent = t(`thought${Math.floor(world.time / 65) % 4}`);
   $('pond-thought').style.whiteSpace = 'pre-line';
 }
 function choose(a) {
@@ -244,14 +244,14 @@ function choose(a) {
 function updateSpecimen() {
   const a = world.animals.find(a => a.id === selected);
   const hunter = (a || selectedMemory).kind === 'hunter';
-  $('specimen-name').textContent = hunter ? 'アカネ' : 'ミドリコ';
+  $('specimen-name').textContent = t(hunter ? 'hunter' : 'grazer');
   $('specimen-name').style.color = hunter ? '#dec39a' : '#d2dfbd';
-  $('specimen-id').textContent = `${hunter ? '小さな捕食者' : '餌を探す、草食の細胞'} / No. ${String(selected).padStart(4, '0')}`;
-  $('specimen-generation').textContent = `${a ? a.generation : selectedMemory.generation} 代目`;
-  $('specimen-age').textContent = a ? `${Math.floor(a.age)} 秒` : '—';
-  $('specimen-state').textContent = !a ? '池へ還る' : a.fleeing ? '逃げている' : a.energy > (hunter ? 57 : 38) ? '満ち足りて' : a.energy < 13 ? 'お腹がすいた' : a.target ? '餌を探して' : 'ゆらゆら';
+  $('specimen-id').textContent = `${t(hunter ? 'predatorNote' : 'grazerNote')} / No. ${String(selected).padStart(4, '0')}`;
+  $('specimen-generation').textContent = t('generation', { value: a ? a.generation : selectedMemory.generation });
+  $('specimen-age').textContent = a ? t('seconds', { value: Math.floor(a.age) }) : '—';
+  $('specimen-state').textContent = t(!a ? 'returned' : a.fleeing ? 'fleeing' : a.energy > (hunter ? 57 : 38) ? 'content' : a.energy < 13 ? 'hungry' : a.target ? 'foraging' : 'drifting');
   $('specimen-energy').style.width = a ? `${Math.min(100, a.energy / (hunter ? 70 : 47) * 100)}%` : '0%';
-  $('specimen-hint').textContent = !a ? 'この命は、池の栄養になりました。別の生き物を選んでみてください。' : hunter ? 'ミドリコを追いかけて泳ぎます。' : '淡い光の粒が、この子のごはんです。';
+  $('specimen-hint').textContent = t(!a ? 'deathHint' : hunter ? 'predatorHint' : 'grazerHint');
 }
 function closeSpecimen() {
   selected = null; selectedMemory = null;
@@ -263,8 +263,8 @@ function feed(x = WIDTH * (.4 + Math.random() * .2), y = HEIGHT * (.35 + Math.ra
   const n = world.feed(x, y);
   if (n) {
     ripples.push({ x, y, time: visualTime });
-    toast(paused ? '餌を落としました。再開すると食べに来ます。' : '餌をひとつまみ。誰が見つけるかな。');
-  } else toast('餌は十分にあります。少し待ってみましょう。');
+    toast(paused ? 'fedPaused' : 'fed');
+  } else toast('full');
   render();
 }
 canvas.addEventListener('click', event => {
@@ -287,9 +287,9 @@ function observe() {
 function paintPause() {
   pond.classList.toggle('is-paused', paused);
   $('pause').setAttribute('aria-pressed', String(paused));
-  $('pause-label').textContent = paused ? '再開する' : '一時停止';
+  $('pause-label').textContent = t(paused ? 'resume' : 'pause');
   $('pause-symbol').textContent = paused ? '▷' : 'Ⅱ';
-  $('running-label').textContent = paused ? '池の時間を止めています' : '池は生きています';
+  $('running-label').textContent = t(paused ? 'paused' : 'running');
 }
 function togglePause() {
   paused = !paused; accumulator = 0; paintPause();
@@ -300,14 +300,14 @@ $('pause').addEventListener('click', togglePause);
 $('speed').addEventListener('click', () => {
   speed = speed === 1 ? 3 : speed === 3 ? 10 : 1;
   $('speed').textContent = `${speed}×`;
-  $('speed').setAttribute('aria-label', `時間の速さ：${speed}倍。押すと${speed === 1 ? 3 : speed === 3 ? 10 : 1}倍`);
+  $('speed').setAttribute('aria-label', t('speedLabel', { value: speed, next: speed === 1 ? 3 : speed === 3 ? 10 : 1 }));
 });
 $('close-specimen').addEventListener('click', closeSpecimen);
 $('observe').addEventListener('click', observe);
 $('immersive').addEventListener('click', () => {
   const immersive = pond.classList.toggle('immersive');
   $('immersive').setAttribute('aria-pressed', String(immersive));
-  $('immersive-label').textContent = immersive ? 'もとの眺めへ' : '池だけ眺める';
+  $('immersive-label').textContent = t(immersive ? 'exitImmersive' : 'immersive');
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
@@ -317,13 +317,13 @@ document.addEventListener('keydown', event => {
 let resetArmed = false, resetTimer;
 $('new-pond').addEventListener('click', () => {
   if (!resetArmed) {
-    resetArmed = true; $('new-pond').textContent = '今の池を置き換えます。もう一度押して作成';
-    resetTimer = setTimeout(() => { resetArmed = false; $('new-pond').textContent = '新しい池をつくる'; }, 6000);
+    resetArmed = true; $('new-pond').textContent = t('confirmNewPond');
+    resetTimer = setTimeout(() => { resetArmed = false; $('new-pond').textContent = t('newPond'); }, 6000);
     return;
   }
   clearTimeout(resetTimer); resetArmed = false;
   world = new Ecosystem(); closeSpecimen(); ripples.length = 0; accumulator = 0;
-  $('new-pond').textContent = '新しい池をつくる'; save(); updateUI(); render(); toast('新しい池の、一日目が始まります。');
+  $('new-pond').textContent = t('newPond'); save(); updateUI(); render(); toast('newPondToast');
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); lastFrame = 0; accumulator = 0; });
 window.addEventListener('pagehide', save);
@@ -350,8 +350,15 @@ function frame(now) {
   if (toastUntil && now > toastUntil) { $('toast').classList.remove('visible'); toastUntil = 0; }
   if (!paused) render();
 }
-if (restored) $('save-status').textContent = 'おかえりなさい。前回の池の続きです。';
-else if (!storageAvailable) $('save-status').textContent = '保存できないため、この池は開いている間だけ続きます。';
-paintPause(); updateUI();
-if (paused) toast('池の時間は止まっています。「再開する」で始まります。');
+function refreshLanguage() {
+  paintPause(); updateUI();
+  $('save-status').textContent = t(saveKey);
+  $('new-pond').textContent = t(resetArmed ? 'confirmNewPond' : 'newPond');
+  $('speed').setAttribute('aria-label', t('speedLabel', { value: speed, next: speed === 1 ? 3 : speed === 3 ? 10 : 1 }));
+  $('immersive-label').textContent = t(pond.classList.contains('immersive') ? 'exitImmersive' : 'immersive');
+  if (toastKey) $('toast').textContent = t(toastKey);
+}
+window.addEventListener('pond-languagechange', refreshLanguage);
+refreshLanguage();
+if (paused) toast('pauseToast');
 requestAnimationFrame(frame);

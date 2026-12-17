@@ -120,7 +120,7 @@
   Object.assign(copy.ja, {bgmDescription:'数式と乱数から生まれる音楽。店舗でも無料で使える自動作曲プレーヤー。',bgmAction:'音楽を聴く'});
   Object.assign(copy.en, {bgmDescription:'Music created from mathematics and randomness. A generative player free for use as background music in businesses.',bgmAction:'Listen'});
   Object.assign(copy.ja, {pondTitle:'小さな池',pondDescription:'泳いで、食べて、また生まれる。人工生命が暮らす池を、スマホでも、ずっと。',pondAction:'池を眺める',pondMathAction:'計算のしくみを読む'});
-  Object.assign(copy.en, {pondTitle:'The Living Pond',pondDescription:'Swim, feed, and begin again. A quiet artificial-life pond to watch on your phone or computer. Japanese interface.',pondAction:'Watch the pond',pondMathAction:'Explore the calculations (Japanese)'});
+  Object.assign(copy.en, {pondTitle:'The Living Pond',pondDescription:'Swim, feed, and begin again. A quiet artificial-life pond to watch on your phone or computer. Japanese and English.',pondAction:'Watch the pond',pondMathAction:'Explore the calculations'});
   const directory = document.body.dataset.page === 'research';
   function setLanguage(lang, save = false) {
     const strings = copy[lang];
@@ -147,6 +147,7 @@
       link.href = url.pathname + url.search + url.hash;
     });
     document.querySelectorAll('[data-bgm-link]').forEach(link => { link.href = lang === 'en' ? '/bgm/en/' : '/bgm/'; });
+    document.querySelectorAll('[data-pond-guide-link]').forEach(link => { link.href = lang === 'en' ? '/pond/how-it-works/en/' : '/pond/how-it-works/'; });
     document.querySelectorAll('[data-image-ja][data-image-en]').forEach(image => { image.src = image.dataset[lang === 'en' ? 'imageEn' : 'imageJa']; });
     document.querySelectorAll('[data-alt-ja]').forEach(image => { image.alt = image.dataset[lang === 'en' ? 'altEn' : 'altJa']; });
     document.querySelector('meta[name="description"]').content = description;

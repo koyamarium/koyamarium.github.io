@@ -4,53 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b2727">
-  <title>小さな池 | koyamarium</title>
-  <meta name="description" content="泳いで、食べて、また生まれる。小さな人工生命が暮らす、koyamariumの実験の池。">
+  <title data-l10n="pageTitle">小さな池 | koyamarium</title>
+  <meta data-l10n-content="pageDescription" name="description" content="泳いで、食べて、また生まれる。小さな人工生命が暮らす、koyamariumの実験の池。">
   <link rel="canonical" href="https://koyamarium.github.io/pond/">
-  <meta property="og:title" content="小さな池 | koyamarium">
-  <meta property="og:description" content="ひとつの池を、ずっと。小さな人工生命が泳ぎ、食べ、世代をつなぐブラウザの池。スマホでも眺められます。">
+  <meta data-l10n-content="pageTitle" property="og:title" content="小さな池 | koyamarium">
+  <meta data-l10n-content="ogDescription" property="og:description" content="ひとつの池を、ずっと。小さな人工生命が泳ぎ、食べ、世代をつなぐブラウザの池。スマホでも眺められます。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://koyamarium.github.io/pond/">
+  <link rel="alternate" hreflang="ja" href="https://koyamarium.github.io/pond/?lang=ja">
+  <link rel="alternate" hreflang="en" href="https://koyamarium.github.io/pond/?lang=en">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="pond.css">
+  <link rel="stylesheet" href="pond.css?v=20261217-en">
 </head>
 <body>
   <div class="page">
     <header class="masthead">
-      <a href="../" class="brand">koyamarium<span>科学と、日々のあいだ。</span></a>
-      <div class="masthead-meta"><span class="edition">EXPERIMENT 001 <span class="edition-dot">·</span> ARTIFICIAL LIFE</span><a class="mechanism-link" href="how-it-works/">池のしくみ <span aria-hidden="true">↗</span></a></div>
+      <a href="../" class="brand">koyamarium<span data-l10n="brandNote">科学と、日々のあいだ。</span></a>
+      <div class="masthead-meta"><span class="edition">EXPERIMENT 001 <span class="edition-dot">·</span> ARTIFICIAL LIFE</span><a class="mechanism-link" data-l10n="mechanism" data-pond-guide href="how-it-works/">池のしくみ <span aria-hidden="true">↗</span></a><nav class="pond-languages" aria-label="言語 / Language" hidden><button type="button" lang="ja" data-pond-language="ja" aria-pressed="true">日本語</button><button type="button" lang="en" data-pond-language="en" aria-pressed="false">English</button></nav></div>
     </header>
     <main>
       <section class="introduction" aria-labelledby="title">
-        <div><p class="eyebrow">THE LIVING POND</p><h1 id="title">ひとつの池を、ずっと。</h1></div>
-        <p class="intro-copy">泳いで、食べて、また生まれる。<br>小さな命の営みを、少しだけ覗いてみませんか。</p>
+        <div><p class="eyebrow">THE LIVING POND</p><h1 id="title" data-l10n="heading">ひとつの池を、ずっと。</h1></div>
+        <p class="intro-copy" data-l10n="introduction">泳いで、食べて、また生まれる。<br>小さな命の営みを、少しだけ覗いてみませんか。</p>
       </section>
-      <section id="pond" class="pond" aria-label="人工生命の池">
-        <canvas id="water" tabindex="0" aria-label="人工生命の池。生き物を選んで観察できます。水面をクリックするか、餌のボタンで餌を落とせます。">この池の表示には、JavaScriptとCanvasに対応したブラウザが必要です。</canvas>
+      <section data-l10n-aria="pondLabel" id="pond" class="pond" aria-label="人工生命の池">
+        <canvas data-l10n-aria="canvasLabel" data-l10n="canvasFallback" id="water" tabindex="0" aria-label="人工生命の池。生き物を選んで観察できます。水面をクリックするか、餌のボタンで餌を落とせます。">この池の表示には、JavaScriptとCanvasに対応したブラウザが必要です。</canvas>
         <div class="pond-heading"><div><span class="live-dot"></span><span id="running-label">池は生きています</span></div><span class="pond-number">KOYAMARIUM / POND 001</span></div>
         <div class="pond-clock"><span id="day">DAY 01</span><span id="phase">朝の光</span><span class="sun-symbol" aria-hidden="true">◌</span></div>
         <div class="scene-caption" id="scene-caption"><span class="caption-rule"></span><p id="pond-thought">急がなくていい。<br>ここでは、池の時間が流れています。</p></div>
-        <aside id="specimen" class="specimen" hidden aria-label="選んだ生き物の観察">
-          <div class="specimen-top"><span class="eyebrow">FIELD NOTE</span><button id="close-specimen" class="icon-button" aria-label="個体の観察を閉じる">×</button></div>
+        <aside data-l10n-aria="specimenLabel" id="specimen" class="specimen" hidden aria-label="選んだ生き物の観察">
+          <div class="specimen-top"><span class="eyebrow">FIELD NOTE</span><button data-l10n-aria="closeSpecimen" id="close-specimen" class="icon-button" aria-label="個体の観察を閉じる">×</button></div>
           <h2 id="specimen-name">ミドリコ</h2><p id="specimen-id"></p>
-          <dl><div><dt>世代</dt><dd id="specimen-generation"></dd></div><div><dt>年齢</dt><dd id="specimen-age"></dd></div><div><dt>ようす</dt><dd id="specimen-state"></dd></div></dl>
-          <div class="energy-track" aria-label="エネルギー"><span id="specimen-energy"></span></div>
+          <dl><div><dt data-l10n="generationLabel">世代</dt><dd id="specimen-generation"></dd></div><div><dt data-l10n="ageLabel">年齢</dt><dd id="specimen-age"></dd></div><div><dt data-l10n="stateLabel">ようす</dt><dd id="specimen-state"></dd></div></dl>
+          <div data-l10n-aria="energyLabel" class="energy-track" aria-label="エネルギー"><span id="specimen-energy"></span></div>
           <p class="specimen-hint" id="specimen-hint"></p>
         </aside>
-        <div class="pond-bottom"><span id="water-hint">生き物をタップして、観察する。</span><button id="immersive" class="glass-button" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="immersive-label">池だけ眺める</span></button></div>
+        <div class="pond-bottom"><span id="water-hint" data-l10n="waterHint">生き物をタップして、観察する。</span><button id="immersive" class="glass-button" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="immersive-label">池だけ眺める</span></button></div>
         <div id="toast" class="toast" role="status"></div>
-        <noscript><p class="no-script">池を動かすには、JavaScriptを有効にしてください。</p></noscript>
+        <noscript><p class="no-script" data-l10n="noScript">池を動かすには、JavaScriptを有効にしてください。</p></noscript>
       </section>
       <div class="observation-bar">
-        <div class="population"><div><span class="species-dot green"></span><span>ミドリコ</span><strong id="grazer-count">—</strong></div><div><span class="species-dot amber"></span><span>アカネ</span><strong id="hunter-count">—</strong></div><svg id="population-chart" viewBox="0 0 120 28" role="img" aria-label="最近の個体数の推移"><path id="grazer-line"></path><path id="hunter-line"></path></svg></div>
-        <div class="controls"><button id="feed" class="feed-button"><span aria-hidden="true">⠿</span> 餌をひとつまみ</button><span class="control-divider"></span><button id="pause" class="text-button" aria-pressed="false"><span id="pause-symbol" aria-hidden="true">Ⅱ</span><span id="pause-label">一時停止</span></button><button id="speed" class="speed-button" aria-label="時間の速さ：1倍。押すと3倍" title="時間の速さを切り替える">1×</button></div>
+        <div class="population"><div><span class="species-dot green"></span><span data-l10n="grazer">ミドリコ</span><strong id="grazer-count">—</strong></div><div><span class="species-dot amber"></span><span data-l10n="hunter">アカネ</span><strong id="hunter-count">—</strong></div><svg data-l10n-aria="chartLabel" id="population-chart" viewBox="0 0 120 28" role="img" aria-label="最近の個体数の推移"><path id="grazer-line"></path><path id="hunter-line"></path></svg></div>
+        <div class="controls"><button id="feed" class="feed-button"><span aria-hidden="true">⠿</span> <span data-l10n="feed">餌をひとつまみ</span></button><span class="control-divider"></span><button id="pause" class="text-button" aria-pressed="false"><span id="pause-symbol" aria-hidden="true">Ⅱ</span><span id="pause-label">一時停止</span></button><button data-l10n-title="speedTitle" id="speed" class="speed-button" aria-label="時間の速さ：1倍。押すと3倍" title="時間の速さを切り替える">1×</button></div>
       </div>
-      <div class="under-pond"><p id="save-status">このブラウザに、池の続きを記録します。</p><button id="observe" class="quiet-button">一匹を観察する <span aria-hidden="true">↗</span></button></div>
-      <details class="about"><summary>この小さな世界のしくみ <span aria-hidden="true">＋</span></summary><div class="about-body"><p>ミドリコは水中の餌を食べ、アカネはミドリコを追いかけます。エネルギーが貯まると分裂し、泳ぐ速さや大きさが少しずつ違う子孫を残します。寿命や飢えで命を終えると、栄養は池へ還ります。</p><p>１日は池の時間で４分。夜は自然に増える餌が少なくなります。水面をタップすると餌を落とせます。個体数が少なくなると休眠卵から新しい命が生まれるため、静かな時間にも変化が続きます。</p><p>これは単純なルールから生まれる人工生命の実験です。実際の生態系を再現するものではありません。池は開いている間だけ進み、非表示のタブでは休みます。状態はこのブラウザに自動保存され、閉じている間の時間は進みません。今は見る人それぞれの池です。</p><p><a href="how-it-works/">泳ぎ・エネルギー・分裂を、計算から見てみる →</a></p><div class="about-actions"><span>音はありません。どうぞ、そのまま。</span><button id="new-pond" class="quiet-button">新しい池をつくる</button></div></div></details>
+      <div class="under-pond"><p id="save-status">このブラウザに、池の続きを記録します。</p><button id="observe" class="quiet-button" data-l10n="observe">一匹を観察する <span aria-hidden="true">↗</span></button></div>
+      <details class="about"><summary><span data-l10n="aboutTitle">この小さな世界のしくみ</span> <span aria-hidden="true">＋</span></summary><div class="about-body"><p data-l10n="aboutLife">ミドリコは水中の餌を食べ、アカネはミドリコを追いかけます。エネルギーが貯まると分裂し、泳ぐ速さや大きさが少しずつ違う子孫を残します。寿命や飢えで命を終えると、栄養は池へ還ります。</p><p data-l10n="aboutDay">１日は池の時間で４分。夜は自然に増える餌が少なくなります。水面をタップすると餌を落とせます。個体数が少なくなると休眠卵から新しい命が生まれるため、静かな時間にも変化が続きます。</p><p data-l10n="aboutModel">これは単純なルールから生まれる人工生命の実験です。実際の生態系を再現するものではありません。池は開いている間だけ進み、非表示のタブでは休みます。状態はこのブラウザに自動保存され、閉じている間の時間は進みません。今は見る人それぞれの池です。</p><p><a data-l10n="aboutLink" data-pond-guide-body href="how-it-works/">泳ぎ・エネルギー・分裂を、計算から見てみる →</a></p><div class="about-actions"><span data-l10n="silent">音はありません。どうぞ、そのまま。</span><button id="new-pond" class="quiet-button">新しい池をつくる</button></div></div></details>
     </main>
-    <footer><span>koyamarium <span class="footer-slash">/</span> Small rules. A living world.</span><a href="../rights/">利用条件</a><span>PROTOTYPE 0.1</span></footer>
+    <footer><span>koyamarium <span class="footer-slash">/</span> Small rules. A living world.</span><a data-l10n="rights" href="../rights/">利用条件</a><span>PROTOTYPE 0.1</span></footer>
     <p class="credits">Website development · Built with assistance from ChatGPT and Codex.</p>
   </div>
-  <script type="module" src="pond.js"></script>
+  <script type="module" src="pond.js?v=20261217-en"></script>
 </body>
 </html>
