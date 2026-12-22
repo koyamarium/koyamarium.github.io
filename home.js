@@ -121,6 +121,8 @@
   Object.assign(copy.en, {bgmDescription:'Music created from mathematics and randomness. A generative player free for use as background music in businesses.',bgmAction:'Listen'});
   Object.assign(copy.ja, {pondTitle:'小さな池',pondDescription:'泳いで、食べて、また生まれる。人工生命が暮らす池を、スマホでも、ずっと。',pondAction:'池を眺める',pondMathAction:'計算のしくみを読む',pondSoundNotice:'♪ Auto BGMを再生すると音が鳴ります。'});
   Object.assign(copy.en, {pondTitle:'The Living Pond',pondDescription:'Swim, feed, and begin again. A quiet artificial-life pond to watch on your phone or computer. Japanese and English.',pondAction:'Watch the pond',pondMathAction:'Explore the calculations',pondSoundNotice:'♪ Auto BGM plays sound when you press Play.'});
+  Object.assign(copy.ja, {fireQuestTitle:'FIRE QUEST（仮称）',fireQuestDescription:'生活のためではなく、面白いから働く。経済的自由の、その先へ。',fireQuestStatus:'予告 · 構想中のプロジェクト',fireQuestAction:'予告ページを見る'});
+  Object.assign(copy.en, {fireQuestTitle:'FIRE QUEST (working title)',fireQuestDescription:'Work because it is interesting, not because you have to. Beyond financial independence.',fireQuestStatus:'Announcement · Project proposal',fireQuestAction:'Read the announcement'});
   const directory = document.body.dataset.page === 'research';
   function setLanguage(lang, save = false) {
     const strings = copy[lang];
