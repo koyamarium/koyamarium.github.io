@@ -60,3 +60,7 @@ header{padding:24px 0;border-bottom:1px solid var(--line);display:flex;align-ite
 /* Science Puzzle Lab joins the upcoming works and app directory. */
 #upcoming .upcoming-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.upcoming-puzzle{background:#20352f}.upcoming-puzzle img{height:154px;width:154px;object-fit:contain;border-radius:30px}.apps-directory .upcoming-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.apps-directory .upcoming-puzzle img{height:200px;width:200px;border-radius:40px}
 @media(max-width:700px){#upcoming .upcoming-grid{grid-template-columns:1fr}}
+
+/* Shironeko Chief: creator-authorized X images, linked from the portfolio. */
+.home-sticker-copy{display:flex;align-items:center;gap:22px;min-width:0}.home-sticker-copy>div{min-width:0}.home-sticker-thumb{display:block;flex:0 0 96px;width:96px;padding:6px;background:#e6ece1;border-radius:14px}.home-sticker-thumb img{display:block;width:100%;height:auto}.home-sticker .home-entry-action{white-space:nowrap}
+@media(max-width:700px){.home-sticker{align-items:stretch;flex-direction:column;gap:18px}.home-sticker-thumb{flex-basis:72px;width:72px}.home-sticker-copy{align-items:flex-start;gap:16px}.home-sticker .home-entry-action{width:100%}}

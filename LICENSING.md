@@ -23,3 +23,16 @@ This notice does not assert exclusive rights over unprotected facts, mathematica
 External libraries, fonts, quoted material, teaching material, public documents, research papers, market data, names and trademarks retain their original rights and conditions. A reference or source link is not a redistribution license. Preserve all upstream notices. See `THIRD_PARTY_NOTICES.md` for the project-specific inventory.
 
 外部ライブラリ・フォント・引用・講義や教材由来の内容・公的資料・論文・市場データ・名称や商標は元の権利・条件を維持します。出典の記載のみで転載許諾が得られるわけではありません。既存の個別ライセンスを本方針で取り消しません。
+
+## Shironeko Chief: eight images for personal X use
+
+The eight PNGs listed at https://koyamarium.github.io/shironeko/#stickers have
+explicit item-specific permission for personal X posts and replies under
+https://koyamarium.github.io/shironeko/#terms and `shironeko/terms.txt`.
+This exception is limited to those eight files (also listed in
+`shironeko/catalog.json`); it does not extend to other site content or the
+separate main icon. These images are not licensed under MIT.
+
+しろねこ係長の配布対象PNG8枚に限り、個人のX投稿・返信への利用を
+個別条件で許諾します。詳しくは同ページの利用条件をご覧ください。
+他の画像・写真・文章等に許諾を広げるものではありません。

@@ -1,0 +1,79 @@
+{
+  "title": "しろねこ係長",
+  "terms": "terms.txt",
+  "terms_version": "2026-12-23",
+  "images": [
+    {
+      "id": "sanshu",
+      "number": 1,
+      "label": "参集です！",
+      "file": "images/shironeko-01-sanshu.png",
+      "width": 370,
+      "height": 320,
+      "sha256": "46da9ea7a35d668bd254620265101abffd08bece532c20e4482d5398d7d1ddd7"
+    },
+    {
+      "id": "yobikomi",
+      "number": 2,
+      "label": "呼び込みです！",
+      "file": "images/shironeko-02-yobikomi.png",
+      "width": 370,
+      "height": 320,
+      "sha256": "1f5902884bfc326faa83b788f298d3380e12ca80008e88254db2232fd089d17b"
+    },
+    {
+      "id": "ittan-p",
+      "number": 3,
+      "label": "いったんPで",
+      "file": "images/shironeko-03-ittan-p.png",
+      "width": 370,
+      "height": 320,
+      "sha256": "9ee4e7818d68b6dbd89e576f4be9c005f277994b45989b4d1c60a355699236f7"
+    },
+    {
+      "id": "tatakidai",
+      "number": 4,
+      "label": "たたき台です",
+      "file": "images/shironeko-04-tatakidai.png",
+      "width": 370,
+      "height": 320,
+      "sha256": "6454e0d43c144bb33c5715ca382f0bb790c7552c7910bf7cefa0194ab2b32900"
+    },
+    {
+      "id": "shizentai",
+      "number": 5,
+      "label": "自然体で",
+      "file": "images/shironeko-05-shizentai.png",
+      "width": 370,
+      "height": 320,
+      "sha256": "fc530ab0f89522ef60e1a226db15090cfac339e43fa14f157fc83f0462423cdf"
+    },
+    {
+      "id": "gatchanko",
+      "number": 6,
+      "label": "がっちゃんこ！",
+      "file": "images/shironeko-06-gatchanko.png",
+      "width": 370,
+      "height": 320,
+      "sha256": "99a03ed40f78f185b95e2137e013b7ebb9c802c6fcee994f0a429336aa94629d"
+    },
+    {
+      "id": "taikichu",
+      "number": 7,
+      "label": "待機中…",
+      "file": "images/shironeko-07-taikichu.png",
+      "width": 370,
+      "height": 320,
+      "sha256": "34455c3ff50f840e709c602969460387734e14fee3778225a7ae9a3ba8f60abb"
+    },
+    {
+      "id": "kaijo",
+      "number": 8,
+      "label": "解除！",
+      "file": "images/shironeko-08-kaijo.png",
+      "width": 370,
+      "height": 320,
+      "sha256": "c00728731f5daad8890b665e86d70b70f2b587fe67faaa4384054ff9c57c55b3"
+    }
+  ]
+}

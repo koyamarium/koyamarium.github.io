@@ -152,3 +152,14 @@ On 2026-12-06, three further approved series photographs were published. Street 
 `/pond/` is a dependency-free Canvas artificial-life pond, linked directly from the homepage and the web works directory. Two species forage, flee, hunt, reproduce with small inherited variations, and return nutrients on death. Daylight changes food supply; a documented dormant egg bank prevents permanent extinction. Touch targets, safe-area spacing, bounded resolution and drawing at up to 30fps support mobile viewing.
 
 `/pond/how-it-works/` explains the actual v0.1 rules, formulas, limits and local saving in Japanese, with a complete English explanation at `/pond/how-it-works/en/`. Its two interactive calculations use the same model functions as the pond. Portfolio links follow the selected language. The pond switches language in place with `?lang=ja` / `?lang=en`, preserving the current world and selected creature. Interface messages, accessibility labels, specimen notes, and calculation outputs are localized. Both pages have canonical URLs and sitemap entries. The pond is local to each browser; it has no shared server state, tracking or external runtime dependencies. Optional Auto BGM is composed and synthesized in the same page after pressing Play, using the existing `/bgm/engine.js` and AMY piano parameters. In-pond controls work in immersive view, follow Japanese/English, remember volume and mood, and stop music when the tab is hidden. Playback never starts automatically on returning or reloading. See `pond/README.md` for controls and maintenance. Run `node --test pond/ecosystem.test.mjs` for three one-hour fixed-step simulations and save/restore, validation, feeding and recovery checks.
+
+## Shironeko Chief (2026-12-23)
+
+`/shironeko/` introduces the original office-cat character and distributes eight
+creator-supplied, transparent PNG images for personal X posts and replies.
+The page has individual downloads, a ZIP with terms, and optional secure-context
+PNG clipboard copying. No X login, API access, automatic posting or analytics.
+The Japanese page is linked from the bilingual homepage. The LINE edition is
+awaiting review; update its status only after verifying the public purchase URL.
+See `shironeko/README.md`, `shironeko/terms.txt`, and the item-specific exception
+in `LICENSING.md`. All other site content retains its existing licensing scope.

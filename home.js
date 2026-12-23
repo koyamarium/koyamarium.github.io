@@ -123,6 +123,8 @@
   Object.assign(copy.en, {pondTitle:'The Living Pond',pondDescription:'Swim, feed, and begin again. A quiet artificial-life pond to watch on your phone or computer. Japanese and English.',pondAction:'Watch the pond',pondMathAction:'Explore the calculations',pondSoundNotice:'♪ Auto BGM plays sound when you press Play.'});
   Object.assign(copy.ja, {fireQuestTitle:'FIRE QUEST（仮称）',fireQuestDescription:'FIREだからこそ、できることを探そう。自由な時間に、新しい楽しみを。',fireQuestStatus:'予告 · 構想中のプロジェクト',fireQuestAction:'予告ページを見る'});
   Object.assign(copy.en, {fireQuestTitle:'FIRE QUEST (working title)',fireQuestDescription:'Discover what financial freedom makes possible. Find new ways to enjoy your time.',fireQuestStatus:'Announcement · Project proposal',fireQuestAction:'Read the announcement'});
+  Object.assign(copy.ja, {shironekoTitle:'しろねこ係長',shironekoDescription:'おしごとの連絡に、ちょっと、ねこの手。Xの投稿・返信に使える8枚の画像を無料配布中。',shironekoStatus:'個人のXで利用OK · LINE版は審査待ち',shironekoAction:'紹介と画像を見る'});
+  Object.assign(copy.en, {shironekoTitle:'Shironeko Chief',shironekoDescription:'A little feline help with office life. Eight Japanese sticker images, free for personal X posts and replies.',shironekoStatus:'Personal X use permitted · LINE edition awaiting review',shironekoAction:'Meet the Chief & get images (Japanese)'});
   const directory = document.body.dataset.page === 'research';
   function setLanguage(lang, save = false) {
     const strings = copy[lang];
