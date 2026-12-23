@@ -24,15 +24,18 @@ External libraries, fonts, quoted material, teaching material, public documents,
 
 外部ライブラリ・フォント・引用・講義や教材由来の内容・公的資料・論文・市場データ・名称や商標は元の権利・条件を維持します。出典の記載のみで転載許諾が得られるわけではありません。既存の個別ライセンスを本方針で取り消しません。
 
-## Shironeko Chief: eight images for personal X use
+## Shironeko Chief: X and workplace Slack images
 
-The eight PNGs listed at https://koyamarium.github.io/shironeko/#stickers have
-explicit item-specific permission for personal X posts and replies under
-https://koyamarium.github.io/shironeko/#terms and `shironeko/terms.txt`.
-This exception is limited to those eight files (also listed in
-`shironeko/catalog.json`); it does not extend to other site content or the
-separate main icon. These images are not licensed under MIT.
+The eight original PNGs and eight typography-first Slack PNGs listed at
+https://koyamarium.github.io/shironeko/ have explicit item-specific permission
+under https://koyamarium.github.io/shironeko/#terms and `shironeko/terms.txt`.
+Personal X posts/replies and Slack emoji/messages/reactions are permitted,
+including ordinary workplace use in companies, organizations and research groups.
+Workspace members and guests may use the registered emoji; internal sharing for
+registration is permitted. These 16 images are identified in
+`shironeko/catalog.json`. Other content and the separate main icon remain excluded.
+These images are not licensed under MIT; original implementation code remains MIT.
 
-しろねこ係長の配布対象PNG8枚に限り、個人のX投稿・返信への利用を
-個別条件で許諾します。詳しくは同ページの利用条件をご覧ください。
-他の画像・写真・文章等に許諾を広げるものではありません。
+配布対象のX用PNG8枚・Slack用PNG8枚に限り、個人のX投稿・返信と、
+会社・団体・研究室等のSlack内の業務上の絵文字・リアクション利用を
+個別条件で無料許諾します。他の画像・写真・文章等には適用しません。

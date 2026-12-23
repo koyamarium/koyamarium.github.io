@@ -9,6 +9,21 @@
     statusTimer = setTimeout(() => { status.textContent = ''; }, 8500);
   };
 
+  // Emoji names can be copied even when PNG clipboard support is unavailable.
+  if (window.isSecureContext && navigator.clipboard?.writeText) {
+    document.querySelectorAll('[data-copy-name]').forEach((button) => {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyName);
+          announce(`絵文字名「${button.dataset.copyName}」をコピーしました。Slackの登録画面で使えます。`);
+        } catch {
+          announce('絵文字名をコピーできませんでした。表示されている名前を選択してコピーしてください。');
+        }
+      });
+    });
+  }
+
   // Downloads remain ordinary links and work without JavaScript. Image copy
   // is an optional enhancement; it never sends a post or opens a composer.
   if (!window.isSecureContext || !navigator.clipboard?.write || !window.ClipboardItem) return;

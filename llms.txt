@@ -15,5 +15,5 @@
 - [Washington and nearby](https://koyamarium.github.io/photographs/washington/): 24 photographs from 2008, with Japanese and English captions and camera details.
 - [Nature, light and city forms](https://koyamarium.github.io/photographs/nature-and-scenes/): 24 photographs from 2005–2026, in four chapters: sky, plants, animals and waterfronts.
 - [Rights & reuse](https://koyamarium.github.io/rights/): Original implementation code is MIT; text, images, books and third-party materials have separate terms. AI search, summaries and source-linked quotation are welcome within those terms.
-- [Shironeko Chief](https://koyamarium.github.io/shironeko/): Original Japanese office-cat character. Eight PNG images for personal X posts and replies under explicit item-level terms on that page. LINE edition awaiting review as of 2026-12-23.
+- [Shironeko Chief](https://koyamarium.github.io/shironeko/): Original Japanese office-cat character. Eight original PNGs and eight typography-first Slack PNGs, permitted for personal X posts/replies and workplace Slack emoji/reactions under explicit item-level terms. LINE edition awaiting review as of 2026-12-23.
 - [Sitemap](https://koyamarium.github.io/sitemap.xml)

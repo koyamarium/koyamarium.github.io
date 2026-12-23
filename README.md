@@ -156,9 +156,9 @@ On 2026-12-06, three further approved series photographs were published. Street 
 ## Shironeko Chief (2026-12-23)
 
 `/shironeko/` introduces the original office-cat character and distributes eight
-creator-supplied, transparent PNG images for personal X posts and replies.
+creator-supplied, transparent PNG images for personal X posts and replies, plus eight typography-first 128px Slack PNGs for personal and workplace emoji/reactions.
 The page has individual downloads, a ZIP with terms, and optional secure-context
-PNG clipboard copying. No X login, API access, automatic posting or analytics.
+PNG clipboard copying and Slack emoji-name copying. Slack downloads include a separate ZIP with registration instructions and names. No X/Slack login, API access, automatic posting or analytics.
 The Japanese page is linked from the bilingual homepage. The LINE edition is
 awaiting review; update its status only after verifying the public purchase URL.
 See `shironeko/README.md`, `shironeko/terms.txt`, and the item-specific exception

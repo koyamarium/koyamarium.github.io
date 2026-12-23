@@ -1,7 +1,7 @@
 {
   "title": "しろねこ係長",
   "terms": "terms.txt",
-  "terms_version": "2026-12-23",
+  "terms_version": "2026-12-23-slack",
   "images": [
     {
       "id": "sanshu",
@@ -10,7 +10,19 @@
       "file": "images/shironeko-01-sanshu.png",
       "width": 370,
       "height": 320,
-      "sha256": "46da9ea7a35d668bd254620265101abffd08bece532c20e4482d5398d7d1ddd7"
+      "sha256": "46da9ea7a35d668bd254620265101abffd08bece532c20e4482d5398d7d1ddd7",
+      "slack": {
+        "file": "slack/shironeko_sanshu.png",
+        "emoji_name": "shironeko_sanshu",
+        "lines": [
+          "参集",
+          "です！"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "f80b4336686d2ede0112de51429dce741ad3a205f4f5fde1a1c4a6b7b581ae76",
+        "bytes": 15299
+      }
     },
     {
       "id": "yobikomi",
@@ -19,7 +31,19 @@
       "file": "images/shironeko-02-yobikomi.png",
       "width": 370,
       "height": 320,
-      "sha256": "1f5902884bfc326faa83b788f298d3380e12ca80008e88254db2232fd089d17b"
+      "sha256": "1f5902884bfc326faa83b788f298d3380e12ca80008e88254db2232fd089d17b",
+      "slack": {
+        "file": "slack/shironeko_yobikomi.png",
+        "emoji_name": "shironeko_yobikomi",
+        "lines": [
+          "呼び込み",
+          "です！"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "2d776ebc3192c1db842b5f94e588580d67de52247d06a49d77b6ccc36d5a3735",
+        "bytes": 17061
+      }
     },
     {
       "id": "ittan-p",
@@ -28,7 +52,19 @@
       "file": "images/shironeko-03-ittan-p.png",
       "width": 370,
       "height": 320,
-      "sha256": "9ee4e7818d68b6dbd89e576f4be9c005f277994b45989b4d1c60a355699236f7"
+      "sha256": "9ee4e7818d68b6dbd89e576f4be9c005f277994b45989b4d1c60a355699236f7",
+      "slack": {
+        "file": "slack/shironeko_ittan_p.png",
+        "emoji_name": "shironeko_ittan_p",
+        "lines": [
+          "いったん",
+          "Pで"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "ddaf1228965a3c2c1644ad618ff2a0eb8092581a786467b87c914dea8f583030",
+        "bytes": 15015
+      }
     },
     {
       "id": "tatakidai",
@@ -37,7 +73,19 @@
       "file": "images/shironeko-04-tatakidai.png",
       "width": 370,
       "height": 320,
-      "sha256": "6454e0d43c144bb33c5715ca382f0bb790c7552c7910bf7cefa0194ab2b32900"
+      "sha256": "6454e0d43c144bb33c5715ca382f0bb790c7552c7910bf7cefa0194ab2b32900",
+      "slack": {
+        "file": "slack/shironeko_tatakidai.png",
+        "emoji_name": "shironeko_tatakidai",
+        "lines": [
+          "たたき台",
+          "です"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "453a91a05405926ce51d00ea7de7135ad2d43330802b144df47e6c62be828875",
+        "bytes": 16281
+      }
     },
     {
       "id": "shizentai",
@@ -46,7 +94,19 @@
       "file": "images/shironeko-05-shizentai.png",
       "width": 370,
       "height": 320,
-      "sha256": "fc530ab0f89522ef60e1a226db15090cfac339e43fa14f157fc83f0462423cdf"
+      "sha256": "fc530ab0f89522ef60e1a226db15090cfac339e43fa14f157fc83f0462423cdf",
+      "slack": {
+        "file": "slack/shironeko_shizentai.png",
+        "emoji_name": "shironeko_shizentai",
+        "lines": [
+          "自然",
+          "体で"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "61393fc62e303e2265bb2668599b26afa4f8d418e57553f74fa10c4232e23ec2",
+        "bytes": 14130
+      }
     },
     {
       "id": "gatchanko",
@@ -55,7 +115,19 @@
       "file": "images/shironeko-06-gatchanko.png",
       "width": 370,
       "height": 320,
-      "sha256": "99a03ed40f78f185b95e2137e013b7ebb9c802c6fcee994f0a429336aa94629d"
+      "sha256": "99a03ed40f78f185b95e2137e013b7ebb9c802c6fcee994f0a429336aa94629d",
+      "slack": {
+        "file": "slack/shironeko_gatchanko.png",
+        "emoji_name": "shironeko_gatchanko",
+        "lines": [
+          "がっ",
+          "ちゃんこ！"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "b40d761b523aaee5d872c89e9246bbbebdebe2229682b0527478f33afca30063",
+        "bytes": 17218
+      }
     },
     {
       "id": "taikichu",
@@ -64,7 +136,19 @@
       "file": "images/shironeko-07-taikichu.png",
       "width": 370,
       "height": 320,
-      "sha256": "34455c3ff50f840e709c602969460387734e14fee3778225a7ae9a3ba8f60abb"
+      "sha256": "34455c3ff50f840e709c602969460387734e14fee3778225a7ae9a3ba8f60abb",
+      "slack": {
+        "file": "slack/shironeko_taikichu.png",
+        "emoji_name": "shironeko_taikichu",
+        "lines": [
+          "待機",
+          "中…"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "a56f62dec4995444823828e87a8b60a36e499c4e17b16097a96f061d148dcc6b",
+        "bytes": 13364
+      }
     },
     {
       "id": "kaijo",
@@ -73,7 +157,19 @@
       "file": "images/shironeko-08-kaijo.png",
       "width": 370,
       "height": 320,
-      "sha256": "c00728731f5daad8890b665e86d70b70f2b587fe67faaa4384054ff9c57c55b3"
+      "sha256": "c00728731f5daad8890b665e86d70b70f2b587fe67faaa4384054ff9c57c55b3",
+      "slack": {
+        "file": "slack/shironeko_kaijo.png",
+        "emoji_name": "shironeko_kaijo",
+        "lines": [
+          "解",
+          "除！"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "2c94350f2196d6788035a0456c8d83814b52221ad6fbceae008b54d07ea30b58",
+        "bytes": 11623
+      }
     }
   ]
 }
