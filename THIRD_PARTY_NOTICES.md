@@ -6,3 +6,8 @@
 - A Little Japanese Kitchen uses original and generated cooking illustrations, two attributed Wikimedia Commons photographs on the ginkgo-cut page (CC BY-SA 3.0 and 4.0), and external video and product links. Third-party materials retain their own terms.
 
 - Auto BGM uses AMY measured piano parameters (MIT; `bgm/AMY-NOTICE.md`) and TimGM6mb-derived nylon guitar single-note audio (GPL-2.0-only; `bgm/nylon/NOTICE.md`). The original SoundFont, GPL v2 text, upstream notice, and regeneration script are distributed alongside the derived audio. These materials are outside the site-wide MIT code license.
+
+
+## Three.js (AFTER HOURS 3D)
+
+`basketball/index.html` embeds Three.js r170 (0.170.0), copyright 2010–2024 Three.js Authors, distributed under the MIT License. The complete license is included in the HTML before the library code. Upstream: https://github.com/mrdoob/three.js/tree/r170

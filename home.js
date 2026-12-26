@@ -125,6 +125,8 @@
   Object.assign(copy.en, {fireQuestTitle:'FIRE QUEST (working title)',fireQuestDescription:'Discover what financial freedom makes possible. Find new ways to enjoy your time.',fireQuestStatus:'Announcement · Project proposal',fireQuestAction:'Read the announcement'});
   Object.assign(copy.ja, {shironekoTitle:'しろねこ係長',shironekoDescription:'おしごとの連絡に、ちょっと、ねこの手。Xの投稿・返信とSlackのリアクションに使える画像を無料配布中。',shironekoStatus:'個人のX・会社や団体のSlackで利用OK · LINE版は審査待ち',shironekoAction:'紹介と画像を見る'});
   Object.assign(copy.en, {shironekoTitle:'Shironeko Chief',shironekoDescription:'A little feline help with office life. Japanese sticker images for personal X posts and replies, plus text reactions for Slack, including workplace use.',shironekoStatus:'Personal X and workplace Slack use permitted · LINE edition awaiting review',shironekoAction:'Meet the Chief & get images (Japanese)'});
+  Object.assign(copy.ja, {basketballTitle:'AFTER HOURS · 3Dバスケ',basketballDescription:'自由に走って、かわして、ダンク。CPUとの1対1を、スマホやパソコンのブラウザですぐに遊べます。',basketballStatus:'無料 · 登録・インストール不要 · ゲームの操作案内は日本語',basketballAction:'バスケで遊ぶ'});
+  Object.assign(copy.en, {basketballTitle:'AFTER HOURS · 3D Basketball',basketballDescription:'Run the court, cross over, and dunk in a 3D one-on-one game against the CPU. Play in your phone or desktop browser.',basketballStatus:'Free · No account or installation · Game instructions in Japanese',basketballAction:'Play basketball'});
   const directory = document.body.dataset.page === 'research';
   function setLanguage(lang, save = false) {
     const strings = copy[lang];

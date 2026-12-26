@@ -163,3 +163,10 @@ The Japanese page is linked from the bilingual homepage. The LINE edition is
 awaiting review; update its status only after verifying the public purchase URL.
 See `shironeko/README.md`, `shironeko/terms.txt`, and the item-specific exception
 in `LICENSING.md`. All other site content retains its existing licensing scope.
+
+
+## AFTER HOURS 3D basketball (2026-12-26)
+
+`/basketball/` is a free, standalone browser game: free movement, automatic dribbling, shooting, dunks, steals, blocks and rebounds in half-court 1-on-1 against three CPU difficulty levels. First to 21 or the higher score after three minutes wins. Touch controls support portrait and landscape layouts; keyboard controls are WASD/arrows, Shift, J, Space and K. The game interface is Japanese. WebGL 2 is required. Android hardware has not been tested.
+
+The single `basketball/index.html` embeds Three.js r170 with its full MIT license, procedural models/textures, game logic and non-musical Web Audio effects. It makes no external resource requests and can also be copied as an offline HTML file. The homepage and `/research/` link directly to it, with Japanese and English directory copy. No server, account or build is required by Pages.
