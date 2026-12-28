@@ -202,3 +202,5 @@ Home lineup shortcut: a prominent full-width Japanese “Edit team” card appea
 Dragon court mural: an original gold/jade coiled dragon is painted into the existing court texture at startup, with tapered scales, a dorsal crest, four clawed legs, horns, fangs and whiskers. Regulation markings are painted over the mural for readability, while the floor wordmark moves below the artwork. The procedural design adds no downloads, image assets, per-frame geometry or extra rendering passes.
 
 Contextual spectator reactions: sustained defense triggers a short nonverbal cheer and DEFENSE text, with an 18-second cooldown and a minimum gap after scoring reactions. A confirmed perfect-release basket displays PERFECT and uses a stronger, longer cheer; other baskets retain their existing reactions. Shared mute, pause and background behavior still stop audio. These reactions reuse the existing nonverbal spectator WAV; recorded spoken phrases are not included.
+
+Home credit: “produced by Kohei” appears at the lower right of the home screen in desktop and mobile layouts. It hides during play.
