@@ -174,3 +174,5 @@ The single `basketball/index.html` embeds Three.js r170 with its full MIT licens
 Touch compatibility update (2026-12-26): movement controls are inset from Android WebView back/dismiss gesture edges, consume touch defaults and compatibility clicks, and reset on cancellation or capture loss. Visible touch interactions do not trigger focus-only auto-pause; background visibility still pauses play.
 
 The game is now titled **ストリートバイバスケットボール (Street By Basketball)**. The street-level court includes sidewalks, road markings and trees. Sky, sunlight, window lights and floodlights follow the visitor’s local clock and refresh each minute, with brighter floodlit nights. No location access or external weather service is used.
+
+The street court now has 24 instanced spectators with cheering gestures on baskets, plus an orange pebbled basketball with four dark panel seams and a printed mark. Crowd animation is limited to 24 updates per second for mobile devices.
