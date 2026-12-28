@@ -8,6 +8,13 @@
 @media(max-width:600px){.playing #cameraBtn{position:fixed;right:5%;top:171px;width:30px;height:30px}}
 
 @media(min-width:601px) and (min-height:561px) and (max-height:650px){.welcome h1{font-size:88px;margin:19px 0}.welcome{top:48%}.mode-features{margin-bottom:20px}.mini-note{margin-top:12px}}
+
+/* Keep the thumb away from embedded-browser back and dismiss gesture edges. */
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body{position:fixed;inset:0}
+.touch .joystick{left:max(44px,calc(env(safe-area-inset-left) + 28px));bottom:max(64px,calc(env(safe-area-inset-bottom) + 40px));touch-action:none}
+.touch .sprint-btn{left:max(54px,calc(env(safe-area-inset-left) + 38px))}
+@media(max-height:560px) and (min-width:601px){.touch .sprint-btn{bottom:180px}}
+@media(max-width:360px){.touch .joystick{width:100px;height:100px}.touch .stick{width:42px;height:42px;left:28px;top:28px}.touch .action-pad{transform:scale(.82)}}
 </style></head>
 <body>
 <div id="view"></div>
@@ -188,6 +195,32 @@ class Game{
 root.AHGame=Game;root.AHCourt={hoop:H,clamp,distance};if(typeof module!=='undefined'&&module.exports)module.exports={Game,HOOP:H};
 })(typeof globalThis!=='undefined'?globalThis:this);
 
+/* Keep game drags separate from WebView scrolling and compatibility clicks. */
+(function(root){
+class AHStick{
+ constructor(element,onMove,enabled=()=>true,onStart=()=>{}){
+  this.element=element;this.onMove=onMove;this.enabled=enabled;this.pointer=null;
+  this.stop=e=>{if(e.cancelable)e.preventDefault();e.stopPropagation();};
+  element.addEventListener('pointerdown',e=>{
+   this.stop(e);if(!this.enabled()||this.pointer!==null||e.button>0)return;
+   this.pointer=e.pointerId;
+   try{element.setPointerCapture(e.pointerId)}catch{}
+   this.move(e);onStart();
+  });
+  element.addEventListener('pointermove',e=>{this.stop(e);if(e.pointerId===this.pointer)this.move(e)});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])element.addEventListener(type,e=>{
+   this.stop(e);if(e.pointerId===this.pointer)this.reset();
+  });
+  // Some embedded Android browsers still use touch defaults to navigate.
+  for(const type of ['touchstart','touchmove','touchend','touchcancel','contextmenu','dragstart','click'])
+   element.addEventListener(type,this.stop,{passive:false});
+ }
+ move(e){const r=this.element.getBoundingClientRect(),radius=Math.max(1,r.width*.34),x=e.clientX-r.left-r.width/2,z=e.clientY-r.top-r.height/2,d=Math.hypot(x,z),scale=d>radius?radius/d:1;this.onMove(x*scale/radius,z*scale/radius,x*scale,z*scale);}
+ reset(){const id=this.pointer;this.pointer=null;this.onMove(0,0,0,0);try{if(id!==null&&this.element.hasPointerCapture(id))this.element.releasePointerCapture(id)}catch{}}
+}
+root.AHStick=AHStick;if(typeof module!=='undefined'&&module.exports)module.exports=AHStick;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
 </script>
 <script>
 (function(){
@@ -303,6 +336,7 @@ const shock=mesh(new T.TorusGeometry(1,.014,4,64),new T.MeshBasicMaterial({color
 
 let game=new AHGame({practice:true}),started=false,paused=false,helpResume=false,difficulty=1,practice=false;
 let appTime=0,last=0,accumulator=0,camYaw=.24,viewIndex=0,camShake=0,forcedBanner='',bannerUntil=0,lastBoardKey='',sprint=false;
+let stickController=null;
 const keys=new Set(),joy={x:0,z:0},cameraTarget=new T.Vector3(),cameraPosition=new T.Vector3(),cameraLook=new T.Vector3(0,1,0),minictx=$('minimap').getContext('2d');
 let audio=null,sound=true,lastBounceSound=0;
 try{sound=localStorage.getItem('ah3d-sound')!=='off'}catch{}
@@ -312,7 +346,7 @@ function put(id,text){text=String(text);if($(id).textContent!==text)$(id).textCo
 function message(title,sub='',orange=false){const el=$('message');el.className='message'+(orange?' orange':'');el.querySelector('strong').textContent=title;el.querySelector('small').textContent=sub;void el.offsetWidth;el.classList.add('show');}
 function banner(text,seconds=2.2){forcedBanner=text;bannerUntil=game.time+seconds;}
 function flash(dunk){$('flash').className='flash'+(dunk?' dunk':'');void $('flash').offsetWidth;$('flash').classList.add('go');}
-function resetInput(){keys.clear();joy.x=joy.z=0;stickPointer=null;shootPointer=null;$('stick').style.transform='translate(0,0)';sprint=false;$('sprintBtn').classList.remove('on');$('sprintBtn').setAttribute('aria-pressed','false');game.cancelCharge();}
+function resetInput(){keys.clear();joy.x=joy.z=0;stickController?.reset();shootPointer=null;$('stick').style.transform='translate(0,0)';sprint=false;$('sprintBtn').classList.remove('on');$('sprintBtn').setAttribute('aria-pressed','false');game.cancelCharge();}
 function startGame(isPractice=false){
  practice=isPractice;game=new AHGame({practice,difficulty,seed:Date.now()>>>0});started=true;paused=false;accumulator=0;forcedBanner='';bannerUntil=0;resetInput();$('ui').classList.add('playing');$('welcome').inert=true;$('matchUI').inert=false;
  document.querySelectorAll('.scrim').forEach(x=>x.classList.remove('open'));$('pauseBtn').classList.remove('hidden');$('cameraBtn').classList.remove('hidden');models[1].root.visible=!practice;models[1].shadow.visible=!practice;models[1].ring.visible=!practice;
@@ -333,10 +367,8 @@ document.querySelectorAll('[data-level]').forEach(button=>button.onclick=()=>{di
 function soundState(){$('soundBtn').setAttribute('aria-pressed',String(sound));$('soundBtn').style.color=sound?'#edf6e9':'#68877b';$('soundBtn').title=sound?'効果音 ON':'効果音 OFF';}soundState();$('soundBtn').onclick=()=>{sound=!sound;try{localStorage.setItem('ah3d-sound',sound?'on':'off')}catch{}soundState();initAudio();};
 function setQuality(){renderer.setPixelRatio(low?Math.min(devicePixelRatio||1,1.15):Math.min(devicePixelRatio||1,1.8));renderer.shadowMap.enabled=!low;$('qualityBtn').title=low?'画質: 軽量（タップで高画質）':'画質: 高（タップで軽量）';resize();}
 $('qualityBtn').onclick=()=>{low=!low;try{localStorage.setItem('ah3d-quality',low?'low':'high')}catch{}setQuality();banner(low?'LIGHTWEIGHT · 軽量モード':'HIGH QUALITY · 高画質モード');};
-let stickPointer=null,shootPointer=null;
-function updateStick(e){const r=$('joystick').getBoundingClientRect(),radius=r.width*.34,dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),s=d>radius?radius/d:1;joy.x=dx*s/radius;joy.z=dy*s/radius;$('stick').style.transform=`translate(${dx*s}px,${dy*s}px)`;}
-$('joystick').addEventListener('pointerdown',e=>{if(stickPointer!==null||paused)return;e.preventDefault();stickPointer=e.pointerId;$('joystick').setPointerCapture(e.pointerId);updateStick(e);initAudio()});$('joystick').addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)updateStick(e)});
-for(const ev of ['pointerup','pointercancel'])$('joystick').addEventListener(ev,e=>{if(e.pointerId!==stickPointer)return;stickPointer=null;joy.x=joy.z=0;$('stick').style.transform='translate(0,0)';});
+let shootPointer=null;
+stickController=new AHStick($('joystick'),(x,z,dx,dy)=>{joy.x=x;joy.z=z;$('stick').style.transform=`translate(${dx}px,${dy}px)`},()=>started&&!paused,initAudio);
 $('shootBtn').addEventListener('pointerdown',e=>{if(shootPointer!==null)return;e.preventDefault();shootPointer=e.pointerId;$('shootBtn').setPointerCapture(e.pointerId);chargeStart()});$('shootBtn').addEventListener('pointerup',e=>{if(e.pointerId!==shootPointer)return;e.preventDefault();shootPointer=null;chargeEnd()});$('shootBtn').addEventListener('pointercancel',()=>{shootPointer=null;game.cancelCharge()});
 for(const [id,action] of [['jumpBtn',jump],['trickBtn',trick]])$(id).addEventListener('pointerdown',e=>{e.preventDefault();action()});
 $('sprintBtn').onclick=()=>{sprint=!sprint;$('sprintBtn').classList.toggle('on',sprint);$('sprintBtn').setAttribute('aria-pressed',String(sprint));};
@@ -346,7 +378,7 @@ addEventListener('keydown',e=>{
  if(!started)return;if(e.code==='KeyP'&&!e.repeat&&!$('helpModal').classList.contains('open')){setPause(!paused);return;}if(paused)return;
  const controls=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','KeyJ','Space','KeyK','KeyC','KeyQ','KeyE'];if(!controls.includes(e.code))return;e.preventDefault();keys.add(e.code);if(e.repeat)return;if(e.code==='KeyJ')chargeStart();if(e.code==='Space')jump();if(e.code==='KeyK')trick();if(e.code==='KeyC')cycleCamera();
 });addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='KeyJ'){e.preventDefault();chargeEnd()}});
-addEventListener('blur',()=>{if(started&&!paused)setPause(true)});document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused)setPause(true)});renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('blur',()=>{if(started&&!paused&&!touch)setPause(true)});document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused)setPause(true)});renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(started)setPause(true);$('errorText').textContent='3D描画が中断されました。ほかのアプリを閉じ、ゲームを開き直してください。';$('errorPanel').classList.add('show')});renderer.domElement.addEventListener('webglcontextrestored',()=>{$('errorPanel').classList.remove('show')});
 
 function updateUI(){
