@@ -182,7 +182,7 @@ class Game{
  }
  movePlayer(p,dx,dz,sprint,dt){
   if(p.action==='dunk'||p.action==='layup')return;const mag=length(dx,dz);if(mag>1){dx/=mag;dz/=mag}const running=sprint&&p.stamina>.10&&mag>.1&&!p.charge,power=running?1:0;
-  let speed=p.id===0?3.65:3.05+this.difficulty*.37;if(running)speed*=1.58;if(p.charge)speed*=.36;if(p.y>.1)speed*=.83;if(p.stun>0)speed*=.12;if(p.cross>0)speed*=1.26;
+  let speed=p.id===0?3.65:2.15+this.difficulty*.25;if(running)speed*=p.id===0?1.58:1.25;if(p.charge)speed*=.36;if(p.y>.1)speed*=.83;if(p.stun>0)speed*=.12;if(p.cross>0)speed*=1.26;
   const gain=1-Math.exp(-dt*(mag>.1?12:10));p.vx+=(dx*speed-p.vx)*gain;p.vz+=(dz*speed-p.vz)*gain;p.x+=p.vx*dt;p.z+=p.vz*dt;p.x=clamp(p.x,-7.1,7.1);p.z=clamp(p.z,-7.2,8.6);
   const v=length(p.vx,p.vz);if(v>.2&&p.charge===0&&p.action!=='shoot'){const target=Math.atan2(p.vx,p.vz);let diff=target-p.yaw;while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;p.yaw+=diff*(1-Math.exp(-dt*13));}
   if(p.action==='idle'||p.action==='run')p.action=v>.15?'run':'idle';p.stamina=clamp(p.stamina+(power?-.18:.11)*dt,0,1);
