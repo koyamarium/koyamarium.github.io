@@ -172,3 +172,5 @@ in `LICENSING.md`. All other site content retains its existing licensing scope.
 The single `basketball/index.html` embeds Three.js r170 with its full MIT license, procedural models/textures, game logic and non-musical Web Audio effects. It makes no external resource requests and can also be copied as an offline HTML file. The homepage and `/research/` link directly to it, with Japanese and English directory copy. No server, account or build is required by Pages.
 
 Touch compatibility update (2026-12-26): movement controls are inset from Android WebView back/dismiss gesture edges, consume touch defaults and compatibility clicks, and reset on cancellation or capture loss. Visible touch interactions do not trigger focus-only auto-pause; background visibility still pauses play.
+
+The game is now titled **ストリートバイバスケットボール (Street By Basketball)**. The street-level court includes sidewalks, road markings and trees. Sky, sunlight, window lights and floodlights follow the visitor’s local clock and refresh each minute, with brighter floodlit nights. No location access or external weather service is used.
