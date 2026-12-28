@@ -204,3 +204,5 @@ Dragon court mural: an original gold/jade coiled dragon is painted into the exis
 Contextual spectator reactions: sustained defense triggers a short nonverbal cheer and DEFENSE text, with an 18-second cooldown and a minimum gap after scoring reactions. A confirmed perfect-release basket displays PERFECT and uses a stronger, longer cheer; other baskets retain their existing reactions. Shared mute, pause and background behavior still stop audio. These reactions reuse the existing nonverbal spectator WAV; recorded spoken phrases are not included.
 
 Home credit: “produced by Kohei” appears at the lower right of the home screen in desktop and mobile layouts. It hides during play.
+
+NBA avatars: LeBron James, Stephen Curry, Michael Jordan, Kobe Bryant and Shaquille O’Neal are immediately selectable in the home team editor. Original procedural stylized models vary in build, skin, hair, beard, headband and sleeve. A rotating full-body/face preview reuses the game WebGL renderer; the selected trio persists with the existing collection, works in solo/practice/3v3 and preserves original gacha odds. Ratings are arcade designs.
