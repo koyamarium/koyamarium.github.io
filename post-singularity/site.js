@@ -14,6 +14,7 @@
     for(const c of images)c.el.alt=c[lang];
     document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
     document.querySelectorAll('[data-language-link]').forEach(a=>{const u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('lang',lang);a.href=u.pathname+u.search+u.hash;});
+    document.querySelectorAll('[data-paper-link]').forEach(a=>{const hash=new URL(a.href).hash;a.href='/post-singularity/concept-paper/'+(lang==='en'?'en/':'')+'?lang='+lang+hash;});
     const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);
     if(save)try{localStorage.setItem('koyamarium.home.language',lang);}catch{}
   }

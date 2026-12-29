@@ -1,7 +1,7 @@
 {
   "project": "Post Singularity",
   "prototype": 5,
-  "concept_draft": "0.2",
+  "concept_draft": "0.3",
   "game_sha256": "8978ccb3fc52124aa7b62ca65c437578e428f7725e1f8ee7f82fae56b63aee5f",
   "web_revision": "05.1",
   "game_html_bytes": 244566,
@@ -12,7 +12,12 @@
     "scene-automated.jpg": "dc43d69c7c8a504af09d9fe0c94eff9324766b30d17197c7df29dd5e68126537",
     "scene-workshop.jpg": "b15bb63c2cf0357f53087864a720ff2cbcd9a30580a40d05f06f0ccaf405a690"
   },
-  "concept_source_sha256": "8dbb79ff4db1afa6007763d0a33c57d02e6d990c5cbc6c8f1f7ddcaf3fb67082",
+  "concept_source_sha256": "8e4f2c8c19ed7ba40622c3b7b155f203455f1313df373512b6bcfac04a29f31b",
+  "concept_english_sha256": "9b2335f6f89e43ae6d022543be6c93be96152cb8984bb9e17bffe7436175349c",
+  "concept_languages": [
+    "ja",
+    "en"
+  ],
   "iphone_app_available": false,
   "research_submission_enabled": false,
   "teaser_sha256": "e52a4b286bef81fd1daf965af3c8c770787a198742f44829611b0bcab64a9f2e",
