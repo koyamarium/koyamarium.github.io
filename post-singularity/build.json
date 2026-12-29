@@ -2,10 +2,10 @@
   "project": "Post Singularity",
   "prototype": 5,
   "concept_draft": "0.2",
-  "game_sha256": "5ce7ed95beee65c2d476643bb115576d471c2d2611892fb00b4cf6da13c98489",
+  "game_sha256": "8978ccb3fc52124aa7b62ca65c437578e428f7725e1f8ee7f82fae56b63aee5f",
   "web_revision": "05.1",
-  "game_html_bytes": 243770,
-  "offline_game_sha256": "11d0432b0916a20deb0c0bea4f27ddc8719317ac4f8009ee50a29ff336d22156",
+  "game_html_bytes": 244566,
+  "offline_game_sha256": "cfe87094c5d46dcdbc6df4cf9755193e4e4aca870651fb474ac804816f98d288",
   "scene_photos": {
     "scene-ordinary.jpg": "e2f92a0036f9c20ab7a2b9ec2c649081558db6534d4b8d27d78166023a487eb2",
     "scene-transition.jpg": "a11f38bc3ef80f40e38e10146a64bd9f8acda3f27187775b3483d3cc2ca22eb3",

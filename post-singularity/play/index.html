@@ -23,6 +23,8 @@
 
 .playtest-notice,.boot-status{max-width:1360px;margin:0 auto;padding:10px 24px;font:12px/1.8 system-ui,sans-serif;background:#e8eee8;color:#345342;border-bottom:1px solid #cbd8cb}.playtest-notice{background:#f0eadb;color:#66552f}
 
+.remembered-person{display:flex;align-items:flex-start;gap:14px;margin:18px 0}.remembered-person>svg{display:block;flex:0 0 56px;width:56px;height:56px;max-width:56px}.remembered-person>p{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.9}
+
 /* A deliberately small first-person shell over the existing town and its ledger. */
 body.has-window{background:#e7e8de;color:#34483c}
 .has-window #app{max-width:650px;padding:0 14px 30px}.has-window .masthead{max-width:680px;padding:18px 18px;gap:10px}.has-window .brand b{display:none}.has-window .toolbar{gap:5px}.has-window .toolbar .quiet{padding:8px;font-size:11px}.has-window .prototype{font-size:8px}
@@ -1123,7 +1125,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     function intro(reset = false) {
       const s = getState();
       let oldSave = false; try { oldSave = Boolean(localStorage.getItem('post-singularity-prototype-v1')); } catch {}
-      showDialog('LIVING THROUGH AUTOMATION · PROTOTYPE 05', `
+      showDialog('LIVING THROUGH AUTOMATION · PROTOTYPE 05.1', `
         <span class="intro-tag">10人の町 / 変わる仕事と暮らし / そのときの自分</span>
         <h2>全人類がギュられていく世界で。</h2>
         <p class="lead">あなたは何を考え、どう行動し、世界を変えていくのか。
@@ -1222,7 +1224,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   function create(H) {
     const { G, esc, getState, commit, persist, showDialog, closeDialog, portrait } = H;
     const C = G.L.C;
-    let draft = null, talk = null, visit = null, observing = false, timer = null, serial = 0;
+    let draft = null, talk = null, visit = null, observing = false, timer = null, serial = 0, craftPlace = 'home';
     const names = C.NAMES;
     function bread(p, board = false) {
       const d = p?.design || { human: [], ai: [] }, id = 'bread-clip-' + (++serial);
@@ -1234,7 +1236,8 @@ body.has-window{background:#e7e8de;color:#34483c}
       return `<div class="artifact-card">${bread(p)}<div><small>${esc(prefix)}</small><b>${esc(p.title || (p.theme ? C.THEMES[p.theme] : '名前をまだ付けていないパン'))}</b><span>${p.design ? p.design.human.length ? '手を加えた模様が残っている' : p.design.ai.length ? 'AIが用意した模様が残っている' : '模様を付けずに残したパン' : '以前の記録：模様のデータはない'}</span></div></div>`;
     }
     function saveDraft() { if (draft) persist(G.saveCraftDraft(getState(), draft)); }
-    function craft(method = 'manual', collaborator = null) {
+    function craft(method = 'manual', collaborator = null, place = 'home') {
+      craftPlace = place;
       const s = getState(), p = s.life.project, saved = s.life.continuity.craftDraft;
       draft = saved?.projectId === p.id ? JSON.parse(JSON.stringify(saved)) : {
         projectId: p.id, method, theme: p.theme || 'salt', title: p.title || '', design: p.design ? JSON.parse(JSON.stringify(p.design)) : { human: [], ai: [] }, aiFinished: false, collaborator
@@ -1244,7 +1247,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       renderCraft();
     }
     function renderCraft() {
-      showDialog('AT THE WORKBENCH', `<div class="scene-people">${draft.collaborator ? portrait(draft.collaborator === 'tom' ? 3 : 1) : portrait(0)}<span>${draft.collaborator ? `${names[draft.collaborator]}と同じ作業台` : '家の作業台'}</span></div><h2>${draft.method === 'delegate' ? '仕上がった案が、届いた。' : 'このパンに、自分で手を加える。'}</h2><p>${draft.method === 'delegate' ? 'このまま受け取ることも、模様を直すこともできる。' : '表面に指やマウスで模様を刻む。線を引かずに進めてもいい。'}</p><div class="craft-themes">${Object.entries(C.THEMES).map(([id, t]) => `<button class="chip${draft.theme === id ? ' selected' : ''}" data-action="craft-theme" data-value="${id}">${t}</button>`).join('')}</div>${bread(draft, true)}<div class="craft-tools"><button class="text-button" data-action="craft-stamp">短い切れ目を置く</button><button class="text-button" data-action="craft-undo">最後の線を戻す</button><button class="text-button" data-action="craft-clear">手の模様を消す</button></div><label class="small-label" for="craft-title">呼びたい名前があれば（任意・40文字）</label><input class="role-input" id="craft-title" maxlength="40" value="${esc(draft.title)}" placeholder="海辺の朝、ふぞろいのパン…"><p class="scene-hint" id="craft-hint">${draft.method === 'delegate' ? '描き足すと、AIの完成案に手を加えた記録になる。' : '模様は、この先の試作と、一緒に味わうテーブルにも残る。'}</p><button class="full-button" data-action="craft-finish">${draft.method === 'delegate' ? 'この形を受け取って、今日を過ごす' : 'この続きを、今日の記録に残す'}</button><button class="text-button" data-action="close">今日は閉じる。作りかけは机に残す</button>`, 'craft', true);
+      showDialog('AT THE WORKBENCH', `<div class="scene-people">${draft.collaborator ? portrait(draft.collaborator === 'tom' ? 3 : 1) : portrait(0)}<span>${craftPlace === 'shared' ? '共同の作業台' : '家の作業台'}${draft.collaborator ? ` · ${names[draft.collaborator]}と` : craftPlace === 'shared' ? ' · 今日は一人' : ''}</span></div><h2>${draft.method === 'delegate' ? '仕上がった案が、届いた。' : 'このパンに、自分で手を加える。'}</h2><p>${draft.method === 'delegate' ? 'このまま受け取ることも、模様を直すこともできる。' : '表面に指やマウスで模様を刻む。線を引かずに進めてもいい。'}</p><div class="craft-themes">${Object.entries(C.THEMES).map(([id, t]) => `<button class="chip${draft.theme === id ? ' selected' : ''}" data-action="craft-theme" data-value="${id}">${t}</button>`).join('')}</div>${bread(draft, true)}<div class="craft-tools"><button class="text-button" data-action="craft-stamp">短い切れ目を置く</button><button class="text-button" data-action="craft-undo">最後の線を戻す</button><button class="text-button" data-action="craft-clear">手の模様を消す</button></div><label class="small-label" for="craft-title">呼びたい名前があれば（任意・40文字）</label><input class="role-input" id="craft-title" maxlength="40" value="${esc(draft.title)}" placeholder="海辺の朝、ふぞろいのパン…"><p class="scene-hint" id="craft-hint">${draft.method === 'delegate' ? '描き足すと、AIの完成案に手を加えた記録になる。' : '模様は、この先の試作と、一緒に味わうテーブルにも残る。'}</p><button class="full-button" data-action="craft-finish">${draft.method === 'delegate' ? 'この形を受け取って、今日を過ごす' : 'この続きを、今日の記録に残す'}</button><button class="text-button" data-action="close">今日は閉じる。作りかけは机に残す</button>`, 'craft', true);
       attachDrawing();
     }
     function attachDrawing() {
@@ -1363,7 +1366,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     }
     function chapter() {
       const s = getState(), pieces = s.life.projects.slice(-3), contacts = ['tom', 'ren'].filter(id => s.life.continuity.contacts[id].length);
-      showDialog('THE TOWN HAS A BEFORE AND AN AFTER', `<h2>社会は、回り続けた。<br>この町には、あなたの時間も残った。</h2>${pieces.length ? pieces.map(p => artCard(p, p.sharedOn ? `${p.sharedOn}日目に味わったもの` : '別の日の約束へ残っているもの')).join('') : '<p>形になった作品がなくても、ここで過ごした日がある。</p>'}${contacts.map(id => `<div class="remembered-person">${portrait(id === 'tom' ? 3 : 1)}<p>${esc(C.quote(s, id))}</p></div>`).join('')}${s.life.continuity.observations.length ? `<div class="note-box">毎朝の選択を任せた${s.life.continuity.observations.length}日にも、町の催しや分配は続いた。日記や本人の感想は、自動では書いていない。</div>` : ''}${s.life.continuity.preferredSpot ? '<p>また来たい場所として、海辺のベンチを残した。</p>' : ''}<p>この先も続けたいこと、変えたいこと、まだ決めたくないことを、自分で選べる。</p><button class="text-button" data-action="window-journal">この暮らしで残した気持ちを読み返す →</button><button class="full-button" data-action="continue">その先の朝へ →</button><button class="full-button secondary-button" data-action="memories">自分の時間と、その続きを読み返す</button>`, 'chapter', true);
+      showDialog('THE TOWN HAS A BEFORE AND AN AFTER', `<h2>社会は、回り続けた。<br>この町には、あなたの時間も残った。</h2>${pieces.length ? pieces.map(p => artCard(p, p.sharedOn ? `${p.sharedOn}日目に味わったもの` : '別の日の約束へ残っているもの')).join('') : '<p>形になった作品がなくても、ここで過ごした日がある。</p>'}${contacts.map(id => `<div class="remembered-person">${portrait(id === 'tom' ? 3 : 1)}<p>${esc(C.quote(s, id))}</p></div>`).join('')}${s.life.continuity.observations.length ? `<div class="note-box">毎朝の選択を任せた${s.life.continuity.observations.length}日にも、町の催しや分配は続いた。日記や本人の感想は、自動では書いていない。</div>` : ''}${s.life.continuity.preferredSpot ? '<p>また来たい場所として、海辺のベンチを残した。</p>' : ''}<p>この先も続けたいこと、変えたいこと、まだ決めたくないことを、自分で選べる。</p><button class="text-button" data-action="window-journal">この暮らしで残した気持ちを読み返す →</button><button class="full-button" data-action="${s.day === 12 && s.phase === 'night' ? 'continue' : 'close'}">${s.day === 12 && s.phase === 'night' ? 'その先の朝へ →' : '暮らしの続きを開く'}</button><button class="full-button secondary-button" data-action="memories">自分の時間と、その続きを読み返す</button>`, 'chapter', true);
     }
     function handle(a, v) {
       const s = getState(); if (!s) return false;
@@ -1371,7 +1374,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       else if (a === 'share') table(v);
       else if (a === 'act' && v === 'meet') conversation();
       else if (a === 'act' && v === 'rest') rest();
-      else if (a === 'act' && v === 'attend' && s.life.space === 'hands') craft('manual', C.routine(s, 'tom').busy ? null : 'tom');
+      else if (a === 'act' && v === 'attend' && s.life.space === 'hands') craft('manual', C.routine(s, 'tom').busy ? null : 'tom', 'shared');
       else if (a === 'invite-yes') invitation(v);
       else if (a === 'craft-theme') { draft.theme = v; if (draft.method !== 'manual') draft.design.ai = C.aiDesign(v).ai; saveDraft(); renderCraft(); }
       else if (a === 'craft-stamp') { if (draft.design.human.length < 24) draft.design.human.push([[130 + draft.design.human.length * 3 % 60, 68], [147 + draft.design.human.length * 3 % 60, 112]]); if (draft.method === 'delegate') { draft.method = 'assisted'; draft.aiFinished = true; } saveDraft(); renderCraft(); }
@@ -1458,7 +1461,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   function people(){const s=getState();if(!s)return;showDialog('同じ町で、暮らしている。',`<h2>なくなった仕事の、その人も。</h2><div class="neighbors">${s.people.map((p,i)=>`<button class="neighbor" data-action="person" data-value="${i}">${portrait(i)}<b>${p.name}</b><small>${p.owner?'設備の所有者':G.employed(s,i)?G.JOBS[p.job].name:'人の仕事は自動化済み'}</small></button>`).join('')}</div>`,'people');}
   function journal(){
    const s=getState();if(!s)return;
-   const rows=[...s.journey.events,...(s.agency?.events||[])].sort((a,b)=>a.day-b.day).map(e=>{const d=s.journey.decisions.find(d=>d.event===e.id),reports=s.journey.feelings.filter(r=>r.target===e.id);return `<article class="journal-item"><span>${e.day}日目の変化${e.noticedOn!==e.day?` · ${e.noticedOn}日目からの記録`:''}</span><strong>${esc(e.title)}</strong>${d?`<p>${esc(outcome(s,e,d))}</p>`:''}${reports.map(r=>`<p>${r.context.day}日目：${J.FEELINGS[r.feeling]}${r.note?' · '+esc(r.note):''}</p>`).join('')}<button class="text-button" data-action="window-event" data-value="${esc(e.id)}">この出来事を読む →</button></article>`;}).join('');
+   const rows=[...s.journey.events,...(s.agency?.events||[])].sort((a,b)=>a.day-b.day).map(e=>{const d=s.journey.decisions.find(d=>d.event===e.id),reports=s.journey.feelings.filter(r=>r.target===e.id);return `<article class="journal-item"><span>${e.day}日目の変化${Number.isInteger(e.noticedOn)&&e.noticedOn!==e.day?` · ${e.noticedOn}日目からの記録`:''}</span><strong>${esc(e.title)}</strong>${d?`<p>${esc(outcome(s,e,d))}</p>`:''}${reports.map(r=>`<p>${r.context.day}日目：${J.FEELINGS[r.feeling]}${r.note?' · '+esc(r.note):''}</p>`).join('')}<button class="text-button" data-action="window-event" data-value="${esc(e.id)}">この出来事を読む →</button></article>`;}).join('');
    const reports=s.journey.feelings.filter(r=>![...s.journey.events,...(s.agency?.events||[])].some(e=>e.id===r.target));
    showDialog('暮らしと、そのときの気持ち',`<h2>前に戻れなくても、<br>前に感じたことは残っている。</h2><p>気持ちは任意の自己申告です。幸福や支持の点数には換算していません。</p><div class="monitor-actions"><button class="full-button" data-action="export-journey">暮らし・日記・感想をJSONで保存</button><button class="full-button secondary-button" data-action="export-journey-csv">気持ちをCSVで保存</button><button class="text-button" data-action="memories">制作物と人との続きを見る →</button></div>${s.day===12&&s.phase==='night'&&s.chapterSeen?'<button class="full-button" data-action="continue">その先の朝へ →</button>':''}${rows}${reports.map(r=>`<article class="journal-item"><span>${r.context.day}日目 · ${r.context.phase}</span><strong>${esc(r.title)}</strong><p>${J.FEELINGS[r.feeling]}${r.note?' · '+esc(r.note):''}</p></article>`).join('')}`,'journey-journal',true);
   }
@@ -1862,7 +1865,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     toast('過ごした時間と、プレイヤーの感想を書き出しました');
   }
   function menu() {
-    showDialog('SAVE & PLAY', `<h2>この町の、記録。</h2><div class="action-stack">${actionButton('export-save', '', 'セーブを書き出す', '進行・制作物・約束・日記・本人の感想を保存', '↓', true, !state)}${actionButton('import-save', '', 'セーブを読み込む', '第2版から書き出したJSONを選ぶ。初版は保全した初版で使えます。', '↑')}${actionButton('new', '', '新しい暮らしを始める', '現在の進行を置き換える前に、仕事を選びます', '↻')}${actionButton('reload', '', '保存されている進行を再読込', '別タブで進めた場合など', '↺')}${actionButton('window-journal', '', '暮らしと気持ちを読む', '出来事・選択・そのときの感想を同じ進行で確認', '◌')}${actionButton('about', '', 'この試作のルールを読む', '入っていること、これから精密にすること', '?')}</div><p class="fineprint">ブラウザの保存データを消すと、書き出していない記録は失われます。同じHTMLを別の場所やブラウザで開くと、保存場所も変わる場合があります。</p>`, 'menu');
+    showDialog('SAVE & PLAY', `<h2>この町の、記録。</h2><div class="action-stack">${actionButton('export-save', '', 'セーブを書き出す', '進行・制作物・約束・日記・本人の感想を保存', '↓', true, !state)}${actionButton('import-save', '', 'セーブを読み込む', '第2版から書き出したJSONを選ぶ。初版は保全した初版で使えます。', '↑')}${actionButton('new', '', '新しい暮らしを始める', '現在の進行を置き換える前に、仕事を選びます', '↻')}${actionButton('reload', '', '保存されている進行を再読込', '別タブで進めた場合など', '↺')}${actionButton('window-journal', '', '暮らしと気持ちを読む', '出来事・選択・そのときの感想を同じ進行で確認', '◌')}${state?.chapterSeen ? actionButton('chapter', '', 'ここまでの暮らしを振り返る', '制作物と、人との会話を読み返す', '↶') : ''}${actionButton('about', '', 'この試作のルールを読む', '入っていること、これから精密にすること', '?')}</div><p class="fineprint">ブラウザの保存データを消すと、書き出していない記録は失われます。同じHTMLを別の場所やブラウザで開くと、保存場所も変わる場合があります。</p>`, 'menu');
   }
   function refreshReaction(id) { if (modal.open && modal.dataset.kind === 'feedback') feedback(id); else { render(); const d = document.querySelector('.change-response'); if (d) d.open = true; } }
   document.addEventListener('input', e => {
@@ -1909,6 +1912,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       else if (a === 'ledger' || a === 'ledger-tab') ledger(a === 'ledger' ? 'accounts' : v);
       else if (a === 'ballots') ballots();
       else if (a === 'monitor') monitor();
+      else if (a === 'chapter' && state?.chapterSeen) chapter();
       else if (a === 'about') about();
       else if (a === 'menu') menu();
       else if (a === 'close') modal.close();
