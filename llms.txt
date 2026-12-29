@@ -17,3 +17,6 @@
 - [Rights & reuse](https://koyamarium.github.io/rights/): Original implementation code is MIT; text, images, books and third-party materials have separate terms. AI search, summaries and source-linked quotation are welcome within those terms.
 - [Shironeko Chief](https://koyamarium.github.io/shironeko/): Original Japanese office-cat character. Eight original PNGs and eight typography-first Slack PNGs, permitted for personal X posts/replies and workplace Slack emoji/reactions under explicit item-level terms. LINE edition awaiting review as of 2026-12-23.
 - [Sitemap](https://koyamarium.github.io/sitemap.xml)
+
+- [Post Singularity](https://koyamarium.github.io/post-singularity/): Independent game in progress. Japanese browser prototype 05, concept paper and planned iPhone version. No App Store release date or external research collection.
+- [Post Singularity concept paper](https://koyamarium.github.io/post-singularity/concept-paper/): Japanese draft 0.2 with an English abstract. Future institutional-design research is a goal, not a validated prediction.

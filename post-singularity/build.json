@@ -1,0 +1,13 @@
+{
+  "project": "Post Singularity",
+  "prototype": 5,
+  "concept_draft": "0.2",
+  "game_sha256": "370fe3b10e1dd42e0fd3c7ef0112f3b14bc0ce9217b94330f6b373f6bf6aa8fe",
+  "concept_source_sha256": "8dbb79ff4db1afa6007763d0a33c57d02e6d990c5cbc6c8f1f7ddcaf3fb67082",
+  "iphone_app_available": false,
+  "research_submission_enabled": false,
+  "teaser_sha256": "e52a4b286bef81fd1daf965af3c8c770787a198742f44829611b0bcab64a9f2e",
+  "music": "Auto BGM / koyamarium · Ambient",
+  "teaser_edition": "public-01",
+  "note": "Only public pages, generated backgrounds and a verified prototype are packaged. No prompts, personal saves or internal reports."
+}

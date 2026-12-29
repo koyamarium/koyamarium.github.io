@@ -208,3 +208,14 @@ Home credit: “produced by Kohei” appears at the lower right of the home scre
 Original avatars: LUMEN, KITE, EMBER, PEBBLE and TIDAL are immediately selectable in the home team editor. They were independently redesigned as fictional characters: mint spikes and visor, silver crest, coral twin buns and freckles, lavender cloud hair and headphones, blue swept hair. Names, jersey numbers, face proportions, builds, colors and arcade ratings are original designs. The 3D preview reuses the game renderer; selected trios work in solo/practice/3v3. Retired profile IDs in saved lineups migrate to available original characters, while collected players and draw counts are preserved. No real-player names, likeness profiles or league branding remain in the current game.
 
 Making-of article: `/basketball/making-of/` tells the parent/child-and-AI development story through 24 edited prompt quotations (source prompts 1, 2, 5–26), with recorded Japanese times. Requested omissions 3, 4 and 27 onward stay out of the article. Original conversation sources stay private and unchanged. A home-only “息子とAIのゲーム制作記” link opens the article in a separate tab; the article links back to play.
+
+
+## Post Singularity — project page and browser prototype
+
+`/post-singularity/` introduces the independent work in Japanese and English, links to the Japanese browser prototype 05 at `play/`, and presents the full Japanese concept-paper draft 0.2 with an English abstract at `concept-paper/`. The iPhone app is explicitly at the concept/preparation stage; there is no App Store link or invented release date. The phone-shaped image is labeled as a browser screenshot.
+
+Source templates and the two build scripts are maintained with the game prototype. The separate local project handoff records their location. Build only the public whitelist with `build-site.py --output /path/to/checkout/post-singularity`. Integrate entry points with `integrate-site.py --website /path/to/checkout`. These scripts do not commit, push, or deploy. Keep personal prompts, save files, internal reviews and local handoff notes outside the website.
+
+The landing page does not load the 14 MB game until a visitor follows the play link. The packaged game is byte-identical to the verified standalone prototype. Background art is original AI-generated imagery. Feelings remain local observational records, separate from in-game political utterances. Neither the page nor the prototype collects external research submissions or uses a microphone or ad SDK. The existing public contact email opens the visitor's email app only.
+
+The 30-second vertical concept film uses the project’s generated background art and an original Ambient track rendered with koyamarium Auto BGM. It plays only on request; the MP4 is also downloadable. The iPhone edition remains an announcement, not a released app.
