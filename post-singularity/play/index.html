@@ -56,12 +56,21 @@ body.has-window{background:#e7e8de;color:#34483c}
 .vote-issue{padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid #d5ded6}.vote-issue h3{margin:6px 0 10px;font-size:20px;line-height:1.55}.vote-issue p{line-height:1.85}.intent-options .choice-button{display:flex;flex-direction:column;text-align:left;gap:5px}.intent-options .choice-button small{font-size:12px;font-weight:400;line-height:1.7}.method-notice{border-top:1px solid #d5ded6;margin-top:18px;padding-top:14px}.method-notice p{margin:6px 0;line-height:1.75}.participation-notes{margin-top:16px}.participation-notes summary,.test-start summary{cursor:pointer;font-size:12px;color:#61796d}.issue-option{border:1px solid #d5ded6;border-radius:12px;padding:12px 16px}.issue-option h3{margin:0 0 7px}.method-tradeoff h3{font-size:15px;margin-bottom:5px}.method-tradeoff p{line-height:1.8}.test-start{margin:12px 0}.quick-reaction{margin-top:16px}
 
 .day-guide{border:1px solid #a7c3b7;border-left:4px solid #477f73;border-radius:12px;padding:14px 18px;margin:0 0 16px;background:#f2f7f1;scroll-margin-top:12px}.day-guide b{font-size:12px;color:#3c7066}.day-guide p{font-size:13px;line-height:1.9;margin:7px 0}.guide-controls{display:flex;flex-wrap:wrap;gap:8px 22px}.tutorial-target{outline:2px solid #7ca99a;outline-offset:5px;border-radius:10px}.day-guide .text-button{font-size:12px;min-height:34px}
+/* 05.3: a workday, a public decision and the people receiving today's income. */
+.day-consequence{padding:17px;margin:18px 0;border:1px solid #bfcfc2;border-radius:14px;background:#f0f4ec}.day-consequence h3{font-size:17px;margin:8px 0}.day-consequence p{font-size:13px;line-height:1.9}.day-consequence summary,.daily-receipt summary{min-height:44px;padding:12px 0;cursor:pointer;font-size:13px;line-height:1.7}.tomorrow-consequence{padding:14px 16px;background:#eef1e7;border-radius:12px;font-size:13px;line-height:1.9}.tomorrow-consequence small{display:block;margin-top:8px;color:#556951;font-size:11px}.daily-receipt{margin-top:18px;border-top:1px solid #d4ddce}.daily-receipt p{font-size:12px;line-height:1.9}.money-flow{display:grid;gap:8px;padding:12px;background:#f0f2e9;border-radius:10px;font-size:12px}.money-flow span{display:flex;justify-content:space-between;gap:12px}.income-table-wrap{overflow-x:auto}.income-table{width:100%;border-collapse:collapse;font-size:12px}.income-table caption{text-align:left;padding:15px 0 9px;font-weight:600}.income-table th,.income-table td{text-align:right;padding:9px 6px;border-bottom:1px solid #d7dfcf;white-space:nowrap}.income-table th:first-child{text-align:left}.income-table thead th{font-size:11px;color:#52684d}.work-route{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:12px;padding:15px 0 6px}.work-route span,.work-route b{border:1px solid #c5d2c0;border-radius:10px;padding:9px 12px;background:#f2f4eb}.work-route i{color:#6b8063}.work-task{padding:15px 18px;margin:18px 0;background:#eef2e7;border-radius:12px;border-left:3px solid #6b8b76}.work-task p{margin:8px 0!important;line-height:1.9}.daily-nav{display:none}.daily-nav[hidden]{display:none}
+@media(max-width:820px){
+ body.has-window{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .daily-nav:not([hidden]){position:fixed;display:grid;grid-template-columns:repeat(5,1fr);bottom:0;left:0;right:0;z-index:25;padding:7px 8px calc(7px + env(safe-area-inset-bottom));gap:3px;background:#f8faf3f5;border-top:1px solid #b8c9b5;box-shadow:0 -5px 20px #28423812;backdrop-filter:blur(12px)}
+ .daily-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:9px;background:transparent;min-height:53px;padding:5px 2px;font-size:11px;color:#355946;line-height:1.6;white-space:nowrap}.daily-nav button:first-child{background:#e0ebdc;font-weight:600}.daily-nav button span{font-size:20px;line-height:1.2}.daily-nav button:focus-visible{outline:2px solid #386c56;outline-offset:-2px}
+ .has-window .pause-control{display:none}#toast{bottom:calc(85px + env(safe-area-inset-bottom))}.day-panel,.participation-panel{scroll-margin-top:12px}.work-route{font-size:11px;gap:5px}.work-route span,.work-route b{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
   <header class="masthead">
     <a class="brand" href="#" aria-label="ポストシンギュラリティ ホーム"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><small>POST SINGULARITY</small><b>ポストシンギュラリティ</b></span></a>
-    <nav class="toolbar" aria-label="ゲームのメニュー"><span class="prototype">PROTOTYPE 05.2</span><button data-action="window-pause" class="quiet">中断</button><button data-action="ledger" class="quiet">家計簿</button><button data-action="window-journal" class="quiet">暮らしの記録</button><button data-action="menu" class="icon-button" aria-label="保存と遊び方">•••</button></nav>
+    <nav class="toolbar" aria-label="ゲームのメニュー"><span class="prototype">PROTOTYPE 05.3</span><button data-action="window-pause" class="quiet">中断</button><button data-action="ledger" class="quiet">家計簿</button><button data-action="window-journal" class="quiet">暮らしの記録</button><button data-action="menu" class="icon-button" aria-label="保存と遊び方">•••</button></nav>
   </header>
   <div id="save-warning" class="save-warning" hidden role="status"></div>
   <div id="boot-status" class="boot-status" role="status">ゲームを読み込んでいます。画面が整うまでお待ちください。<noscript>このゲームにはJavaScriptが必要です。</noscript></div>
@@ -81,6 +90,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     <section class="neighbors-section" aria-labelledby="neighbors-title"><div class="section-heading"><h2 id="neighbors-title">同じ町で、暮らしている。</h2><span>住民の様子を聞く</span></div><div id="neighbors" class="neighbors"></div></section>
     <footer><span>koyamarium · 独立作品 <span class="footer-dot">·</span> まずは12日間。その先も、暮らしは続きます。</span><button class="text-button" data-action="about">この試作のルール</button></footer>
   </main>
+  <nav id="daily-nav" class="daily-nav" aria-label="暮らしの操作へ移動" hidden></nav>
   <dialog id="modal"><div class="modal-top"><span id="modal-kicker" class="eyebrow"></span><button class="text-button modal-pause" data-action="window-pause">中断</button><button id="modal-close" class="icon-button" aria-label="閉じる">×</button></div><div id="modal-body"></div></dialog>
   <div id="toast" role="status" hidden></div>
   <button class="pause-control" data-action="window-pause" aria-label="いつでも中断">中断</button>
@@ -91,12 +101,12 @@ body.has-window{background:#e7e8de;color:#34483c}
   'use strict';
   const THEMES = { salt: '塩のパン', grain: '種のパン', sweet: '甘いパン' };
   const TOPICS = { walk: '前の配達路を歩く話', bread: '作りかけのパンの話', quiet: '言葉を急がず海を見る時間' };
-  const NAMES = { ren: 'レン', tom: 'トム', mina: 'ミナ', hana: 'ハナ' };
+  const NAMES = { ren: 'レン', tom: 'トム', mina: 'ミナ', hana: 'ハナ', sora: 'ソラ' };
   function assert(ok, message) { if (!ok) throw Error(message); }
   function seed() { return { prototype: 3, contacts: Object.fromEntries(Object.keys(NAMES).map(id=>[id,[]])), observations: [], preferredSpot: null }; }
   function hydrate(life) {
     if (!life.continuity) life.continuity = seed();
-    for (const id of Object.keys(NAMES)) if (!life.continuity.contacts[id]) life.continuity.contacts[id] = [];
+    for (const id of ['ren', 'tom', 'mina', 'hana']) if (!life.continuity.contacts[id]) life.continuity.contacts[id] = [];
     if (life.meetings && life.meetings.hana === undefined) life.meetings.hana = 0;
     if (!life.project.id) life.project.id = `project-${life.projects.length + 1}`;
     life.projects.forEach((p, i) => { if (!p.id) p.id = `project-${i + 1}`; });
@@ -128,6 +138,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     if (!c) return; // v2 records are hydrated on restore without inventing earlier events.
     assert(c.prototype === 3 && Array.isArray(c.observations), 'Invalid continuity');
     for (const id of Object.keys(NAMES)) {
+      if (id === 'sora' && c.contacts[id] === undefined) continue; // Old saves gain this contact only after a new interaction.
       assert(Array.isArray(c.contacts[id]), 'Invalid remembered events');
       c.contacts[id].forEach(m => assert(Number.isInteger(m.day) && typeof m.kind === 'string' && typeof m.text === 'string' && m.text.length <= 400, 'Invalid memory'));
     }
@@ -143,6 +154,8 @@ body.has-window{background:#e7e8de;color:#34483c}
   }
   function remember(s, who, kind, text, more = {}) {
     hydrate(s.life);
+    assert(Boolean(NAMES[who]), 'Unknown person');
+    if (!s.life.continuity.contacts[who]) s.life.continuity.contacts[who] = [];
     s.life.continuity.contacts[who].push({ day: s.day, kind, text, ...more });
   }
   function routine(s, who, day = s.day) {
@@ -180,6 +193,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   function quote(s, who) {
     const memory = s.life.continuity?.contacts[who]?.at(-1);
     if (!memory) return null;
+    if (memory.kind === 'work-shift') return memory.text + (s.day >= memory.automatesOn ? ' その仕事は自動化されたけれど、一緒に確かめていた朝のことは覚えているよ。' : ' 今日も同じ町で暮らしている。また職場でも、外でも話せるね。');
     if (memory.kind === 'making') return `この前、一緒の作業台で${memory.title || 'パン'}を試したね。あの続き、まだ机に残っている？`;
     if (memory.kind === 'shared') {
       const process = memory.method === 'delegate' ? '準備はAIに任せたと話していたね。' : memory.method === 'assisted' ? 'AIの案に、自分でも手を加えたと話していたね。' : '自分で試しながら用意していたね。';
@@ -227,7 +241,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   function initial() {
     return {
       planner: 'self', roleLabel: '', roleHistory: [], space: 'open', pendingSpace: null,
-      project: { id: 'project-1', progress: 0, sessions: [] }, projects: [], meetings: { ren: 0, tom: 0, mina: 0, hana: 0 },
+      project: { id: 'project-1', progress: 0, sessions: [] }, projects: [], meetings: { ren: 0, tom: 0, mina: 0, hana: 0, sora: 0 },
       invitations: [], actionLog: [], reflections: [], virtualVisits: 0, virtualWorld: { bridges: 0, explored: 0 }, continuity: C.seed()
     };
   }
@@ -244,6 +258,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     });
     life.reflections.forEach(r => ensure(Number.isInteger(r.day) && ['', ...Object.keys(AGAIN)].includes(r.again) && ['', ...Object.keys(AUTHORSHIP)].includes(r.authorship) && typeof r.note === 'string' && r.note.length <= 240, 'Invalid personal reflection'));
     life.actionLog.forEach(a => ensure(Number.isInteger(a.day) && typeof a.description === 'string' && a.description.length <= 500 && Array.isArray(a.people) && a.people.every(id => Boolean(C.NAMES[id])) && ['self', 'ai'].includes(a.plannedBy) && (a.method === null || Boolean(METHODS[a.method])) && Boolean(CIVIC[a.space]) && typeof a.roleLabel === 'string' && a.roleLabel.length <= 40, 'Invalid chosen-time record'));
+    life.actionLog.forEach(a => { if (a.work) ensure(a.action === 'work' && ['delivery', 'office', 'bakery'].includes(a.work.job) && ['solo', 'together'].includes(a.work.choice), 'Invalid workday record'); });
     life.projects.forEach(p => ensure(Array.isArray(p.sessions) && ['tom', 'ren', 'self', 'virtual'].includes(p.audience), 'Invalid preserved project'));
     life.roleHistory.forEach(r => ensure(Number.isInteger(r.day) && typeof r.from === 'string' && r.from.length <= 40 && typeof r.to === 'string' && r.to.length <= 40, 'Invalid role history'));
     for (const id of ['ren', 'tom', 'mina']) ensure(Number.isSafeInteger(life.meetings[id]) && life.meetings[id] >= 0, 'Invalid meeting record');
@@ -328,8 +343,9 @@ body.has-window{background:#e7e8de;color:#34483c}
       } else { record.sharedOn = s.day; e.description = '誰かに見せず、自分で味わった。公開や人からの評価は求めなかった。'; }
     } else if (action === 'attend') {
       ensure(l.space === 'hosted', 'There is no common event today');
-      l.meetings.ren++; l.meetings.mina++; e.people = ['ren', 'mina'];
-      e.description = 'AIが準備を済ませた広場の会へ行き、レンとミナと同じテーブルで過ごした。準備する役割は引き受けなかった。';
+      e.people = ['ren', 'mina'].filter(who => !C.routine(s, who).busy);
+      for (const who of e.people) l.meetings[who]++;
+      e.description = `AIが準備を済ませた広場の会へ行き、${e.people.map(who => C.NAMES[who]).join('と')}と同じテーブルで過ごした。準備する役割は引き受けなかった。`;
     } else if (action === 'accept') {
       const i = l.invitations.find(i => i.id === details.invitation);
       ensure(i && i.status === 'pending' && i.day === s.day, 'This invitation is not available');
@@ -448,6 +464,7 @@ body.has-window{background:#e7e8de;color:#34483c}
  function decide(s,id,choice){
   expect(s.phase==='morning','Choose during a morning');
   const e=pending(s).find(e=>e.id===id);expect(e&&CHOICES[e.kind]?.includes(choice),'This event has already been experienced');
+  expect(e.kind!=='ordinary'||e.day===s.day,'That morning has already passed');
   const d={event:id,kind:e.kind,choice,day:s.day,context:context(s),at:new Date().toISOString()};s.journey.decisions.push(d);
   if(e.kind==='breakfast')s.journey.house.breakfast=choice==='accept';
   if(e.kind==='laundry')s.journey.house.laundry=choice==='use';
@@ -626,6 +643,11 @@ body.has-window{background:#e7e8de;color:#34483c}
     office: { name: '事務', place: '事務所', day: 5, color: '#8073ad', verb: '町の注文を整理する' },
     bakery: { name: 'パン工房', place: 'パン工房', day: 7, color: '#d78954', verb: '今日のパンを焼く' }
   };
+  const WORK = {
+    delivery: { person: 'ren', task: '宛先ごとに荷物を分け、配達鞄へ積む。レンも隣で、自分の便を確かめている。', solo: '荷物の宛先を一つずつ確認し、いつもの順番で配達した。', together: 'レンと地図を広げ、配達先の入口や留守の家を確かめてから荷物を届けた。', memory: 'あの日、出発前に一緒に配達の地図を広げたね。' },
+    office: { person: 'sora', task: '工房へ送る注文票と、配送所へ渡す一覧を照合する。ソラの机にも、同じ朝の注文が届いている。', solo: '注文票を一枚ずつ照合し、工房と配送所へ今日の一覧を渡した。', together: 'ソラと二つの注文一覧を突き合わせ、重なった注文を確認してから工房へ渡した。', memory: 'あの日、二つの注文一覧を一緒に突き合わせたね。' },
+    bakery: { person: 'tom', task: '今日の注文に合わせて生地を分け、焼き上がりの時刻を確かめる。隣ではトムが窯の準備をしている。', solo: '注文の数だけ生地を分け、窯の温度を確かめながら今日のパンを焼いた。', together: 'トムと生地の様子を見比べ、窯から出す時刻を相談しながら今日のパンを焼いた。', memory: 'あの日、生地を見比べて窯から出す時刻を相談したね。' }
+  };
   const POLICIES = {
     owners: { name: '所有者への配当', short: '所有者へ', color: '#b57e41', text: '会社の余剰を、設備を所有するルカとミナで分ける。' },
     all: { name: '全員への分配', short: '全員へ', color: '#287d75', text: '会社の余剰を、働いている人も含む10人で均等に分ける。' },
@@ -794,6 +816,20 @@ body.has-window{background:#e7e8de;color:#34483c}
     s.today.activity = action; s.phase = 'evening';
     s.daysByActivity[action] = (s.daysByActivity[action] || 0) + 1;
     J.sync(s);
+    check(s); return s;
+  }
+  function workShift(state, choice) {
+    check(state);
+    expect(['solo', 'together'].includes(choice), 'Choose how to work today');
+    const job = state.people[0].job, task = WORK[job];
+    const s = act(state, 'work'), entry = s.today.life;
+    entry.work = { job, choice };
+    entry.description = task[choice];
+    if (choice === 'together') {
+      entry.people = [task.person];
+      s.life.meetings[task.person] = (s.life.meetings[task.person] || 0) + 1;
+      L.C.remember(s, task.person, 'work-shift', task.memory, { job, automatesOn: JOBS[job].day });
+    }
     check(s); return s;
   }
   function settle(state, meal) {
@@ -1058,8 +1094,91 @@ body.has-window{background:#e7e8de;color:#34483c}
     if (s?.life && Number.isInteger(s.day)) { J.hydrate(s, true); J.sync(s); A.hydrate(s,true); A.sync(s); }
     check(s); return s;
   }
-  const api = { VERSION, TOTAL, PRICE, WAGE, JOBS, POLICIES, PEOPLE, ACCOUNTS, ACTIVITIES, L, J, A, routine, politicalIntent, decideVotingMethod, say, visitPoll, civicVote, collectIntent, automaticDay, feel, livedChoice, options, agenda, initial, after, restore, check, act, settle, vote, diary, next, respond, reflect, chooseRole, planner, acceptPlan, invitation, delegatedDay, saveCraftDraft, markChapter, automated, employed, forecast, recipients, sum };
+  const api = { VERSION, TOTAL, PRICE, WAGE, JOBS, WORK, POLICIES, PEOPLE, ACCOUNTS, ACTIVITIES, L, J, A, workShift, routine, politicalIntent, decideVotingMethod, say, visitPoll, civicVote, collectIntent, automaticDay, feel, livedChoice, options, agenda, initial, after, restore, check, act, settle, vote, diary, next, respond, reflect, chooseRole, planner, acceptPlan, invitation, delegatedDay, saveCraftDraft, markChapter, automated, employed, forecast, recipients, sum };
   root.Gyu = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+  <script>/* Everyday consequences read the same saved world. Reports never enter these selectors. */
+(function (root) {
+  'use strict';
+  const G = root.Gyu || (typeof require === 'function' ? require('./model.js') : null);
+  const PUBLIC = {
+    hosted: '広場にはAIが準備した食卓と催しがある。準備の役を引き受けず、参加する・今日は行かないを選べる。',
+    hands: '広場に共同の作業台と道具がある。自分で作る、誰かと試す、途中で帰るための場所として使える。',
+    open: '広場に町共通の催しは入っていない。個人で人を誘う、別の場所へ行く、予定を持たずに過ごせる。'
+  };
+  function applied(s) {
+    const h = s.history.find(h => h.day === s.day - 1);
+    if (!h?.election) return null;
+    const e = h.election;
+    return { day: h.day, election: e, current: e.agenda === 'life' ? s.life.space : s.policy,
+      recipients: e.agenda === 'distribution' ? G.recipients(s, s.policy) : [] };
+  }
+  function settlement(s) {
+    const h = s.history.find(h => h.day === s.day);
+    if (!h) return null;
+    return { day: h.day, policy: h.policy, sales: h.sold * G.PRICE,
+      wages: G.sum(h.wages), surplus: G.sum(h.shares), people: s.people.map((p, i) => ({
+        id: p.id, name: p.name, wage: h.wages[i], share: h.shares[i], opening: h.opening[i], closing: h.closing[i]
+      })) };
+  }
+  function create(H) {
+    const { esc, money, getState, showDialog, closeDialog, commit } = H;
+    function morning(s) {
+      const a = applied(s);
+      if (!a) return '';
+      const e = a.election, opts = e.agenda === 'life' ? G.L.CIVIC : G.POLICIES;
+      const consequence = e.agenda === 'life' ? PUBLIC[a.current]
+        : `今日、追加の売上に余剰が出たら、${a.recipients.map(i => s.people[i].name).join('、')}が受け取る対象になる。金額は今夕の売上と報酬から確定する。`;
+      return `<section class="day-consequence" aria-label="昨日の決定と今日の暮らし" data-source-day="${a.day}"><span class="eyebrow">${a.day}日目の集計 → 今日の暮らし</span><h3>${esc(opts[a.current].name)}</h3><p>${esc(consequence)}</p><details><summary>この決定は、どう決まった？</summary><p>昨夜は${e.turnout}/10人が投票。${e.authority === 'ai' ? '5人未満だったため、運営AIが暫定決定した。' : e.tied ? '同票だったため、いまのルールを続けた。' : '最多票の案を採用した。'}あなたは${e.player === null ? '棄権した' : `「${esc(opts[e.player].name)}」へ一票を投じた`}。</p>${e.authority === 'ai' ? `<p>${esc(e.aiReason)}</p>` : ''}<button class="text-button" data-action="daily-last-ballots">この日の10人の判断を読む →</button></details></section>`;
+    }
+    function tomorrow(s) {
+      const e = s.today.election;
+      if (!e) return '';
+      const text = e.agenda === 'life' ? PUBLIC[e.winner]
+        : { owners: '追加の売上に余剰が出たら、設備を持つルカとミナへ配当する。', all: '追加の売上に余剰が出たら、働いているかどうかを問わず、10人で分ける。', need: '追加の売上に余剰が出たら、仕事を離れた住民と、職業についていないルカ・ミナで分ける。' }[e.winner];
+      return `<p class="tomorrow-consequence">${esc(text)}<small>明朝から適用。個人の参加や気持ちは、この決定では選ばれません。</small></p>`;
+    }
+    function receipt(s) {
+      const r = settlement(s);
+      if (!r) return '';
+      return `<details class="daily-receipt"><summary>今日の買物と、住民の収入のつながり</summary><p>${r.day}日目の実績です。今日の分配は「${esc(G.POLICIES[r.policy].name)}」。今夜選んだ案は、明日からのルールです。</p><div class="money-flow"><span>パンとお茶の売上 <b>${money(r.sales)}枚</b></span><span>作業の報酬 <b>${money(r.wages)}枚</b></span><span>分配した余剰 <b>${money(r.surplus)}枚</b></span></div><div class="income-table-wrap"><table class="income-table"><caption>10人の今日の追加所得</caption><thead><tr><th scope="col">住民</th><th scope="col">仕事の報酬</th><th scope="col">余剰の分配</th></tr></thead><tbody>${r.people.map(p => `<tr><th scope="row">${esc(p.name)}</th><td>${money(p.wage)}枚</td><td>${money(p.share)}枚</td></tr>`).join('')}</tbody></table></div><p class="fineprint">食事・住まい・ケアは、この追加の町内会計の外で保障される試作です。賃金がゼロでも、それらを失うことはありません。</p><button class="text-button" data-action="ledger" data-value="moves">口座と実際の送金を読む →</button></details>`;
+    }
+    function workday() {
+      const s = getState();
+      if (s.phase !== 'morning' || !G.employed(s, 0)) return;
+      const job = s.people[0].job, task = G.WORK[job], who = G.L.C.NAMES[task.person];
+      const last = [...s.life.actionLog].reverse().find(a => a.work?.job === job);
+      showDialog('家から、今日の職場へ', `<div class="work-route" aria-label="家から通勤路を通って職場へ"><span>家</span><i aria-hidden="true">→</i><span>通勤路</span><i aria-hidden="true">→</i><b>${esc(G.JOBS[job].place)}</b></div><h2>朝の仕事を、始めよう。</h2><p>${s.day >= 3 ? '通りで、無人の回収車とすれ違った。' : '家の鍵をかけ、朝の通りを歩く。'}${esc(G.JOBS[job].place)}へ着くと、今日の作業が待っている。</p><div class="work-task"><span class="eyebrow">今日の作業</span><p>${esc(task.task)}</p></div>${last ? `<p class="fineprint">前にこの職場で選んだ時間：${last.day}日目、${esc(last.description)}</p>` : ''}<div class="action-stack"><button class="full-button" data-action="work-shift" data-value="solo">手元の作業を、自分のペースで進める</button><button class="full-button secondary-button" data-action="work-shift" data-value="together">${esc(who)}と、一緒に確かめながら進める</button></div><p class="fineprint">どちらも同じ一日の仕事です。報酬の条件は同じ。一緒に確かめた相手には、その朝の記憶が残ります。</p><button class="text-button" data-action="close">まだ出勤せず、朝の予定へ戻る</button>`, 'workday');
+    }
+    function lastBallots() {
+      const s = getState(), a = applied(s);
+      if (!a) return;
+      const opts = a.election.agenda === 'life' ? G.L.CIVIC : G.POLICIES;
+      showDialog('昨日の一票と、今日の暮らし', `<h2>${a.day}日目の10人の判断。</h2><p>現在の意見ではなく、その夜に投じた票の記録です。住民の立場や参加は、試作用の固定規則です。</p>${s.people.map((p, i) => { const b = a.election.ballots.find(b => b.person === i); return `<article class="journal-item"><strong>${esc(p.name)} · ${b ? esc(opts[b.policy].name) : '棄権'}</strong>${b ? `<p>${esc(b.reason)}</p>` : ''}</article>`; }).join('')}`, 'past-ballots');
+    }
+    function nav(s) {
+      const el = document.getElementById('daily-nav');
+      el.hidden = !getState();
+      el.innerHTML = `<button data-action="daily-current"><span aria-hidden="true">↗</span>${s.phase === 'night' ? '夜の続き' : '今日の行動'}</button><button data-action="daily-politics"><span aria-hidden="true">◇</span>${s.phase === 'night' ? '集計結果' : '議題・投票'}</button><button data-action="window-journal"><span aria-hidden="true">▤</span>記録</button><button data-action="menu"><span aria-hidden="true">↓</span>保存</button><button data-action="window-pause"><span aria-hidden="true">Ⅱ</span>中断</button>`;
+    }
+    function handle(a, v) {
+      if (a === 'act' && v === 'work') workday();
+      else if (a === 'work-shift') { const next = G.workShift(getState(), v); closeDialog(); commit(next); }
+      else if (a === 'daily-last-ballots') lastBallots();
+      else if (a === 'daily-current' || a === 'daily-politics') {
+        const s = getState(), section = document.getElementById(a === 'daily-politics' && s.phase !== 'night' ? 'participation-panel' : 'scene');
+        section.scrollIntoView({ block: 'start', behavior: 'auto' });
+        const target = section.querySelector('h2, h3');
+        if (target) { target.tabIndex = -1; target.focus({ preventScroll: true }); }
+      } else return false;
+      return true;
+    }
+    return { morning, tomorrow, receipt, workday, nav, handle };
+  }
+  const api = { PUBLIC, applied, settlement, create };
+  root.GyuDaily = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
@@ -1174,14 +1293,17 @@ body.has-window{background:#e7e8de;color:#34483c}
     }
     function intro(reset = false) {
       const s = getState();
+      const recovery = H.recoveryInfo();
       let oldSave = false; try { oldSave = Boolean(localStorage.getItem('post-singularity-prototype-v1')); } catch {}
-      showDialog('LIVING THROUGH AUTOMATION · PROTOTYPE 05.2', `
+      showDialog('LIVING THROUGH AUTOMATION · PROTOTYPE 05.3', `
         <span class="intro-tag">10人の町 / 変わる仕事と暮らし / そのときの自分</span>
         <h2>全人類がギュられていく世界で。</h2>
         <p class="lead">あなたは何を考え、どう行動し、世界を変えていくのか。
         仕事を選んで暮らし始め、AI化で仕事・収入・過ごし方が変わるたびに、暮らし方や投票を選びます。
         食事・住まい・ケアの保障は、この試作の前提です。</p>
-        ${reset && s ? '<div class="note-box warm">新しく始めると、この版の現在の進行を置き換えます。必要な記録は先に書き出せます。</div>' : ''}
+        ${reset && s ? '<div class="note-box warm">新しく始めると、現在の進行を置き換えます。直前の保存1件をこの端末に退避します。長く残す記録は先に書き出せます。<button class="text-button" data-action="export-save">今のセーブを書き出す</button></div>' : ''}
+        ${recovery.unreadable && recovery.stored ? '<div class="note-box warm">保存を読み込めませんでした。元の保存は残っています。<button class="full-button secondary-button" data-action="export-stored">読み込めなかった保存原文を書き出す</button></div>' : ''}
+        ${recovery.previous ? '<button class="text-button" data-action="restore-previous">入れ替え直前の進行を確認する</button>' : ''}
         <h3>移り変わりを、仕事選びから体験する</h3>
         <div class="intro-jobs">${Object.entries(G.JOBS).map(([id, j], i) => `<button class="intro-job" data-action="start" data-value="${id}"><span class="job-glyph" aria-hidden="true">${['↗', '▤', '⌁'][i]}</span><b>${j.name}</b><small>${esc(j.verb)}</small></button>`).join('')}</div>
         <details class="test-start"><summary>試遊用の別の開始地点</summary><button class="text-button" data-action="start-after">仕事のない暮らしから試す →</button></details>
@@ -1412,7 +1534,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     function memories() {
       const s = getState(), pieces = [...s.life.projects];
       if (s.life.project.progress || s.life.continuity.craftDraft) pieces.push({ ...s.life.project, ...(s.life.continuity.craftDraft || {}) });
-      showDialog('WHAT CONTINUED AFTER YOUR CHOICES', `<h2>この町に、残っているもの。</h2>${pieces.length ? pieces.map(p => `<button class="gallery-piece" data-action="inspect-artifact" data-value="${p.id || s.life.project.id}">${artCard(p, p.sharedOn ? `${p.sharedOn}日目に${names[p.audience] ? names[p.audience] + 'と' : p.audience === 'virtual' ? '仮想の観客と' : '自分だけで'}味わった` : 'まだ、机に残っている')}</button>`).join('') : '<p>まだ作品はない。予定を入れずに過ごした日も、そのまま残っている。</p>'}<h3>相手の側にも残った出来事</h3>${Object.entries(s.life.continuity.contacts).map(([id, ms]) => ms.length ? `<div class="remembered-person">${portrait(id === 'tom' ? 3 : id === 'ren' ? 1 : id === 'hana' ? 2 : 9)}<div><b>${names[id]}</b><p>${esc(C.quote(s, id))}</p></div></div>` : '').join('')}<h3>選んだ時間の続き</h3>${[...s.life.actionLog].reverse().map(a => { const r = s.life.reflections.find(r => r.day === a.day); return `<article class="journal-item"><span>${a.day}日目 · ${a.plannedBy === 'ai' ? 'AIへ任せた時間' : '自分で選んだ時間'}${a.causeDay ? ` · ${a.causeDay}日目の会話から` : ''}</span><strong>${esc(a.description)}</strong>${r ? `<p>あなたの言葉：${esc(r.note || G.L.AGAIN[r.again] || 'まだ言葉にはしていない')}</p>` : ''}</article>`; }).join('')}<div class="monitor-actions"><button class="full-button" data-action="export-life" data-value="json">時間と感想を保存する</button><button class="full-button secondary-button" data-action="export-life" data-value="csv">CSVで保存する</button></div>`, 'memories', true);
+      showDialog('WHAT CONTINUED AFTER YOUR CHOICES', `<h2>この町に、残っているもの。</h2>${pieces.length ? pieces.map(p => `<button class="gallery-piece" data-action="inspect-artifact" data-value="${p.id || s.life.project.id}">${artCard(p, p.sharedOn ? `${p.sharedOn}日目に${names[p.audience] ? names[p.audience] + 'と' : p.audience === 'virtual' ? '仮想の観客と' : '自分だけで'}味わった` : 'まだ、机に残っている')}</button>`).join('') : '<p>まだ作品はない。予定を入れずに過ごした日も、そのまま残っている。</p>'}<h3>相手の側にも残った出来事</h3>${Object.entries(s.life.continuity.contacts).map(([id, ms]) => ms.length ? `<div class="remembered-person">${portrait(G.PEOPLE.findIndex(person => person.id === id))}<div><b>${names[id]}</b><p>${esc(C.quote(s, id))}</p></div></div>` : '').join('')}<h3>選んだ時間の続き</h3>${[...s.life.actionLog].reverse().map(a => { const r = s.life.reflections.find(r => r.day === a.day); return `<article class="journal-item"><span>${a.day}日目 · ${a.plannedBy === 'ai' ? 'AIへ任せた時間' : '自分で選んだ時間'}${a.causeDay ? ` · ${a.causeDay}日目の会話から` : ''}</span><strong>${esc(a.description)}</strong>${r ? `<p>あなたの言葉：${esc(r.note || G.L.AGAIN[r.again] || 'まだ言葉にはしていない')}</p>` : ''}</article>`; }).join('')}<div class="monitor-actions"><button class="full-button" data-action="export-life" data-value="json">時間と感想を保存する</button><button class="full-button secondary-button" data-action="export-life" data-value="csv">CSVで保存する</button></div>`, 'memories', true);
     }
     function chapter() {
       const s = getState(), pieces = s.life.projects.slice(-3), contacts = ['tom', 'ren'].filter(id => s.life.continuity.contacts[id].length);
@@ -1500,11 +1622,12 @@ body.has-window{background:#e7e8de;color:#34483c}
   function openEvent(id){
    const s=getState();if(!s)return;const e=[...s.journey.events,...(s.agency?.events||[])].find(e=>e.id===id);if(!e)return;openedEvent=id;
    const text=J.text(s,e),d=s.journey.decisions.find(d=>d.event===id);
-   let choices='';if(!d&&s.phase==='morning')choices=text.choices.map(c=>{
+   const pastMorning=e.kind==='ordinary'&&e.day<s.day;
+   let choices='';if(!d&&s.phase==='morning'&&!pastMorning)choices=text.choices.map(c=>{
     const busy=e.kind==='delivery'&&c.id==='together'&&G.L.C.routine(s,'ren').busy&&!G.L.C.routine(s,'ren').promise;
     return `<button class="choice-button" data-action="lived-choice" data-event="${esc(id)}" data-value="${c.id}" ${busy?'disabled':''}>${esc(c.label)}${busy?'（今日は別の先約がある）':''}</button>`;
    }).join('');
-   showDialog(`${e.day}日目の出来事 · いまは${s.day}日目`,`<h2>${esc(text.title)}</h2><p class="lived-story">${esc(text.body)}</p>${d?`<div class="note-box">${esc(outcome(s,e,d))}</div>`:choices}<button class="full-button" data-action="close">${s.phase==='morning'?'この朝の暮らしへ':'今日の続きへ'} →</button>`,'lived-event');
+   showDialog(`${e.day}日目の出来事 · いまは${s.day}日目`,`<h2>${esc(text.title)}</h2><p class="lived-story">${esc(text.body)}</p>${d?`<div class="note-box">${esc(outcome(s,e,d))}</div>`:pastMorning?'<p class="note-box">これは過ぎた朝の便りです。その日に選ばなかった行動を、あとから選んだことにはしません。</p>':choices}<button class="full-button" data-action="close">${s.phase==='morning'?'この朝の暮らしへ':'今日の続きへ'} →</button>`,'lived-event');
   }
   function people(){const s=getState();if(!s)return;showDialog('同じ町で、暮らしている。',`<h2>なくなった仕事の、その人も。</h2><div class="neighbors">${s.people.map((p,i)=>`<button class="neighbor" data-action="person" data-value="${i}">${portrait(i)}<b>${p.name}</b><small>${p.owner?'設備の所有者':G.employed(s,i)?G.JOBS[p.job].name:'人の仕事は自動化済み'}</small></button>`).join('')}</div>`,'people');}
   function journal(){
@@ -1682,10 +1805,11 @@ body.has-window{background:#e7e8de;color:#34483c}
   try { tutorialDismissed = localStorage.getItem(KEY + '-guide') === 'off'; } catch {}
   const drafts = {};
   const modal = $('modal');
-  const V = window.GyuLifeViews.create({ G, esc, money, actionButton, sceneHead, routines: s => U.routines(s), getState: () => state, commit, persist: next => { state = next; save(); }, showDialog, closeDialog: () => modal.close() });
+  const V = window.GyuLifeViews.create({ G, esc, money, actionButton, sceneHead, recoveryInfo, routines: s => U.routines(s), getState: () => state, commit, persist: next => { state = next; save(); }, showDialog, closeDialog: () => modal.close() });
   const S = window.GyuScenes.create({ G, esc, getState: () => state, commit, persist: next => { state = next; save(); }, showDialog, closeDialog: () => modal.close(), portrait, projectMenu: () => V.project() });
   const W = window.GyuWindow.create({ G, esc, getState: () => state, commit, showDialog, closeDialog: () => modal.close(), portrait, projectMenu: () => V.project(), artCard: p => S.artCard(p), download, stopAutomation: () => S.modalClosed() });
   const U = window.GyuAgencyViews.create({ G, esc, getState: () => state, commit, showDialog, closeDialog: () => modal.close() });
+  const D = window.GyuDaily.create({ G, esc, money, getState: () => state, commit, showDialog, closeDialog: () => modal.close() });
   const feelings = ['よかった', 'ほっとした', 'もやもや', '不安', 'まだわからない'];
   const ratingLabels = { '-2': '困る', '-1': '少し困る', '0': 'どちらとも', '1': '少しよい', '2': 'よい変化' };
   const agencyLabels = { vote: '次は投票したい', delegate: '次もAIに任せたい', unsure: 'まだわからない' };
@@ -1695,6 +1819,26 @@ body.has-window{background:#e7e8de;color:#34483c}
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3500);
   }
   function warning(text) { $('save-warning').textContent = text; $('save-warning').hidden = !text; }
+  function recoveryInfo() {
+    let previous = false;
+    try { previous = Boolean(localStorage.getItem(KEY + '-before-replacement')); } catch {}
+    return { stored: Boolean(lastStored), previous, unreadable: blocked && !state };
+  }
+  function prepareReplacement() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) localStorage.setItem(KEY + '-before-replacement', raw);
+      lastStored = raw; blocked = false; warning(''); return true;
+    } catch {
+      if (!lastStored && !state) return true; // A new memory-only session cannot overwrite inaccessible storage.
+      toast('元の保存を退避できなかったため、進行は置き換えていません。先に保存原文を書き出してください。');
+      return false;
+    }
+  }
+  function previewImport(candidate, previous = false) {
+    pendingImport = candidate;
+    showDialog('RESTORE A SAVED TOWN', `<h2>${candidate.day}日目の記録${previous ? 'へ戻します' : 'を読み込みます'}か。</h2><p>財布 ${money(candidate.cash[0])}枚。現在の保存は、切り替える直前にこの端末へ1件退避します。</p><button class="full-button" data-action="confirm-import">この記録に切り替える</button><button class="text-button" data-action="close">切り替えず、今の暮らしへ戻る</button><p class="fineprint">退避は新規開始・読み込みの直前の1件です。長く残す記録は、セーブファイルへ書き出してください。</p>`, 'import');
+  }
   function save() {
     if (!state || blocked) return;
     try {
@@ -1760,9 +1904,9 @@ body.has-window{background:#e7e8de;color:#34483c}
     const together = new Map();
     if (s.phase === 'evening' && s.today.life?.people.length) {
       const e = s.today.life;
-      const spot = e.action === 'make' ? [280, 367] : e.walkSpot ? e.walkSpot === 'bakery' ? [282, 257] : [558, 394] : [441, 285];
+      const spot = e.action === 'work' ? places[s.people[0].job] : e.action === 'make' ? [280, 367] : e.walkSpot ? e.walkSpot === 'bakery' ? [282, 257] : [558, 394] : [441, 285];
       together.set(0, [spot[0] - 15, spot[1]]);
-      e.people.forEach((id, n) => together.set({ ren: 1, tom: 3, mina: 9, hana: 2 }[id], [spot[0] + 17 + n * 24, spot[1] + n * 8]));
+      e.people.forEach((id, n) => together.set(s.people.findIndex(p => p.id === id), [spot[0] + 17 + n * 24, spot[1] + n * 8]));
     }
     s.people.forEach((p, i) => {
       let pos = leisure[i];
@@ -1795,7 +1939,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     const event = s.ruleEvents.find(e => e.id === s.today.ruleEventId);
     const opts = event && ruleOptions(event);
     const change = event ? `<div class="note-box${event.authority === 'ai' ? ' warm' : ''}"><span class="event-source ${event.authority === 'ai' ? '' : 'human'}">${event.authority === 'ai' ? '運営AIの暫定決定' : '住民の投票'}</span><br>今日の${event.agenda === 'life' ? '広場' : '追加余剰の分配'}：<b>${opts[event.to].name}</b>。<br>${esc(event.reason)}</div>` : '';
-    return V.morning(s, S.tomorrow(s) + change);
+    return V.morning(s, S.tomorrow(s) + (D.morning(s) || change));
   }
   function eveningScene(s) {
     return S.consequence(s) + V.evening(s);
@@ -1821,7 +1965,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     let html = sceneHead('22:00 / NIGHT', '☾', '今日の時間が、明日へ続く。', esc(h.lifeChoice.description));
     html += S.consequence(s);
     if(e.participation)html+=`<p class="political-channel-note">今回のあなたの票：${e.player===null?'棄権':e.participation.source==='utterance'?'ゲーム内の発言をAIが支持として解釈':'明示した一票・意向'}。研究用の気持ちは、この集計に含めていません。</p>`;
-    html += `<p class="quiet-night">明日の町：${ruleOptions(e)[e.winner].name}。${e.authority === 'ai' ? '運営AIの暫定決定' : '住民の投票'}で決まった。</p>
+    html += `<p class="quiet-night">明日の町：${ruleOptions(e)[e.winner].name}。${e.authority === 'ai' ? '運営AIの暫定決定' : '住民の投票'}で決まった。</p>${D.tomorrow(s)}
       <button class="full-button night-next" data-action="next">${s.day === 12 && !s.chapterSeen ? '12日間を振り返る' : '明日の朝へ'} →</button>`;
     html += `<details class="night-details"><summary>今夜の投票と収支を見る</summary>
       <span class="event-source ${e.authority === 'ai' ? '' : 'human'}">投票 ${e.turnout}/10人</span>${resultBars(e)}
@@ -1830,7 +1974,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       <div class="receipt"><div><span>作業の報酬</span><b>＋${money(h.wages[0])}</b></div>
       <div><span>追加の余剰の分配</span><b>＋${money(h.shares[0])}</b></div>
       <div><span>財布</span><b>${money(s.cash[0])} 枚</b></div></div></details>`;
-    return html;
+    return html + D.receipt(s);
   }
   function diaryPanel(s) {
     return `<details class="night-details" open><summary>主人公の日記を書く（任意）</summary>
@@ -1842,7 +1986,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     const task = G.A.pending(s)[0];
     if (s.phase === 'morning' && task) return { target: `.routine-row[data-task="${task.id}"]`, text: `まず「${task.name}」から、一つ選びましょう。どちらを選んでも次へ進めます。` };
     if (s.phase === 'morning') return G.employed(s,0)
-      ? { target: '#scene button[data-action="act"][data-value="work"]', text: '次は「出勤する」を選ぶと、働いた後の夕方へ進みます。別の過ごし方を選んでも構いません。' }
+      ? { target: '#scene button[data-action="act"][data-value="work"]', text: '次は「出勤する」で職場の場面へ。今日の作業をどう進めるか選ぶと夕方になります。別の過ごし方でも構いません。' }
       : { target: '#scene', text: '次は、今日の過ごし方を一つ選びます。予定を決めずに過ごすこともできます。' };
     if (s.phase === 'evening') return { target: '#participation-panel', text: '次は、今日の議題と候補を読んでみましょう。下の「今日は投票する」から進めます。投票を休むこともできます。' };
     if (s.phase === 'vote' && G.A.mode(s).id === 'station' && !s.agency.visits.some(v=>v.day===s.day)) return { target: '#scene button[data-action="agency-visit"]', text: '議題を確かめたら「投票所へ行く」で投票用紙を受け取ります。今回は行かない選択もできます。' };
@@ -1887,6 +2031,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     W.render(s);
     U.render(s);
     renderGuide(s);
+    D.nav(s);
   }
   function intro(reset = false) { V.intro(reset); }
   function quote(i) { return V.quote(i); }
@@ -1968,6 +2113,8 @@ body.has-window{background:#e7e8de;color:#34483c}
   }
   function menu() {
     showDialog('SAVE & PLAY', `<h2>この町の、記録。</h2><div class="action-stack">${actionButton('export-save', '', 'セーブを書き出す', '進行・制作物・約束・日記・本人の感想を保存', '↓', true, !state)}${actionButton('import-save', '', 'セーブを読み込む', '第2版から書き出したJSONを選ぶ。初版は保全した初版で使えます。', '↑')}${actionButton('new', '', '新しい暮らしを始める', '現在の進行を置き換える前に、仕事を選びます', '↻')}${actionButton('reload', '', '保存されている進行を再読込', '別タブで進めた場合など', '↺')}${actionButton('window-journal', '', '暮らしの記録を開く（任意）', '出来事・選択・そのときの感想を同じ進行で確認', '◌')}${state?.chapterSeen ? actionButton('chapter', '', 'ここまでの暮らしを振り返る', '制作物と、人との会話を読み返す', '↶') : ''}${actionButton('tutorial-help', '', '操作の案内を見る', '今の場面で、次に触る場所を確かめる', '→')}${actionButton('monitor', '', '制度の変更履歴を見る', 'これまでの決定と、任意で残した感想', '◇')}${actionButton('about', '', 'この試作のルールを読む', '入っていること、これから精密にすること', '?')}</div><p class="fineprint">ブラウザの保存データを消すと、書き出していない記録は失われます。同じHTMLを別の場所やブラウザで開くと、保存場所も変わる場合があります。</p>`, 'menu');
+    const r = recoveryInfo();
+    $('modal-body').insertAdjacentHTML('beforeend', `<details class="save-recovery"><summary>進行を入れ替える前の記録・復旧</summary><p>新規開始や読み込みの直前の保存を、この端末へ1件退避します。ブラウザのデータ削除に備えるには、ファイルへの書き出しも使えます。</p>${r.previous ? '<button class="full-button secondary-button" data-action="restore-previous">入れ替え直前の進行を確認する</button><button class="text-button" data-action="export-previous">退避した保存原文を書き出す</button>' : '<p>まだ退避した進行はありません。</p>'}${r.stored ? '<button class="text-button" data-action="export-stored">現在の保存原文を書き出す</button>' : ''}</details>`);
   }
   function refreshReaction(id) { if (modal.open && modal.dataset.kind === 'feedback') feedback(id); else { render(); const d = document.querySelector('.change-response'); if (d) d.open = true; } }
   document.addEventListener('input', e => {
@@ -1989,14 +2136,15 @@ body.has-window{background:#e7e8de;color:#34483c}
     const b = e.target.closest('button[data-action]'); if (!b || b.disabled) return;
     const a = b.dataset.action, v = b.dataset.value, id = b.dataset.event;
     try {
+      if (D.handle(a, v, b)) return;
       if (U.handle(a, v, b)) return;
       if (W.handle(a, v, b)) return;
       if (S.handle(a, v, b)) return;
       if (V.handle(a, v, b)) return;
       if (a === 'start' || a === 'start-after') {
-        state = a === 'start-after' ? G.after() : G.initial(v); blocked = false;
-        try { lastStored = localStorage.getItem(KEY); } catch { lastStored = null; }
-        warning(''); modal.close(); commit(state);
+        const next = a === 'start-after' ? G.after() : G.initial(v);
+        if (!prepareReplacement()) return;
+        modal.close(); commit(next);
       } else if (a === 'tutorial-go') { const target=document.querySelector(tutorialTarget); target?.scrollIntoView({block:'center',behavior:'auto'}); }
       else if (a === 'tutorial-hide') { tutorialDismissed=true; try { localStorage.setItem(KEY+'-guide','off'); } catch {} render(); }
       else if (a === 'tutorial-help') {
@@ -2039,6 +2187,15 @@ body.has-window{background:#e7e8de;color:#34483c}
         if (modal.open && modal.dataset.kind === 'feedback') monitor();
         toast(a === 'skip-reaction' ? '今回は回答せずに進めます' : 'プレイヤーとしての感想を記録しました');
       } else if (a === 'export-save') { if (state) download('post-singularity-save.json', JSON.stringify(state, null, 2)); }
+      else if (a === 'export-stored' || a === 'export-previous') {
+        const raw = localStorage.getItem(a === 'export-previous' ? KEY + '-before-replacement' : KEY);
+        if (raw) download(a === 'export-previous' ? 'post-singularity-previous-save.json' : 'post-singularity-stored-original.json', raw);
+      }
+      else if (a === 'restore-previous') {
+        const raw = localStorage.getItem(KEY + '-before-replacement');
+        try { previewImport(G.restore(JSON.parse(raw)), true); }
+        catch { toast('退避した保存は読み込めませんでした。保存原文を書き出して保全できます。現在の進行は変更していません。'); }
+      }
       else if (a === 'export-events') exportEvents(v);
       else if (a === 'export-life') exportLife(v);
       else if (a === 'export-legacy') {
@@ -2046,18 +2203,24 @@ body.has-window{background:#e7e8de;color:#34483c}
         if (old) download('post-singularity-prototype01-save.json', old);
       }
       else if (a === 'import-save') {
-        const input = document.createElement('input'); input.type = 'file'; input.accept = '.json,application/json';
+        $('save-file-input')?.remove();
+        const input = document.createElement('input'); input.type = 'file'; input.accept = '.json,application/json'; input.id = 'save-file-input'; input.hidden = true;
+        document.body.append(input);
         input.onchange = async () => {
           try {
             const file = input.files[0]; if (!file) return;
             if (file.size > 10000000) throw Error('ファイルが大きすぎます');
-            const candidate = G.restore(JSON.parse(await file.text())); pendingImport = candidate;
-            showDialog('RESTORE A SAVED TOWN', `<h2>${candidate.day}日目の記録を読み込みますか。</h2><p>財布 ${money(candidate.cash[0])}枚。現在の進行を置き換えます。</p><button class="full-button" data-action="confirm-import">この記録に切り替える</button>`, 'import');
+            const value = JSON.parse(await file.text());
+            if (value.format) { toast('これは記録用のJSONです。進行の復元には「セーブを書き出す」で保存したファイルを選んでください。'); return; }
+            previewImport(G.restore(value));
           } catch { toast('この試作の有効なセーブを読み込めませんでした。現在の進行は保持しています。'); }
+          finally { input.remove(); }
         };
+        input.addEventListener('cancel', () => input.remove(), { once: true });
         input.click();
       } else if (a === 'confirm-import' && pendingImport) {
-        state = pendingImport; pendingImport = null; blocked = false; lastStored = localStorage.getItem(KEY); warning(''); modal.close(); commit(state);
+        if (!prepareReplacement()) return;
+        const candidate = pendingImport; pendingImport = null; modal.close(); commit(candidate);
       }
     } catch (error) { console.error(error); toast('操作を完了できませんでした。現在の進行はメニューから書き出せます。'); }
   });
@@ -2076,7 +2239,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       state = G.restore(rawState);
     }
   } catch {
-    blocked = true; warning('保存を読み込めませんでした。元の保存は上書きしていません。メニューから新しい暮らしを始められます。');
+    blocked = true; warning('保存を読み込めませんでした。元の保存は上書きしていません。開始画面から保存原文を書き出し、保全できます。');
   }
   render(); if (!state) intro();
   document.getElementById('boot-status')?.remove();
