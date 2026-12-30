@@ -1,19 +1,19 @@
 {
   "project": "Post Singularity",
   "prototype": 5,
-  "concept_draft": "0.3",
-  "game_sha256": "8978ccb3fc52124aa7b62ca65c437578e428f7725e1f8ee7f82fae56b63aee5f",
-  "web_revision": "05.1",
-  "game_html_bytes": 244566,
-  "offline_game_sha256": "cfe87094c5d46dcdbc6df4cf9755193e4e4aca870651fb474ac804816f98d288",
+  "concept_draft": "0.4",
+  "game_sha256": "52c3f77de4d563ac18e162118f18a4d9e7b6b35c80c153eaad300e4570b03cb3",
+  "web_revision": "05.2",
+  "game_html_bytes": 259679,
+  "offline_game_sha256": "7650964fb2e259f4200eb08ec0ed808681d2ccdeb70d9ab20fdcc737bcf52b78",
   "scene_photos": {
     "scene-ordinary.jpg": "e2f92a0036f9c20ab7a2b9ec2c649081558db6534d4b8d27d78166023a487eb2",
     "scene-transition.jpg": "a11f38bc3ef80f40e38e10146a64bd9f8acda3f27187775b3483d3cc2ca22eb3",
     "scene-automated.jpg": "dc43d69c7c8a504af09d9fe0c94eff9324766b30d17197c7df29dd5e68126537",
     "scene-workshop.jpg": "b15bb63c2cf0357f53087864a720ff2cbcd9a30580a40d05f06f0ccaf405a690"
   },
-  "concept_source_sha256": "8e4f2c8c19ed7ba40622c3b7b155f203455f1313df373512b6bcfac04a29f31b",
-  "concept_english_sha256": "9b2335f6f89e43ae6d022543be6c93be96152cb8984bb9e17bffe7436175349c",
+  "concept_source_sha256": "cca02604eb4719af1f295bd632ccff20603efd7af4191f6b2a115e64f8073d1f",
+  "concept_english_sha256": "e9db090afd6320d892cdd4cb8e6b2a9102cf769e2a3dcf6fed93b6c2d0659b4d",
   "concept_languages": [
     "ja",
     "en"

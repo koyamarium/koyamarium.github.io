@@ -1,7 +1,7 @@
 # In a world where everyone's work is being automated
 ## A simulation of everyday life and choice through elections and recorded feelings
 
-Concept paper, draft 0.3 / Project: koyamarium / Working title: Post Singularity
+Concept paper, draft 0.4 / Project: koyamarium / Working title: Post Singularity
 
 This is an independent koyamarium work. It has no intention to steer support toward a particular political position, party, candidate, or policy. It does not score a particular vote or way of life as the correct answer.
 
@@ -30,6 +30,8 @@ In its simplest form, the endpoint is a world in which everyone's basic needs ar
 We will not prescribe whether a day that ends without any decisions feels liberating, boring, or like a loss. The project can also consider a society where people live through direct access to food, housing, healthcare, and other necessities rather than cash payments. What remains is a channel for expressing political intent. The subject of voting shifts from how income should be shared to what should be delegated to AI and what everyday choices should remain available to people. Institutions can open opportunities to cook, learn, or gather without turning technology back to an earlier stage.
 
 ### 2. Why a game?
+
+This project understands the seventh battle as a question that particularly requires each citizen to engage with it as a personal concern. Alongside the technical development and institutional design entrusted to experts and politics, each person must consider how they wish to live when work is no longer necessary, and what kind of society they wish to choose. The game is an entry point for beginning to consider that question through everyday experience.
 
 A game provides time in which the same person carries earlier choices forward and encounters their later consequences. Someone may feel “I preferred before” after losing a job, then learn a few days later that someone close to them is recovering from illness. They cannot choose one event and make the other cease to have happened. They can be helped by convenience while feeling nostalgic for what was lost.
 
@@ -65,7 +67,7 @@ A lifelong school is one such policy candidate: a place for learning and meeting
 
 #### The act of voting changes too
 
-As everyday life changes, the effort and form of political participation change as well. Prototype 05 includes a first implementation that tries the following sequence over a short schedule. The changes of method follow a fixed scenario; procedures for politically choosing the method itself remain future work. This sequence is not presented as inevitable in reality.
+As everyday life changes, the effort and form of political participation may change as well. Prototype 05 tried the sequence below on a fixed schedule. Revision 05.2 instead puts proposed changes of voting method to a separate resident vote. Without a vote, or on a tie, the current method continues; an adopted change applies the next morning. Future stages are not listed in the game interface: players consider the benefits and changes described in the proposal that has arrived. This sequence is not presented as inevitable in reality.
 
 | Stage | What residents do | The change they experience |
 |---|---|---|
@@ -148,7 +150,9 @@ The full story of moving from work with many small decisions to a world in which
 
 The browser version is published through koyamarium. An iPhone app using the same world's rules remains a goal; native app development, physical-device validation, App Store submission, and distribution have not been completed. Connection points for banners and video advertising are reserved, but the current version does not serve ads. Research responses will not be linked to advertising targeting.
 
-Web revision 05.1 separates images from HTML so that the controls can start first. A development playthrough of the public version covered job selection, the day-12 reflection and continuation into day 13, voting, making things, diary entries, saving, and loading a save. This does not mean that evaluation by human research participants or testing on Safari and a physical iPhone has been completed. Draft 0.3 provides the complete text in Japanese and English, keeping their content and update status aligned.
+Web revision 05.1 separates images from HTML so that the controls can start first. A development playthrough of the public version covered job selection, the day-12 reflection and continuation into day 13, voting, making things, diary entries, saving, and loading a save. This does not mean that evaluation by human research participants or testing on Safari and a physical iPhone has been completed. Complete Japanese and English texts have been available since draft 0.3.
+
+Revision 05.2 groups feelings, diary entries, and reflections behind a record screen that players open themselves. Response forms no longer appear repeatedly during ordinary life or immediately after events. The issue and each option's effects on daily life appear before a vote; job-replacement dates and lists of unreached features are hidden. Votes on the voting method use a minimal fictional model: four fixed supporters, four opponents, one abstaining neighbour, and the player's ballot. This is not a prediction of opinion distributions. Existing saves retain their voting method and records, without inventing past approval votes. Draft 0.4 reflects these changes in both languages.
 
 In the more distant future, AI agents might play under the same rules so that differences from humans can be examined. Research on agents' memory and interactions can inform this idea, but emotional language produced by an AI must not be equated with human subjective experience. The model, objectives, information provided, and execution conditions should be recorded, and the results treated as a separate kind of data from human self-reports. [Park et al., Generative Agents](https://arxiv.org/abs/2304.03442)
 

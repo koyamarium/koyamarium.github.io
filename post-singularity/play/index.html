@@ -51,12 +51,17 @@ body.has-window{background:#e7e8de;color:#34483c}
 
 #town-photo{transition:filter 1s ease}.window-life[data-phase="evening"] #town-photo{filter:sepia(.16) brightness(.88)}.window-life[data-phase="night"] #town-photo,.window-life[data-phase="vote"] #town-photo{filter:brightness(.57) saturate(.65)}
 @media(prefers-reduced-motion:reduce){#town-photo{transition:none}}
+
+/* 05.2: keep the live issue and present method visible, without future stages. */
+.vote-issue{padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid #d5ded6}.vote-issue h3{margin:6px 0 10px;font-size:20px;line-height:1.55}.vote-issue p{line-height:1.85}.intent-options .choice-button{display:flex;flex-direction:column;text-align:left;gap:5px}.intent-options .choice-button small{font-size:12px;font-weight:400;line-height:1.7}.method-notice{border-top:1px solid #d5ded6;margin-top:18px;padding-top:14px}.method-notice p{margin:6px 0;line-height:1.75}.participation-notes{margin-top:16px}.participation-notes summary,.test-start summary{cursor:pointer;font-size:12px;color:#61796d}.issue-option{border:1px solid #d5ded6;border-radius:12px;padding:12px 16px}.issue-option h3{margin:0 0 7px}.method-tradeoff h3{font-size:15px;margin-bottom:5px}.method-tradeoff p{line-height:1.8}.test-start{margin:12px 0}.quick-reaction{margin-top:16px}
+
+.day-guide{border:1px solid #a7c3b7;border-left:4px solid #477f73;border-radius:12px;padding:14px 18px;margin:0 0 16px;background:#f2f7f1;scroll-margin-top:12px}.day-guide b{font-size:12px;color:#3c7066}.day-guide p{font-size:13px;line-height:1.9;margin:7px 0}.guide-controls{display:flex;flex-wrap:wrap;gap:8px 22px}.tutorial-target{outline:2px solid #7ca99a;outline-offset:5px;border-radius:10px}.day-guide .text-button{font-size:12px;min-height:34px}
 </style>
 </head>
 <body>
   <header class="masthead">
     <a class="brand" href="#" aria-label="ポストシンギュラリティ ホーム"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><small>POST SINGULARITY</small><b>ポストシンギュラリティ</b></span></a>
-    <nav class="toolbar" aria-label="ゲームのメニュー"><span class="prototype">PROTOTYPE 05.1</span><button data-action="window-pause" class="quiet">中断</button><button data-action="ledger" class="quiet">家計簿</button><button data-action="monitor" class="quiet">変化と感想</button><button data-action="menu" class="icon-button" aria-label="保存と遊び方">•••</button></nav>
+    <nav class="toolbar" aria-label="ゲームのメニュー"><span class="prototype">PROTOTYPE 05.2</span><button data-action="window-pause" class="quiet">中断</button><button data-action="ledger" class="quiet">家計簿</button><button data-action="window-journal" class="quiet">暮らしの記録</button><button data-action="menu" class="icon-button" aria-label="保存と遊び方">•••</button></nav>
   </header>
   <div id="save-warning" class="save-warning" hidden role="status"></div>
   <div id="boot-status" class="boot-status" role="status">ゲームを読み込んでいます。画面が整うまでお待ちください。<noscript>このゲームにはJavaScriptが必要です。</noscript></div>
@@ -498,10 +503,40 @@ body.has-window{background:#e7e8de;color:#34483c}
   };
   const agenda=s=>s.day>=7?'life':'distribution';
   const ids=s=>s.day>=7?['hosted','hands','open']:['owners','all','need'];
-  const mode=s=>[...MODES].reverse().find(m=>s.day>=m.since);
+  const scheduled=day=>[...MODES].reverse().find(m=>day>=m.since);
+  function modeOn(s,day=s.day){
+    const g=s.agency?.governance;
+    if(!g||day<g.startedOn)return scheduled(day);
+    let id=g.baseline;
+    for(const d of g.decisions)if(d.adopted&&d.appliesOn<=day)id=d.to;
+    return MODES.find(m=>m.id===id);
+  }
+  const mode=s=>modeOn(s);
+  const REFORMS={
+    electronic:{title:'投票所での投票を、家の端末からの投票へ変える？',benefit:'投票のために出かける時間がなくなり、移動が難しい住民も家から参加できる。',cost:'投票所で顔を合わせる機会はなくなる。投じる前に、画面の説明を自分で確かめる。',yes:[2,5,8,9]},
+    continuous:{title:'その日の一票を、いつでも更新できる意向へ変える？',benefit:'朝や夕方にも支持を変更でき、最後の意向を夜の一票として数える。',cost:'一度選んだ意向は、変えない限り翌日も続く。毎日の投票操作という区切りがなくなる。',yes:[2,4,6,9]},
+    utterance:{title:'日常のつぶやきも、政治的な支持として扱う？',benefit:'ゲーム内で選んだ希望の台詞をAIが支持へ解釈する。明示的な選択と取り消しもできる。',cost:'何気ない言葉と正式な支持の境界が曖昧になる。解釈された内容を本人が確認する必要がある。',yes:[2,5,8,9]}
+  };
+  function proposal(s){
+    const g=s.agency?.governance;if(!g)return null;
+    const previous=g.decisions.at(-1);
+    if(previous&&(previous.day===s.day||previous.appliesOn>s.day||!previous.adopted&&s.day<previous.day+3))return null;
+    const next=MODES[MODES.findIndex(m=>m.id===mode(s).id)+1];
+    return next&&s.day+1>=next.since?{...REFORMS[next.id],from:mode(s).id,to:next.id}:null;
+  }
+  function decideMethod(s,ballot){
+    const p=proposal(s);expect(p&&['morning','evening','vote'].includes(s.phase)&&['adopt','keep',null].includes(ballot),'This voting-method proposal is not open');
+    // Eight fixed fictional neighbours split 4/4; Yui abstains. These are not inferred preferences.
+    const ballots=Array.from({length:9},(_,i)=>i+1).filter(i=>i!==7).map(person=>({person,choice:p.yes.includes(person)?'adopt':'keep'}));
+    if(ballot!==null)ballots.push({person:0,choice:ballot});
+    const counts={adopt:ballots.filter(b=>b.choice==='adopt').length,keep:ballots.filter(b=>b.choice==='keep').length};
+    s.agency.governance.decisions.push({day:s.day,appliesOn:s.day+1,from:p.from,to:p.to,player:ballot,ballots,counts,adopted:counts.adopt>counts.keep});
+  }
   const expect=(x,m)=>{if(!x)throw Error(m);};
   function hydrate(s,legacy=false){
+    const existed=Boolean(s.agency);
     if(!s.agency)s.agency={version:1,firstObservedDay:s.day,legacy,routines:[],events:[],intents:[],utterances:[],visits:[],current:null};
+    if(!s.agency.governance)s.agency.governance={version:1,startedOn:s.day,baseline:existed||legacy?scheduled(s.day).id:'station',legacy:existed||legacy,decisions:[]};
     return s.agency;
   }
   const routine=(s,id)=>s.agency?.routines.find(r=>r.day===s.day&&r.task===id);
@@ -541,6 +576,20 @@ body.has-window{background:#e7e8de;color:#34483c}
   }
   function check(s){
     const a=s.agency;if(!a)return;
+    const g=a.governance;
+    if(g){
+      expect(g.version===1&&Number.isInteger(g.startedOn)&&g.startedOn>=1&&g.startedOn<=s.day&&MODES.some(m=>m.id===g.baseline)&&typeof g.legacy==='boolean'&&Array.isArray(g.decisions),'Invalid voting-method history');
+      let from=g.baseline,last=0;
+      for(const d of g.decisions){
+        const rank=MODES.findIndex(m=>m.id===from);
+        expect(Number.isInteger(d.day)&&d.day>=g.startedOn&&d.day>last&&d.day<=s.day&&d.appliesOn===d.day+1&&d.from===from&&MODES[rank+1]?.id===d.to&&d.appliesOn>=MODES[rank+1].since&&['adopt','keep',null].includes(d.player)&&typeof d.adopted==='boolean','Invalid voting-method decision');
+        expect(Array.isArray(d.ballots)&&d.ballots.length===(d.player===null?8:9)&&d.ballots.every(b=>Number.isInteger(b.person)&&b.person>=0&&b.person<10&&['adopt','keep'].includes(b.choice))&&new Set(d.ballots.map(b=>b.person)).size===d.ballots.length,'Invalid voting-method ballots');
+        expect(d.ballots.filter(b=>b.person===0).length===(d.player===null?0:1)&&(!d.player||d.ballots.find(b=>b.person===0)?.choice===d.player),'Invalid voting-method player ballot');
+        for(const choice of ['adopt','keep'])expect(d.counts?.[choice]===d.ballots.filter(b=>b.choice===choice).length,'Invalid voting-method tally');
+        expect(d.adopted===(d.counts.adopt>d.counts.keep),'Invalid voting-method result');
+        if(d.adopted)from=d.to;last=d.day;
+      }
+    }
     expect(a.version===1&&Number.isInteger(a.firstObservedDay)&&a.firstObservedDay>=1&&a.firstObservedDay<=s.day,'Invalid agency history');
     for(const k of ['routines','events','intents','utterances','visits'])expect(Array.isArray(a[k]),'Invalid agency records');
     const seen=new Set();
@@ -550,15 +599,15 @@ body.has-window{background:#e7e8de;color:#34483c}
       expect(r.actor==='ai'&&r.choice==='automatic'&&r.day>=t.auto||r.actor==='player'&&Object.hasOwn(t.options,r.choice)&&r.day<t.auto||r.actor==='unanswered'&&r.choice==='unanswered'&&r.day<t.auto,'Invalid task source');
     }
     for(const e of a.events)expect(e.kind==='participation'&&MODES.some(m=>m.id===e.mode)&&e.id==='participation-'+e.mode&&Number.isInteger(e.day)&&e.day>=a.firstObservedDay&&e.day<=s.day&&e.context&&e.context.votingMode===e.mode,'Invalid participation event');
-    for(const [i,u]of a.utterances.entries())expect(u.id==='utterance-'+(i+1)&&UTTERANCES[u.key]&&u.text===UTTERANCES[u.key].text&&u.policy===UTTERANCES[u.key].policy&&Number.isInteger(u.day)&&u.day>=9&&u.day<=s.day&&['morning','evening','vote'].includes(u.phase),'Invalid in-world utterance');
+    for(const [i,u]of a.utterances.entries())expect(u.id==='utterance-'+(i+1)&&UTTERANCES[u.key]&&u.text===UTTERANCES[u.key].text&&u.policy===UTTERANCES[u.key].policy&&Number.isInteger(u.day)&&u.day>=9&&u.day<=s.day&&modeOn(s,u.day).id==='utterance'&&['morning','evening','vote'].includes(u.phase),'Invalid in-world utterance');
     for(const [i,r]of a.intents.entries()){
-      expect(r.id==='intent-'+(i+1)&&Number.isInteger(r.day)&&r.day>=6&&r.day<=s.day&&['morning','evening','vote'].includes(r.phase)&&r.agenda===agenda({day:r.day})&&(r.policy===null||ids({day:r.day}).includes(r.policy))&&['explicit','utterance'].includes(r.source),'Invalid intent revision');
+      expect(r.id==='intent-'+(i+1)&&Number.isInteger(r.day)&&r.day>=6&&r.day<=s.day&&modeOn(s,r.day).since>=6&&['morning','evening','vote'].includes(r.phase)&&r.agenda===agenda({day:r.day})&&(r.policy===null||ids({day:r.day}).includes(r.policy))&&['explicit','utterance'].includes(r.source),'Invalid intent revision');
       if(r.source==='utterance')expect(a.utterances.some(u=>u.id===r.utterance&&u.policy===r.policy&&u.day===r.day),'Invalid interpretation trace');
     }
     expect(a.current===null||JSON.stringify(a.current)===JSON.stringify(a.intents.at(-1))&&a.current.agenda===agenda(s),'Invalid current preference');
-    const visits=new Set();for(const v of a.visits){expect(Number.isInteger(v.day)&&v.day>=a.firstObservedDay&&v.day<=s.day&&mode({day:v.day}).id==='station'&&!visits.has(v.day)&&JSON.stringify(v.met)==='["ren"]','Invalid polling visit');visits.add(v.day);}
+    const visits=new Set();for(const v of a.visits){expect(Number.isInteger(v.day)&&v.day>=a.firstObservedDay&&v.day<=s.day&&modeOn(s,v.day).id==='station'&&!visits.has(v.day)&&JSON.stringify(v.met)==='["ren"]','Invalid polling visit');visits.add(v.day);}
   }
-  const api={MODES,TASKS,UTTERANCES,mode,hydrate,sync,check,routine,pending,current,choose,finishDay,visit,intent,say};
+  const api={MODES,TASKS,UTTERANCES,REFORMS,mode,modeOn,proposal,decideMethod,hydrate,sync,check,routine,pending,current,choose,finishDay,visit,intent,say};
   root.GyuAgency=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
 </script>
@@ -983,6 +1032,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   function feel(state,target,value,note='',source='player'){check(state);const s=copy(state);J.hydrate(s);J.feel(s,target,value,note,source);check(s);return s;}
   function routine(state,task,choice){check(state);const s=copy(state);A.choose(s,task,choice);check(s);return s;}
   function politicalIntent(state,policy){check(state);const s=copy(state);A.intent(s,policy);check(s);return s;}
+  function decideVotingMethod(state,ballot){check(state);const s=copy(state);A.decideMethod(s,ballot);check(s);return s;}
   function say(state,line){check(state);const s=copy(state);A.say(s,line);check(s);return s;}
   function visitPoll(state){
     check(state);const s=copy(state),visited=s.agency.visits.some(v=>v.day===s.day);A.visit(s);
@@ -1008,7 +1058,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     if (s?.life && Number.isInteger(s.day)) { J.hydrate(s, true); J.sync(s); A.hydrate(s,true); A.sync(s); }
     check(s); return s;
   }
-  const api = { VERSION, TOTAL, PRICE, WAGE, JOBS, POLICIES, PEOPLE, ACCOUNTS, ACTIVITIES, L, J, A, routine, politicalIntent, say, visitPoll, civicVote, collectIntent, automaticDay, feel, livedChoice, options, agenda, initial, after, restore, check, act, settle, vote, diary, next, respond, reflect, chooseRole, planner, acceptPlan, invitation, delegatedDay, saveCraftDraft, markChapter, automated, employed, forecast, recipients, sum };
+  const api = { VERSION, TOTAL, PRICE, WAGE, JOBS, POLICIES, PEOPLE, ACCOUNTS, ACTIVITIES, L, J, A, routine, politicalIntent, decideVotingMethod, say, visitPoll, civicVote, collectIntent, automaticDay, feel, livedChoice, options, agenda, initial, after, restore, check, act, settle, vote, diary, next, respond, reflect, chooseRole, planner, acceptPlan, invitation, delegatedDay, saveCraftDraft, markChapter, automated, employed, forecast, recipients, sum };
   root.Gyu = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -1045,7 +1095,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       }
       html += '<div class="action-stack">';
       if (working) html += button('act', 'work', `${job.place}へ出勤する`, '作業報酬は最大3枚。生活の保障とは別の収入です。', '↗', true);
-      html += button('project', '', s.life.project.progress === 3 ? 'できたものを、どう味わう？' : '小さなパンの会を用意する', s.life.project.progress === 3 ? '人を誘う、自分だけで、仮想の観客へ。' : `準備 ${s.life.project.progress}/3。自分で・AIと一緒に・AIに任せる。`, '⌁', !working);
+      html += button('project', '', s.life.project.progress === 3 ? 'できたものを、どう味わう？' : '小さなパンの会を用意する', s.life.project.progress === 3 ? '人を誘う、自分だけで、仮想の観客へ。' : `準備 ${s.life.project.progress}/3。いま使える方法から選ぶ。`, '⌁', !working);
       html += button('act', 'meet', 'レンと話す', s.life.meetings.ren ? '以前の会話の続きを聞く。翌日の誘いにつながる。' : '暮らしについて話す。その時間をどう感じるかは自分で。', '◌');
       html += button('virtual-menu', '', '仮想の島で、役を体験する', 'AIが用意した世界だと知って入る。いつでも帰れる。', '▱');
       html += button('act', 'rest', '予定を入れず、海辺で過ごす', '役割や目標を決めなくても、食事や権利は減らない。', '≈');
@@ -1067,7 +1117,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     function project() {
       const s = getState();
       if (s.life.project.progress === 3) return share();
-      showDialog('THE PROCESS IS ALSO A CHOICE', `<h2>AIの方が速くても、<br>どの過程を選ぶ？</h2><p>パンの会の準備を、日をまたいで進めます。完成の速さと、生きがいの価値を同じ点数にはしません。</p>${projectPreview(s)}<div class="action-stack">${button('prepare', 'manual', '自分で、続きを試す', '準備を1段階進める。途中の試みが記録に残る。', '⌁', true)}${button('prepare', 'assisted', 'AIと一緒に試す', s.day >= 5 ? '準備を2段階進める。どの助けを借りたかが残る。' : '5日目から使える。', '◐', false, s.day < 5)}${button('prepare', 'delegate', 'AIに仕上げてもらう', s.day >= 7 ? '今日中に完成。手間はかからない。その後の味わい方を選べる。' : '7日目から、すべて任せられる。', '◇', false, s.day < 7)}</div><p class="fineprint">どの方法でも生活の保障や分配の資格は同じ。準備段階は進行の表示で、生きがいの点数ではありません。</p>`, 'project');
+      showDialog('THE PROCESS IS ALSO A CHOICE', `<h2>AIの方が速くても、<br>どの過程を選ぶ？</h2><p>パンの会の準備を、日をまたいで進めます。完成の速さと、生きがいの価値を同じ点数にはしません。</p>${projectPreview(s)}<div class="action-stack">${button('prepare', 'manual', '自分で、続きを試す', '準備を1段階進める。途中の試みが記録に残る。', '⌁', true)}${s.day>=5?button('prepare','assisted','AIと一緒に試す','準備を2段階進める。どの助けを借りたかが残る。','◐'):''}${s.day>=7?button('prepare','delegate','AIに仕上げてもらう','今日中に完成。手間はかからない。その後の味わい方を選べる。','◇'):''}</div><p class="fineprint">どの方法でも生活の保障や分配の資格は同じ。準備段階は進行の表示で、生きがいの点数ではありません。</p>`, 'project');
     }
     function share() {
       const s = getState(), asked = s.life.continuity?.contacts.ren.some(m => m.kind === 'bread');
@@ -1125,7 +1175,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     function intro(reset = false) {
       const s = getState();
       let oldSave = false; try { oldSave = Boolean(localStorage.getItem('post-singularity-prototype-v1')); } catch {}
-      showDialog('LIVING THROUGH AUTOMATION · PROTOTYPE 05.1', `
+      showDialog('LIVING THROUGH AUTOMATION · PROTOTYPE 05.2', `
         <span class="intro-tag">10人の町 / 変わる仕事と暮らし / そのときの自分</span>
         <h2>全人類がギュられていく世界で。</h2>
         <p class="lead">あなたは何を考え、どう行動し、世界を変えていくのか。
@@ -1133,8 +1183,8 @@ body.has-window{background:#e7e8de;color:#34483c}
         食事・住まい・ケアの保障は、この試作の前提です。</p>
         ${reset && s ? '<div class="note-box warm">新しく始めると、この版の現在の進行を置き換えます。必要な記録は先に書き出せます。</div>' : ''}
         <h3>移り変わりを、仕事選びから体験する</h3>
-        <div class="intro-jobs">${Object.entries(G.JOBS).map(([id, j], i) => `<button class="intro-job" data-action="start" data-value="${id}"><span class="job-glyph" aria-hidden="true">${['↗', '▤', '⌁'][i]}</span><b>${j.name}</b><small>${j.day}日目にギュられる</small></button>`).join('')}</div>
-        <button class="text-button" data-action="start-after">その後も試す：仕事のない7日目から →</button>
+        <div class="intro-jobs">${Object.entries(G.JOBS).map(([id, j], i) => `<button class="intro-job" data-action="start" data-value="${id}"><span class="job-glyph" aria-hidden="true">${['↗', '▤', '⌁'][i]}</span><b>${j.name}</b><small>${esc(j.verb)}</small></button>`).join('')}</div>
+        <details class="test-start"><summary>試遊用の別の開始地点</summary><button class="text-button" data-action="start-after">仕事のない暮らしから試す →</button></details>
         <p class="independent-note">koyamariumによる独立作品です。特定の政治的立場、政党、候補者、政策への支持に誘導する意図はありません。誘導と感じられる点は、設計・実装の未熟さや偏りの可能性として、改良の候補にします。</p>
         <div class="note-box"><b>生きがいの正解は、用意されていません。</b><br>
         準備を全部AIに任せる日も、何もしない日も選べます。役割は自分の言葉で選び、いつでも降りられます。</div>
@@ -1167,13 +1217,13 @@ body.has-window{background:#e7e8de;color:#34483c}
     function about() {
       showDialog('THE SEVENTH QUESTION', `<h2>生活が満たされた、その先を。</h2>
         <p class="independent-note">koyamariumによる独立作品です。特定の政治的立場、政党、候補者、政策への支持に誘導する意図はありません。投票先を正解として採点しません。誘導と感じられる点は、設計・実装の未熟さや偏りの可能性として受け止め、選択肢・説明・NPC・結果の描き方を改良する候補にします。</p>
-        <h3>少しずつ、自分で決める日課がなくなる</h3><p>朝食は2日目、衣類は4日目、一日の段取りは7日目から自動化されます。仕事もなくなった先では、何も決めずに一日を過ごせます。個人的な制作物や予定は保持し、自分から開いて続ける余地も残す、最初の小さな実装です。</p>
-        <h3>投票の形も変わる</h3><p>1〜2日目は投票所、3〜5日目は電子投票、6日目から常時の意思更新、9日目からゲーム内のつぶやきの解釈を試せます。今回は時代の変化を短期間で試す仮のシナリオで、方式自体を選ぶ制度は未実装です。常時更新でも集計は一日の終わり、制度への反映は翌朝です。意向は変更・取り消しができ、同じ人の更新を複数票にはしません。つぶやきは決められた台詞を選ぶ方式で、マイクや録音はありません。研究用の感情の回答は票になりません。</p>
+        <h3>日々の変化を体験する</h3><p>その朝に起きた変化と、いま選べる過ごし方を見ながら暮らします。自動化の予定日や、後から使える機能の一覧は生活画面に出しません。</p>
+        <h3>投票方法も、住民が決める</h3><p>方式の変更は、そのときに届く提案を読んで採否を住民投票します。採用なら翌朝に変更し、未採決や同票なら現在の方式を続けます。旧版のセーブは、そこで使っていた方式を引き継ぎます。通常の分配・広場の議題とは別の採決です。台詞を解釈する方式にも実際の録音はありません。</p>
         <p>この版は、AIが安全に生産や生活基盤を担うことを世界の前提に置いています。
         食事・住まい・ケアは全員に保障。220枚の会計は、追加のパンやサービスの小さな経済です。
         生活保障の費用や産業網を解いたモデルではありません。</p>
         <h3>あなたが選び、翌日に残ること</h3>
-        <p>パンの会の準備は、自分で1段階、5日目以降はAIと2段階、7日目以降はAIに全て任せて完成できます。
+        <p>パンの会の準備は、そのときに利用できる方法から選べます。自分で手を動かした過程や、誰かと会う約束が次の日へ残ります。
         仕上がりの速さを、その人の価値へ換算しません。完成後は自分だけで味わう、トムを誘う、AIの仮想の観客へ見せる等を選べます。</p>
         <p>会話から次の日の誘いが生まれ、受ける・断るを選べます。相手の予定と合わなければ日を合わせます。
         作業台で描いた模様と名前は、次の日の机と一緒に味わう食卓に残ります。
@@ -1411,7 +1461,7 @@ body.has-window{background:#e7e8de;color:#34483c}
  const PHOTOS={ordinary:'assets/scene-ordinary.jpg?v=e2f92a0036',transition:'assets/scene-transition.jpg?v=a11f38bc3e',automated:'assets/scene-automated.jpg?v=dc43d69c7c',workshop:'assets/scene-workshop.jpg?v=b15bb63c2c'};
  function create(H){
   const {G,esc,getState,commit,showDialog,closeDialog,portrait,projectMenu,artCard,download}=H,J=G.J;
-  let openedEvent=null,sceneKey='',noteDrafts={};
+  let openedEvent=null,sceneKey='',noteDrafts={},feelingTarget=null;
   const $=id=>document.getElementById(id);
   const reportSource=window.GyuPlaytest?'test':'player';
   function latest(s,id){return [...s.journey.feelings].reverse().find(r=>r.target===id);}
@@ -1421,7 +1471,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   }
   function init(){
    const el=document.createElement('section');el.id='window-life';el.className='window-life';el.setAttribute('aria-label','自宅の窓から見る、変わっていく町');
-   el.innerHTML='<img id="town-photo" decoding="async" alt="同じ自宅の窓から見える町"><div class="window-shade"></div><div class="window-caption"><span id="window-era"></span><h2 id="window-news"></h2></div><div id="window-message"></div><div class="window-objects"><button data-action="window-desk">机を見る</button><button data-action="window-people">住民に会う</button><button data-action="window-journal">暮らしと気持ち</button></div><div id="window-piece"></div>';
+   el.innerHTML='<img id="town-photo" decoding="async" alt="同じ自宅の窓から見える町"><div class="window-shade"></div><div class="window-caption"><span id="window-era"></span><h2 id="window-news"></h2></div><div id="window-message"></div><div class="window-objects"><button data-action="window-desk">机を見る</button><button data-action="window-people">住民に会う</button><button data-action="window-journal">暮らしの記録</button></div><div id="window-piece"></div>';
    document.querySelector('.day-header').after(el);document.body.classList.add('has-window');
   }
   function render(s){
@@ -1435,10 +1485,8 @@ body.has-window{background:#e7e8de;color:#34483c}
    $('window-message').innerHTML=notice?`<button class="window-letter" data-action="window-event" data-value="${esc(notice.id)}"><small>${notice.day}日目の便り</small><b>${esc(notice.title)}</b><span>開く →</span></button>`:'';
    const p=s.life.project.progress||s.life.continuity?.craftDraft?{...s.life.project,...(s.life.continuity?.craftDraft||{})}:s.life.projects.at(-1);
    $('window-piece').innerHTML=p?`<button class="window-keepsake" data-action="inspect-artifact" data-value="${p.id||'current'}">${artCard(p,'家の机に残っているもの')}</button>`:'';
-   const t=s.phase==='evening'?J.activityTarget(s):s.phase==='night'?J.voteTarget(s):null;
    const vacancies=Object.keys(G.JOBS).filter(id=>id!==s.people[0].job&&!G.automated(id,s.day)).length;
    $('scene').insertAdjacentHTML('afterbegin',`<div class="world-actions"><span>変化に、どう働きかける？</span><div><button class="choice-button" data-action="jobs" ${s.phase!=='morning'?'disabled':''}>転職先を探す <small>人の求人 ${vacancies}</small></button><button class="choice-button" data-action="${s.phase==='evening'?'evening-fast':s.phase==='night'?'ballots':'window-election'}" data-value="vote">${s.phase==='night'?'今日の集計結果を見る':G.A.mode(s).since>=6?'今の意向・今日の集計':'今日の投票'}</button></div></div>`);
-   if(t)$('scene').insertAdjacentHTML('beforeend',reaction(s,t.id));
   }
   function outcome(s,e,d){
    if(e.kind==='ordinary')return d.choice==='write'?'ハナへ便りを書いてから出勤した。':'いつもの職場で働いた。';
@@ -1456,14 +1504,14 @@ body.has-window{background:#e7e8de;color:#34483c}
     const busy=e.kind==='delivery'&&c.id==='together'&&G.L.C.routine(s,'ren').busy&&!G.L.C.routine(s,'ren').promise;
     return `<button class="choice-button" data-action="lived-choice" data-event="${esc(id)}" data-value="${c.id}" ${busy?'disabled':''}>${esc(c.label)}${busy?'（今日は別の先約がある）':''}</button>`;
    }).join('');
-   showDialog(`${e.day}日目の出来事 · いまは${s.day}日目`,`<h2>${esc(text.title)}</h2><p class="lived-story">${esc(text.body)}</p>${d?`<div class="note-box">${esc(outcome(s,e,d))}</div>`:choices}${reaction(s,id)}<button class="full-button" data-action="close">${s.phase==='morning'?'この朝の暮らしへ':'今日の続きへ'} →</button>`,'lived-event');
+   showDialog(`${e.day}日目の出来事 · いまは${s.day}日目`,`<h2>${esc(text.title)}</h2><p class="lived-story">${esc(text.body)}</p>${d?`<div class="note-box">${esc(outcome(s,e,d))}</div>`:choices}<button class="full-button" data-action="close">${s.phase==='morning'?'この朝の暮らしへ':'今日の続きへ'} →</button>`,'lived-event');
   }
   function people(){const s=getState();if(!s)return;showDialog('同じ町で、暮らしている。',`<h2>なくなった仕事の、その人も。</h2><div class="neighbors">${s.people.map((p,i)=>`<button class="neighbor" data-action="person" data-value="${i}">${portrait(i)}<b>${p.name}</b><small>${p.owner?'設備の所有者':G.employed(s,i)?G.JOBS[p.job].name:'人の仕事は自動化済み'}</small></button>`).join('')}</div>`,'people');}
   function journal(){
    const s=getState();if(!s)return;
-   const rows=[...s.journey.events,...(s.agency?.events||[])].sort((a,b)=>a.day-b.day).map(e=>{const d=s.journey.decisions.find(d=>d.event===e.id),reports=s.journey.feelings.filter(r=>r.target===e.id);return `<article class="journal-item"><span>${e.day}日目の変化${Number.isInteger(e.noticedOn)&&e.noticedOn!==e.day?` · ${e.noticedOn}日目からの記録`:''}</span><strong>${esc(e.title)}</strong>${d?`<p>${esc(outcome(s,e,d))}</p>`:''}${reports.map(r=>`<p>${r.context.day}日目：${J.FEELINGS[r.feeling]}${r.note?' · '+esc(r.note):''}</p>`).join('')}<button class="text-button" data-action="window-event" data-value="${esc(e.id)}">この出来事を読む →</button></article>`;}).join('');
+   const rows=[...s.journey.events,...(s.agency?.events||[])].sort((a,b)=>a.day-b.day).map(e=>{const d=s.journey.decisions.find(d=>d.event===e.id),reports=s.journey.feelings.filter(r=>r.target===e.id);return `<article class="journal-item"><span>${e.day}日目の変化${Number.isInteger(e.noticedOn)&&e.noticedOn!==e.day?` · ${e.noticedOn}日目からの記録`:''}</span><strong>${esc(e.title)}</strong>${d?`<p>${esc(outcome(s,e,d))}</p>`:''}${reports.map(r=>`<p>${r.context.day}日目：${J.FEELINGS[r.feeling]}${r.note?' · '+esc(r.note):''}</p>`).join('')}<button class="text-button" data-action="window-event" data-value="${esc(e.id)}">この出来事を読む →</button><button class="text-button" data-action="window-feeling" data-value="${esc(e.id)}">気持ちを残す（任意）</button></article>`;}).join('');
    const reports=s.journey.feelings.filter(r=>![...s.journey.events,...(s.agency?.events||[])].some(e=>e.id===r.target));
-   showDialog('暮らしと、そのときの気持ち',`<h2>前に戻れなくても、<br>前に感じたことは残っている。</h2><p>気持ちは任意の自己申告です。幸福や支持の点数には換算していません。</p><div class="monitor-actions"><button class="full-button" data-action="export-journey">暮らし・日記・感想をJSONで保存</button><button class="full-button secondary-button" data-action="export-journey-csv">気持ちをCSVで保存</button><button class="text-button" data-action="memories">制作物と人との続きを見る →</button></div>${s.day===12&&s.phase==='night'&&s.chapterSeen?'<button class="full-button" data-action="continue">その先の朝へ →</button>':''}${rows}${reports.map(r=>`<article class="journal-item"><span>${r.context.day}日目 · ${r.context.phase}</span><strong>${esc(r.title)}</strong><p>${J.FEELINGS[r.feeling]}${r.note?' · '+esc(r.note):''}</p></article>`).join('')}`,'journey-journal',true);
+   showDialog('暮らしと、そのときの気持ち',`<h2>暮らしの記録。</h2><p>書きたいときだけ、この画面から残せます。何も回答せずに暮らしを続けられます。記録した気持ちは町やAI、投票を変えません。</p><div class="action-stack"><button class="full-button secondary-button" data-action="window-feeling">今の気持ちを残す（任意）</button>${s.phase==='night'?'<button class="text-button" data-action="write-diary">主人公の日記を書く（任意）</button><button class="text-button" data-action="personal-reflection">今日の時間を振り返る（任意）</button>':''}</div><div class="monitor-actions"><button class="full-button" data-action="export-journey">暮らし・日記・感想をJSONで保存</button><button class="full-button secondary-button" data-action="export-journey-csv">気持ちをCSVで保存</button><button class="text-button" data-action="memories">制作物と人との続きを見る →</button></div>${s.day===12&&s.phase==='night'&&s.chapterSeen?'<button class="full-button" data-action="continue">その先の朝へ →</button>':''}${rows}${reports.map(r=>`<article class="journal-item"><span>${r.context.day}日目 · ${r.context.phase}</span><strong>${esc(r.title)}</strong><p>${J.FEELINGS[r.feeling]}${r.note?' · '+esc(r.note):''}</p></article>`).join('')}`,'journey-journal',true);
   }
   function exportData(csv=false){
    const s=getState();if(!s)return;
@@ -1486,7 +1534,12 @@ body.has-window{background:#e7e8de;color:#34483c}
    if(include&&s)data.save=s;
    download('post-singularity-issue.json',JSON.stringify(data,null,2));
   }
-  function refresh(){if($('modal').open&&$('modal').dataset.kind==='lived-event'){const y=$('modal').scrollTop;openEvent(openedEvent);$('modal').scrollTop=y;}}
+  function feeling(id){
+   const s=getState(),t=id?J.target(s,id):J.voteTarget(s)||J.activityTarget(s)||s.journey.events.at(-1);
+   if(!t)return;feelingTarget=t.id;
+   showDialog('自分で開いたときだけ残す記録',`<h2>${esc(t.title)}</h2>${reaction(s,t.id)}<button class="full-button" data-action="close">記録を閉じて、暮らしへ戻る</button>`,'feeling');
+  }
+  function refresh(){if($('modal').open&&$('modal').dataset.kind==='feeling'){const y=$('modal').scrollTop;feeling(feelingTarget);$('modal').scrollTop=y;}}
   function handle(a,v,b){
    const s=getState();
    if(a==='window-election'){
@@ -1500,6 +1553,7 @@ body.has-window{background:#e7e8de;color:#34483c}
    else if(a==='window-people')people();
    else if(a==='window-event')openEvent(v);
    else if(a==='window-journal')journal();
+   else if(a==='window-feeling')feeling(v);
    else if(a==='lived-choice'){commit(G.livedChoice(s,b.dataset.event,v),false);openEvent(b.dataset.event);}
    else if(a==='quick-feel'){const id=b.dataset.target;commit(G.feel(s,id,v,noteDrafts[id]??latest(s,id)?.note??'',reportSource),false);refresh();}
    else if(a==='save-mood-note'){const id=b.dataset.target,r=latest(s,id);if(r){commit(G.feel(s,id,r.feeling,noteDrafts[id]??r.note,reportSource),false);refresh();}}
@@ -1519,28 +1573,49 @@ body.has-window{background:#e7e8de;color:#34483c}
     const preference=s=>{const p=A.current(s);return p?.policy?G.options(s)[p.policy].name:p?'意向を取り消した（棄権）':'まだ表明していない（棄権）';};
     function routines(s){
       const manual=A.TASKS.filter(t=>s.day<t.auto).length;
-      return `<section class="routine-panel" aria-label="少しずつ自動化される朝の日課"><div class="agency-heading"><b>朝の日課</b><span>自分で選ぶ日課 ${manual}/3</span></div>${A.TASKS.map(t=>{const r=A.routine(s,t.id);return `<article class="routine-row" data-task="${t.id}"><b>${esc(t.name)}</b>${r?`<p>${r.actor==='ai'?'<span class="auto-mark">自動</span>':'<span>自分で選んだ</span>'} ${esc(r.text)}</p>`:`<div class="routine-options">${Object.entries(t.options).map(([id,text])=>button('agency-routine',id,text,`data-task="${t.id}"`)).join('')}</div>`}</article>`;}).join('')}<p class="fineprint">自動化は技術と暮らしの変化です。感想を回答しても、前の日課には戻りません。</p></section>`;
+      return `<section class="routine-panel" aria-label="今日の朝の支度"><div class="agency-heading"><b>朝の日課</b><span>今日、自分で選ぶこと ${manual}件</span></div>${A.TASKS.map(t=>{const r=A.routine(s,t.id);return `<article class="routine-row" data-task="${t.id}"><b>${esc(t.name)}</b>${r?`<p>${r.actor==='ai'?'<span class="auto-mark">自動</span>':'<span>自分で選んだ</span>'} ${esc(r.text)}</p>`:`<div class="routine-options">${Object.entries(t.options).map(([id,text])=>button('agency-routine',id,text,`data-task="${t.id}"`)).join('')}</div>`}</article>`;}).join('')}</section>`;
+    }
+    function issue(s){
+      const life=G.agenda(s)==='life',current=G.options(s)[life?s.life.space:s.policy];
+      return `<div class="vote-issue"><span class="eyebrow">今日、町で決めること</span><h3>${life?'明日の広場を、どう使う？':'売上に残ったお金を、誰に分ける？'}</h3><p>${life?'元の工房にある共有の場所。その時間をAIの催しに使うか、自分たちで作る場にするか、予定を設けずにおくかを決めます。':'町のパンやお茶の売上から、作業の報酬を払った後に余剰が出たときの分け方です。設備を持つ人、全員、仕事についていない人のどこへ配るかを選びます。'}</p><p class="current-intent">いまのルール：<b>${esc(current.name)}</b></p><p class="fineprint">どの案でも食事・住まい・ケアの保障は同じ。投票結果は翌朝から適用されます。</p></div>`;
+    }
+    function optionDetail(s,id){
+      const life=G.agenda(s)==='life';
+      if(life)return {hosted:'準備はAIが引き受ける。参加は任意で、準備の役を受け持つ機会はない。',hands:'道具と共同の作業台を開く。自分たちで準備し、手を動かせる。来る・離れるのも自由。',open:'町の共通の催しは設けない。個人で誘う、別の場所へ行く、何もしない時間を持てる。'}[id];
+      return {owners:'設備を持つルカとミナの2人に分配する。他の住民は、この余剰からの分配を受け取らない。',all:'働いているかどうかにかかわらず、10人全員に同じ額を分ける。',need:'仕事が自動化された住民と、職業についていないルカ・ミナに分配する。働いている人は、この分配の対象外。'}[id];
     }
     function explicit(s){
       const locked=s.phase==='night',pref=A.current(s)?.policy;
-      return `<div class="intent-options">${Object.entries(G.options(s)).map(([id,p])=>`<button type="button" class="choice-button${pref===id?' selected':''}" data-action="agency-intent" data-value="${id}" aria-pressed="${pref===id}" ${locked?'disabled':''}>${esc(p.name)}</button>`).join('')}</div>`;
+      return `<div class="intent-options">${Object.entries(G.options(s)).map(([id,p])=>`<button type="button" class="choice-button${pref===id?' selected':''}" data-action="agency-intent" data-value="${id}" aria-pressed="${pref===id}" ${locked?'disabled':''}><b>${esc(p.name)}</b><small>${esc(optionDetail(s,id))}</small></button>`).join('')}</div>`;
+    }
+    function methodNotice(s){
+      const d=s.agency.governance.decisions.at(-1),p=A.proposal(s);
+      if(d?.adopted&&d.appliesOn>s.day)return `<aside class="method-notice"><b>投票方法の採決が終わりました</b><p>採用 ${d.counts.adopt}票・現状維持 ${d.counts.keep}票。明日から「${A.MODES.find(m=>m.id===d.to).short}」を使います。</p><button class="text-button" data-action="agency-method">採決の内容を見る</button></aside>`;
+      return p?`<aside class="method-notice"><span>町から、投票方法への提案</span><p>${esc(p.title)}</p><button class="text-button" data-action="agency-method">利点と変わることを読んで、採否を投票する →</button></aside>`:'';
     }
     function participation(s){
-      const m=A.mode(s),event=s.agency.events.find(e=>e.mode===m.id),locked=s.phase==='night';
-      let html=`<div class="agency-heading"><span>政治に意思を届ける</span><b>${m.short}</b></div><ol class="participation-steps" aria-label="政治参加の変化">${A.MODES.map(x=>`<li${m.id===x.id?' aria-current="step"':''}>${x.short}</li>`).join('')}</ol>`;
-      if(m.since<6)html+=`<p>${esc(m.text)}</p><button class="text-button" data-action="window-election">${m.id==='station'?'今日の投票所について':'今日の電子投票について'} →</button>`;
+      const m=A.mode(s),locked=s.phase==='night';
+      let html=issue(s)+`<div class="agency-heading"><span>いまの投票方法</span><b>${m.short}</b></div>`;
+      if(m.since<6)html+=`<p>${esc(m.text)}</p><button class="text-button" data-action="window-election">候補と暮らしへの影響を見る →</button>`;
       else{
         html+=`<p class="current-intent" role="status">今の意向：<b>${esc(preference(s))}</b></p>`;
         if(m.id==='utterance'){
           html+='<p>窓辺で、ふと言葉にする。</p><div class="utterance-options" aria-label="ゲーム内のつぶやき">'+Object.entries(A.UTTERANCES).map(([id,u])=>button('agency-say',id,'「'+u.text+'」',locked?'disabled':'')).join('')+'</div>';
           const u=s.agency.utterances.at(-1),stillActive=u&&A.current(s)?.utterance===u.id&&A.current(s)?.policy===u.policy;
           if(u&&u.day===s.day)html+=`<div class="interpretation-trace" role="status"><b>AIの解釈</b><p>「${esc(u.text)}」</p><p>${u.policy?`${esc(G.L.CIVIC[u.policy].name)}への支持として扱われた。${!stillActive?'解釈後に意向が更新・取り消しされた。現在の意向は上の欄に表示している。':locked?'今日の集計は終了している。':'夜の集計に入る。'}`:'政治的な希望とは解釈されなかった。今の意向は変わっていない。'}</p></div>`;
-          html+=`<details><summary>明示して支持を選ぶ</summary>${explicit(s)}</details>`;
+          html+=`<details><summary>候補と影響を読み、明示して支持を選ぶ</summary>${explicit(s)}</details>`;
         }else html+=explicit(s);
-        html+=`<button class="text-button" data-action="agency-withdraw" ${locked?'disabled':''}>意向を取り消す・棄権する</button><p class="fineprint">${locked?'今日は集計済み。明日の朝から、また意向を変えられます。':'意向は変更・取り消しができます。変更しなければ翌日も継続し、議題が変わった日は未表明に戻ります。'} この試作では夜に一人一票で集計し、翌朝の制度へ反映します。</p>`;
+        html+=`<button class="text-button" data-action="agency-withdraw" ${locked?'disabled':''}>意向を取り消す・棄権する</button><p class="fineprint">${locked?'今日は集計済み。明日の朝から、また意向を変えられます。':'意向は変更・取り消しができます。変更しなければ翌日も継続し、議題が変わった日は未表明に戻ります。'} 夜に一人一票で集計し、翌朝のルールへ反映します。</p>`;
       }
-      html+=`<p class="political-channel-note">ゲーム内の政治的な意思表明です。研究用の気持ちの回答は集計に含めません。録音やマイク入力はありません。</p><div class="life-links">${event?`<button class="text-button" data-action="window-event" data-value="${event.id}">この変化への気持ちを残す（任意）</button>`:''}<button class="text-button" data-action="agency-history">日課と意思の履歴を見る →</button></div>`;
+      html+=methodNotice(s)+`<details class="participation-notes"><summary>決め方と、これまでの記録</summary><p>通常の議題は5人以上の投票で最多票を採用し、同票なら今のルールを続けます。5人未満なら運営AIの暫定決定になります。投票方法の変更は別の住民投票で決め、未採決や同票なら変更しません。</p><p>気持ちの記録は票に含めません。録音・マイク入力はありません。</p><button class="text-button" data-action="agency-history">日課と意思の履歴を見る →</button></details>`;
       return html;
+    }
+    function reform(){
+      const s=getState(),p=A.proposal(s),g=s.agency.governance,last=g.decisions.at(-1);
+      if(!p){
+        showDialog('投票方法の採決',last?`<h2>${last.adopted?'方式の変更を採用した。':'いまの方式を続ける。'}</h2><p>採用 ${last.counts.adopt}票・現状維持 ${last.counts.keep}票。${last.adopted?`${last.appliesOn}日目から「${A.MODES.find(m=>m.id===last.to).short}」。`:'同票の場合も現状を維持します。'}</p><button class="full-button" data-action="close">暮らしへ戻る</button>`:'<p>いま、採決中の提案はありません。</p>','method-result');return;
+      }
+      showDialog('投票方法を変えるか、住民で決める',`<h2>${esc(p.title)}</h2><p>いまは「${A.mode(s).short}」。今日の分配や広場の議題とは別に、今後の意思の届け方を決めます。</p><div class="method-tradeoff"><h3>できるようになること</h3><p>${esc(p.benefit)}</p><h3>変わること・確かめたいこと</h3><p>${esc(p.cost)}</p></div><p>採用なら翌朝から変更。現状維持・同票・未採決なら、いまの方式が続きます。AIが代わりに方式を変更することはありません。</p><div class="action-stack"><button class="full-button" data-action="agency-method-vote" data-value="adopt" ${s.phase==='night'?'disabled':''}>採用する案に、一票を入れる</button><button class="full-button secondary-button" data-action="agency-method-vote" data-value="keep" ${s.phase==='night'?'disabled':''}>今の方式を続ける案に、一票を入れる</button><button class="text-button" data-action="agency-method-vote" data-value="abstain" ${s.phase==='night'?'disabled':''}>この採決は棄権する</button><button class="text-button" data-action="close">今は採決せず、暮らしへ戻る</button></div><details><summary>ほかの住民と、この試作の集計</summary><p>簡単な固定の立場です。利便性などから採用を望む4人、現在の手続きや交流を残したい4人が一票ずつ投じ、ユイは棄権します。あなたも一人一票です。現実の住民の意見分布を予測するものではありません。</p></details>`,'method-proposal');
     }
     function render(s){
       let el=document.getElementById('participation-panel');
@@ -1549,20 +1624,19 @@ body.has-window{background:#e7e8de;color:#34483c}
     }
     function voting(s,normal){
       const m=A.mode(s);
-      if(m.id==='station'&&!s.agency.visits.some(v=>v.day===s.day))return `<div class="scene-label">投票日の帰り道</div><h2 tabindex="-1">今日は、投票所へ。</h2><p>食事を終え、投票所まで歩く。入口には町の住民の姿が見える。</p><button class="full-button" data-action="agency-visit">投票所へ行く</button><button class="text-button" data-action="abstain">今日は行かず、棄権する</button>`;
+      if(m.id==='station'&&!s.agency.visits.some(v=>v.day===s.day))return issue(s)+`<div class="scene-label">投票日の帰り道</div><h2 tabindex="-1">今日は、投票所へ。</h2><p>食事を終え、投票所まで歩く。入口には町の住民の姿が見える。</p><button class="full-button" data-action="agency-visit">投票所へ行く</button><button class="text-button" data-action="abstain">今日は行かず、棄権する</button>`;
       if(m.since>=6)return `<div class="scene-label">今日の意思を集計する前に</div><h2 tabindex="-1">今日、何を伝えていただろう。</h2><p>今の意向：<b>${esc(preference(s))}</b>。</p><p>上の「政治に意思を届ける」で、集計前に変更・取り消しができます。</p><button class="full-button" data-action="agency-collect">この意向で、今日の集計を終える</button>`;
       return (m.id==='station'?'<div class="polling-memory">投票所の入口でレンと顔を合わせた。「また明日」と言い、別々の記入台へ向かった。</div>':'<div class="polling-memory">今日は投票所へ行かない。家の端末に投票画面が開く。レンとは入口で会わなかった。</div>')+normal;
     }
     function guide(s){
       const m=A.mode(s);
       if(s.phase==='vote'){document.getElementById('scene').scrollIntoView({block:'start'});return;}
-      if(m.since>=6){document.getElementById('participation-panel').scrollIntoView({block:'start'});return;}
-      showDialog(m.short,`<h2>${esc(m.name)}</h2><p>${esc(m.text)}</p><p>今日を過ごした後、夕方から進められます。結果は翌朝に反映されます。</p><button class="full-button" data-action="close">暮らしへ戻る</button>`,'election-guide');
+      showDialog('今日の議題と、暮らしへの影響',`${issue(s)}<div class="action-stack">${Object.entries(G.options(s)).map(([id,p])=>`<article class="issue-option"><h3>${esc(p.name)}</h3><p>${esc(optionDetail(s,id))}</p></article>`).join('')}</div><p>今日を過ごした後に${m.since>=6?'意向を確認して集計':'投票'}します。いまの方式は「${m.short}」です。</p><button class="full-button" data-action="close">暮らしへ戻る</button>`,'election-guide');
     }
     function history(){
       const s=getState(),a=s.agency;
       const days=[...new Set(a.routines.map(r=>r.day))].reverse();
-      showDialog('日課と、意思の履歴',`<h2>自分で選んだこと。<br>任せられるようになったこと。</h2><p>日課・発言・AIの解釈は、研究用の感情の回答とは別の事実です。</p><h3>朝の日課</h3>${days.map(day=>`<article class="journal-item"><span>${day}日目</span>${a.routines.filter(r=>r.day===day).map(r=>`<p>${r.actor==='ai'?'自動':r.actor==='player'?'自分で選択':'未記録'}：${esc(r.text)}</p>`).join('')}</article>`).join('')}<h3>投票所へ行った日</h3><p>${a.visits.length?a.visits.map(v=>v.day+'日目').join('、'):'この版からの記録はまだない。'}</p><h3>意向の更新</h3>${[...a.intents].reverse().map(r=>`<article class="journal-item"><span>${r.day}日目 · ${r.phase==='morning'?'朝':r.phase==='evening'?'夕方':'集計前'}</span><p>${r.source==='utterance'?'つぶやきをAIが解釈':'明示して選択'}：${esc(r.policy?(r.agenda==='life'?G.L.CIVIC:G.POLICIES)[r.policy].name:'取り消し・棄権')}</p>${r.utterance?`<p>発言：「${esc(a.utterances.find(u=>u.id===r.utterance).text)}」</p>`:''}</article>`).join('')||'<p>まだ意向を更新していない。</p>'}`,'agency-history',true);
+      showDialog('日課と、意思の履歴',`<h3>投票方法を決めた記録</h3>${a.governance.legacy?`<p>${a.governance.startedOn}日目に旧版の「${A.MODES.find(m=>m.id===a.governance.baseline).short}」を引き継ぎました。過去の採決は作り足していません。</p>`:''}${a.governance.decisions.map(d=>`<p>${d.day}日目：${A.MODES.find(m=>m.id===d.to).short}への変更は${d.adopted?'採用':'据置'}。採用${d.counts.adopt}票、現状維持${d.counts.keep}票。</p>`).join('')||'<p>投票方法を変更する採決は、まだしていません。</p>'}<h2>自分で選んだこと。<br>任せられるようになったこと。</h2><p>日課・発言・AIの解釈は、研究用の感情の回答とは別の事実です。</p><h3>朝の日課</h3>${days.map(day=>`<article class="journal-item"><span>${day}日目</span>${a.routines.filter(r=>r.day===day).map(r=>`<p>${r.actor==='ai'?'自動':r.actor==='player'?'自分で選択':'未記録'}：${esc(r.text)}</p>`).join('')}</article>`).join('')}<h3>投票所へ行った日</h3><p>${a.visits.length?a.visits.map(v=>v.day+'日目').join('、'):'この版からの記録はまだない。'}</p><h3>意向の更新</h3>${[...a.intents].reverse().map(r=>`<article class="journal-item"><span>${r.day}日目 · ${r.phase==='morning'?'朝':r.phase==='evening'?'夕方':'集計前'}</span><p>${r.source==='utterance'?'つぶやきをAIが解釈':'明示して選択'}：${esc(r.policy?(r.agenda==='life'?G.L.CIVIC:G.POLICIES)[r.policy].name:'取り消し・棄権')}</p>${r.utterance?`<p>発言：「${esc(a.utterances.find(u=>u.id===r.utterance).text)}」</p>`:''}</article>`).join('')||'<p>まだ意向を更新していない。</p>'}`,'agency-history',true);
     }
     function handle(a,v,b){
       const s=getState();if(!s)return false;
@@ -1574,13 +1648,15 @@ body.has-window{background:#e7e8de;color:#34483c}
       else if(a==='agency-say')commit(G.say(s,v),false);
       else if(a==='agency-collect')commit(G.collectIntent(s));
       else if(a==='agency-history')history();
+      else if(a==='agency-method')reform();
+      else if(a==='agency-method-vote'){commit(G.decideVotingMethod(s,v==='abstain'?null:v),false);reform();}
       else if(a==='window-election')guide(s);
       else if(a==='vote'||a==='abstain')commit(G.civicVote(s,a==='abstain'?null:v));
       else if(a==='lived-choice'&&s.journey.events.find(e=>e.id===b.dataset.event)?.kind==='ordinary'&&A.pending(s).length){closeDialog();document.querySelector('.routine-panel')?.scrollIntoView({block:'start'});}
       else return false;
       return true;
     }
-    return {routines,render,voting,handle,preference};
+    return {routines,render,voting,handle,preference,issue,optionDetail};
   }
   root.GyuAgencyViews={create};
 })(typeof globalThis!=='undefined'?globalThis:this);
@@ -1602,6 +1678,8 @@ body.has-window{background:#e7e8de;color:#34483c}
   const money = n => (n / 100).toLocaleString('ja-JP', { maximumFractionDigits: 2 });
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   let state = null, lastStored = null, blocked = false, pendingImport = null, toastTimer;
+  let tutorialDismissed = false, tutorialTarget = '';
+  try { tutorialDismissed = localStorage.getItem(KEY + '-guide') === 'off'; } catch {}
   const drafts = {};
   const modal = $('modal');
   const V = window.GyuLifeViews.create({ G, esc, money, actionButton, sceneHead, routines: s => U.routines(s), getState: () => state, commit, persist: next => { state = next; save(); }, showDialog, closeDialog: () => modal.close() });
@@ -1630,7 +1708,8 @@ body.has-window{background:#e7e8de;color:#34483c}
     state = next; save(); render();
     if (focus) {
       const heading = $('scene').querySelector('h2'); heading?.focus({ preventScroll: true });
-      if (state.phase === 'morning') $('window-life')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (state.day === 1 && $('day-guide')) $('day-guide').scrollIntoView({ behavior: 'auto', block: 'start' });
+      else if (state.phase === 'morning') $('window-life')?.scrollIntoView({ behavior: 'auto', block: 'start' });
       else if (matchMedia('(max-width:820px)').matches) $('steps').scrollIntoView({ behavior: 'auto', block: 'start' });
     }
   }
@@ -1715,7 +1794,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   function morningScene(s) {
     const event = s.ruleEvents.find(e => e.id === s.today.ruleEventId);
     const opts = event && ruleOptions(event);
-    const change = event ? `<div class="note-box${event.authority === 'ai' ? ' warm' : ''}"><span class="event-source ${event.authority === 'ai' ? '' : 'human'}">${event.authority === 'ai' ? '運営AIの暫定決定' : '住民の投票'}</span><br>今日の${event.agenda === 'life' ? '広場' : '追加余剰の分配'}：<b>${opts[event.to].name}</b>。<br>${esc(event.reason)}</div><details class="change-response"><summary>この変更への感想を残す（任意）</summary>${reactionForm(event)}</details>` : '';
+    const change = event ? `<div class="note-box${event.authority === 'ai' ? ' warm' : ''}"><span class="event-source ${event.authority === 'ai' ? '' : 'human'}">${event.authority === 'ai' ? '運営AIの暫定決定' : '住民の投票'}</span><br>今日の${event.agenda === 'life' ? '広場' : '追加余剰の分配'}：<b>${opts[event.to].name}</b>。<br>${esc(event.reason)}</div>` : '';
     return V.morning(s, S.tomorrow(s) + change);
   }
   function eveningScene(s) {
@@ -1724,13 +1803,13 @@ body.has-window{background:#e7e8de;color:#34483c}
   function votingScene(s) {
     const h = s.history.at(-1);
     const life = G.agenda(s) === 'life', opts = G.options(s), current = life ? s.life.space : s.policy;
-    let html = sceneHead('20:00 / DAILY ELECTION', '◇', life ? '生活の次に、<br>共有の時間をどう使う？' : '明日の、追加の余剰を<br>誰へ分けよう。', life ? '明日の広場の共有時間を決めます。どの案でも、個人の役割、参加・辞退、生活の保障は自分から取り上げられません。' : '生活の保障とは別に、町のパンとお茶の売上に残る余剰をどう分けるか選びます。全職業が自動化された後は、暮らし方の議題へ進みます。');
+    let html = U.issue(s);
     html += '<div class="action-stack">';
     Object.entries(opts).forEach(([id, p], j) => {
-      const f = life ? null : G.forecast(s, id);
-      html += `<button class="action-card policy-card${current === id ? ' selected' : ''}" data-action="vote" data-value="${id}"><span class="policy-index">${String.fromCharCode(65 + j)}</span><span class="action-copy"><b>${p.name}${current === id ? ' <span class="pill">現在</span>' : ''}</b><small>${p.text}</small>${f ? `<div class="policy-preview">明日の追加所得：報酬 ${money(f.wages[0])} ＋ 分配 ${money(f.shares[0])} 枚</div>` : ''}</span><span class="arrow">→</span></button>`;
+      const f = null;
+      html += `<button class="action-card policy-card${current === id ? ' selected' : ''}" data-action="vote" data-value="${id}"><span class="policy-index">${String.fromCharCode(65 + j)}</span><span class="action-copy"><b>${p.name}${current === id ? ' <span class="pill">現在</span>' : ''}</b><small>${esc(U.optionDetail(s,id))}</small>${f ? `<div class="policy-preview">明日の追加所得：報酬 ${money(f.wages[0])} ＋ 分配 ${money(f.shares[0])} 枚</div>` : ''}</span><span class="arrow">→</span></button>`;
     });
-    html += `</div>${life ? '' : '<p class="vote-footnote">予測は全員が追加のパンとお茶を購入し、働ける人が出勤する場合です。</p>'}<div class="note-box"><b>5人未満ならAIが暫定決定。</b>5人以上なら最多票、同票は現行制度を継続。次の日も提案と投票で変えられます。</div><button class="full-button secondary-button" data-action="abstain">今日は投票しない</button><p class="vote-footnote">政治へ参加する日も、任せる日も選べます。棄権しても生活の保障は失いません。</p><button class="text-button" data-action="ledger">追加の経済を見る：報酬 ${money(h.wages[0])} ＋ 分配 ${money(h.shares[0])} 枚 →</button>`;
+    html += `</div><div class="note-box"><b>5人未満ならAIが暫定決定。</b>5人以上なら最多票、同票は現行制度を継続。次の日も提案と投票で変えられます。</div><button class="full-button secondary-button" data-action="abstain">今日は投票しない</button><p class="vote-footnote">政治へ参加する日も、任せる日も選べます。棄権しても生活の保障は失いません。</p><button class="text-button" data-action="ledger">追加の経済を見る：報酬 ${money(h.wages[0])} ＋ 分配 ${money(h.shares[0])} 枚 →</button>`;
     return U.voting(s, html);
   }
   function ruleOptions(e) { return e.agenda === 'life' ? G.L.CIVIC : G.POLICIES; }
@@ -1744,7 +1823,6 @@ body.has-window{background:#e7e8de;color:#34483c}
     if(e.participation)html+=`<p class="political-channel-note">今回のあなたの票：${e.player===null?'棄権':e.participation.source==='utterance'?'ゲーム内の発言をAIが支持として解釈':'明示した一票・意向'}。研究用の気持ちは、この集計に含めていません。</p>`;
     html += `<p class="quiet-night">明日の町：${ruleOptions(e)[e.winner].name}。${e.authority === 'ai' ? '運営AIの暫定決定' : '住民の投票'}で決まった。</p>
       <button class="full-button night-next" data-action="next">${s.day === 12 && !s.chapterSeen ? '12日間を振り返る' : '明日の朝へ'} →</button>`;
-    html += V.reflection(s);
     html += `<details class="night-details"><summary>今夜の投票と収支を見る</summary>
       <span class="event-source ${e.authority === 'ai' ? '' : 'human'}">投票 ${e.turnout}/10人</span>${resultBars(e)}
       <p>${e.authority === 'ai' ? esc(e.aiReason) : e.tied ? '同票なので現行制度を継続。' : '最多票の案が採用された。'}</p>
@@ -1752,16 +1830,39 @@ body.has-window{background:#e7e8de;color:#34483c}
       <div class="receipt"><div><span>作業の報酬</span><b>＋${money(h.wages[0])}</b></div>
       <div><span>追加の余剰の分配</span><b>＋${money(h.shares[0])}</b></div>
       <div><span>財布</span><b>${money(s.cash[0])} 枚</b></div></div></details>`;
-    html += `<details class="night-details" ${s.today.note || s.today.feeling ? 'open' : ''}><summary>主人公の日記を書く（任意）</summary>
+    return html;
+  }
+  function diaryPanel(s) {
+    return `<details class="night-details" open><summary>主人公の日記を書く（任意）</summary>
       <div class="chips">${feelings.map(f => `<button class="chip${s.today.feeling === f ? ' selected' : ''}" data-action="feeling" data-value="${f}">${f}</button>`).join('')}</div>
       <textarea id="diary-note" aria-label="主人公の日記（任意）" maxlength="240" placeholder="今日は、どんな一日だった？">${esc(s.today.note)}</textarea>
       <div class="note-meta"><span>この端末だけの記録</span><span id="note-count">${s.today.note.length}/240</span></div></details>`;
-    return html;
+  }
+  function guideStep(s) {
+    const task = G.A.pending(s)[0];
+    if (s.phase === 'morning' && task) return { target: `.routine-row[data-task="${task.id}"]`, text: `まず「${task.name}」から、一つ選びましょう。どちらを選んでも次へ進めます。` };
+    if (s.phase === 'morning') return G.employed(s,0)
+      ? { target: '#scene button[data-action="act"][data-value="work"]', text: '次は「出勤する」を選ぶと、働いた後の夕方へ進みます。別の過ごし方を選んでも構いません。' }
+      : { target: '#scene', text: '次は、今日の過ごし方を一つ選びます。予定を決めずに過ごすこともできます。' };
+    if (s.phase === 'evening') return { target: '#participation-panel', text: '次は、今日の議題と候補を読んでみましょう。下の「今日は投票する」から進めます。投票を休むこともできます。' };
+    if (s.phase === 'vote' && G.A.mode(s).id === 'station' && !s.agency.visits.some(v=>v.day===s.day)) return { target: '#scene button[data-action="agency-visit"]', text: '議題を確かめたら「投票所へ行く」で投票用紙を受け取ります。今回は行かない選択もできます。' };
+    if (s.phase === 'vote') return { target: '#scene', text: '案ごとの説明を読み、一票を選びます。どの案を選ぶかはあなたの判断です。棄権することもできます。' };
+    return { target: '#scene button[data-action="next"]', text: '今日の一日はここまで。「明日の朝へ」で続けられます。日記や感想は、書きたいときだけ「暮らしの記録」から残せます。' };
+  }
+  function renderGuide(s) {
+    $('day-guide')?.remove();
+    document.querySelectorAll('.tutorial-target').forEach(el=>el.classList.remove('tutorial-target'));
+    if (!state || s.day !== 1 || tutorialDismissed) return;
+    const step = guideStep(s); tutorialTarget = step.target;
+    const el = document.createElement('aside'); el.id='day-guide'; el.className='day-guide'; el.setAttribute('aria-label','最初の一日の操作案内');
+    el.innerHTML=`<div><b>はじめの一日 · 次にすること</b><p>${esc(step.text)}</p></div><div class="guide-controls"><button class="text-button" data-action="tutorial-go">次に使う場所を見る →</button><button class="text-button" data-action="tutorial-hide">案内を閉じる</button></div>`;
+    $('window-life').before(el);
+    document.querySelector(step.target)?.classList.add('tutorial-target');
   }
   function render() {
     const s = state || G.initial();
     $('day-number').textContent = 'DAY ' + String(s.day).padStart(2, '0');
-    $('time-label').textContent = { morning: '07:30 / MORNING', evening: '17:30 / DINNER', vote: G.A.mode(s).since>=6?'20:00 / DAILY TALLY':'20:00 / VOTE', night: '22:00 / DIARY' }[s.phase];
+    $('time-label').textContent = { morning: '07:30 / MORNING', evening: '17:30 / DINNER', vote: G.A.mode(s).since>=6?'20:00 / DAILY TALLY':'20:00 / VOTE', night: '22:00 / NIGHT' }[s.phase];
     $('chapter-title').textContent = s.day < 3 ? 'いつもの暮らしが、変わり始める。' : s.day < 7 ? 'この町も、少しずつギュられていく。' : '仕事の、そのあとを生きる。';
     $('wallet').textContent = money(s.cash[0]);
     $('occupation').textContent = !state ? 'まだ選んでいません' : s.life.roleLabel || (G.employed(s, 0) ? G.JOBS[s.people[0].job].name : 'まだ決めない');
@@ -1773,7 +1874,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     if (event?.authority === 'ai') news = `<strong>運営AIがルールを暫定決定。</strong>「${ruleOptions(event)[event.to].short}」になりました。個人の役割は自分で選べます。`;
     $('news').innerHTML = '<span class="news-icon" aria-hidden="true">✦</span><span>' + news + '</span>';
     drawMap(s);
-    $('job-row').innerHTML = Object.entries(G.JOBS).map(([id, j]) => `<button class="job-tile" data-action="place" data-value="${id}"><span class="tile-top"><b>${j.name}</b><span class="tag${G.automated(id, s.day) ? ' auto' : ''}">${G.automated(id, s.day) ? 'ギュられた' : '人の仕事'}</span></span><small>${G.automated(id, s.day) ? `${j.day}日目から自動運行` : `${j.day}日目に自動化予定`}</small></button>`).join('');
+    $('job-row').innerHTML = Object.entries(G.JOBS).map(([id, j]) => `<button class="job-tile" data-action="place" data-value="${id}"><span class="tile-top"><b>${j.name}</b><span class="tag${G.automated(id, s.day) ? ' auto' : ''}">${G.automated(id, s.day) ? 'ギュられた' : '人の仕事'}</span></span><small>${G.automated(id, s.day) ? `${j.day}日目から自動運行` : `いまは人が働いている`}</small></button>`).join('');
     const shelf = s.life.project.progress || s.life.continuity?.craftDraft ? { ...s.life.project, ...(s.life.continuity?.craftDraft || {}) } : s.life.projects.at(-1);
     $('life-summary').innerHTML = V.summary(s) + (shelf ? `<button class="shelf-piece" data-action="inspect-artifact" data-value="${shelf.id || s.life.project.id}">${S.artCard(shelf, '家の机に残っているもの')}</button>` : '');
     const h = s.history.at(-1);
@@ -1785,6 +1886,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     $('neighbors').innerHTML = s.people.map((p, i) => `<button class="neighbor${i === 0 ? ' you' : ''}" data-action="person" data-value="${i}" aria-label="${p.name}の暮らし"><span>${portrait(i)}</span><b>${p.name}</b><small>${p.owner ? '設備の所有者' : G.employed(s, i) ? G.JOBS[p.job].name : '仕事の、そのあと'}</small></button>`).join('');
     W.render(s);
     U.render(s);
+    renderGuide(s);
   }
   function intro(reset = false) { V.intro(reset); }
   function quote(i) { return V.quote(i); }
@@ -1797,11 +1899,11 @@ body.has-window{background:#e7e8de;color:#34483c}
     if (!state) return intro();
     const j = G.JOBS[job], ids = state.people.map((p, i) => i).filter(i => state.people[i].job === job), h = state.history.at(-1);
     const account = { bakery: 10, delivery: 11, office: 12 }[job], index = account - 10;
-    showDialog('THE SAME TOWN, A DIFFERENT WORKDAY', `<h2>${j.place}</h2><span class="pill">${G.automated(job, state.day) ? `${j.day}日目にギュられた` : `${j.day}日目に自動化予定`}</span><p>${G.automated(job, state.day) ? '作業はAI・ロボットが担っています。以前ここで働いていた住民も、町で暮らし続けています。' : `ここでは${ids.map(i => state.people[i].name).join('、')}が働いています。`}</p><div class="place-story"><div>運転資金<b>${money(state.cash[account])} 枚</b></div><div>直近の分配余剰<b>${h ? money(h.profits[index]) : '—'} 枚</b></div></div><h3>ここで働いていた人たち</h3><div class="neighbors" style="grid-template-columns:repeat(4,1fr)">${ids.map(i => `<button class="neighbor" data-action="person" data-value="${i}">${portrait(i)}<b>${state.people[i].name}</b></button>`).join('')}</div><p class="fineprint">設備投資・原材料・維持費は、この最初の試作では省略しています。</p><button class="full-button secondary-button" data-action="ledger">実際のお金の動きを見る</button>`, 'place');
+    showDialog('THE SAME TOWN, A DIFFERENT WORKDAY', `<h2>${j.place}</h2><span class="pill">${G.automated(job, state.day) ? `${j.day}日目にギュられた` : `いまは人が働いている`}</span><p>${G.automated(job, state.day) ? '作業はAI・ロボットが担っています。以前ここで働いていた住民も、町で暮らし続けています。' : `ここでは${ids.map(i => state.people[i].name).join('、')}が働いています。`}</p><div class="place-story"><div>運転資金<b>${money(state.cash[account])} 枚</b></div><div>直近の分配余剰<b>${h ? money(h.profits[index]) : '—'} 枚</b></div></div><h3>ここで働いていた人たち</h3><div class="neighbors" style="grid-template-columns:repeat(4,1fr)">${ids.map(i => `<button class="neighbor" data-action="person" data-value="${i}">${portrait(i)}<b>${state.people[i].name}</b></button>`).join('')}</div><p class="fineprint">設備投資・原材料・維持費は、この最初の試作では省略しています。</p><button class="full-button secondary-button" data-action="ledger">実際のお金の動きを見る</button>`, 'place');
   }
   function jobs() {
     const available = Object.entries(G.JOBS).filter(([id]) => !G.automated(id, state.day) && id !== state.people[0].job);
-    showDialog('LOOKING FOR WORK', `<h2>${available.length ? 'まだ、人が働く職場がある。' : 'いま、応募できる求人は0件。'}</h2><p>${available.length ? '今日は説明を聞く一日になり、仕事の報酬は0です。新しい職場での勤務は明日から。その職業にも自動化の日が来ます。' : 'どの職業もAI・ロボットが担っています。今日の過ごし方や、今夜の議題に投票することは引き続き選べます。'}</p><div class="action-stack">${available.map(([id, j]) => actionButton('change-job', id, `${j.name}の説明を聞く`, `${j.day}日目に自動化予定`, '↗')).join('')}</div>`, 'jobs');
+    showDialog('LOOKING FOR WORK', `<h2>${available.length ? 'まだ、人が働く職場がある。' : 'いま、応募できる求人は0件。'}</h2><p>${available.length ? '今日は説明を聞く一日になり、仕事の報酬は0です。新しい職場での勤務は明日から。勤務を始めると、そこでの一日が続きます。' : 'どの職業もAI・ロボットが担っています。今日の過ごし方や、今夜の議題に投票することは引き続き選べます。'}</p><div class="action-stack">${available.map(([id, j]) => actionButton('change-job', id, `${j.name}の説明を聞く`, `いまは人が働いている`, '↗')).join('')}</div>`, 'jobs');
   }
   function ballots() {
     const e = state.today.election;
@@ -1865,7 +1967,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     toast('過ごした時間と、プレイヤーの感想を書き出しました');
   }
   function menu() {
-    showDialog('SAVE & PLAY', `<h2>この町の、記録。</h2><div class="action-stack">${actionButton('export-save', '', 'セーブを書き出す', '進行・制作物・約束・日記・本人の感想を保存', '↓', true, !state)}${actionButton('import-save', '', 'セーブを読み込む', '第2版から書き出したJSONを選ぶ。初版は保全した初版で使えます。', '↑')}${actionButton('new', '', '新しい暮らしを始める', '現在の進行を置き換える前に、仕事を選びます', '↻')}${actionButton('reload', '', '保存されている進行を再読込', '別タブで進めた場合など', '↺')}${actionButton('window-journal', '', '暮らしと気持ちを読む', '出来事・選択・そのときの感想を同じ進行で確認', '◌')}${state?.chapterSeen ? actionButton('chapter', '', 'ここまでの暮らしを振り返る', '制作物と、人との会話を読み返す', '↶') : ''}${actionButton('about', '', 'この試作のルールを読む', '入っていること、これから精密にすること', '?')}</div><p class="fineprint">ブラウザの保存データを消すと、書き出していない記録は失われます。同じHTMLを別の場所やブラウザで開くと、保存場所も変わる場合があります。</p>`, 'menu');
+    showDialog('SAVE & PLAY', `<h2>この町の、記録。</h2><div class="action-stack">${actionButton('export-save', '', 'セーブを書き出す', '進行・制作物・約束・日記・本人の感想を保存', '↓', true, !state)}${actionButton('import-save', '', 'セーブを読み込む', '第2版から書き出したJSONを選ぶ。初版は保全した初版で使えます。', '↑')}${actionButton('new', '', '新しい暮らしを始める', '現在の進行を置き換える前に、仕事を選びます', '↻')}${actionButton('reload', '', '保存されている進行を再読込', '別タブで進めた場合など', '↺')}${actionButton('window-journal', '', '暮らしの記録を開く（任意）', '出来事・選択・そのときの感想を同じ進行で確認', '◌')}${state?.chapterSeen ? actionButton('chapter', '', 'ここまでの暮らしを振り返る', '制作物と、人との会話を読み返す', '↶') : ''}${actionButton('tutorial-help', '', '操作の案内を見る', '今の場面で、次に触る場所を確かめる', '→')}${actionButton('monitor', '', '制度の変更履歴を見る', 'これまでの決定と、任意で残した感想', '◇')}${actionButton('about', '', 'この試作のルールを読む', '入っていること、これから精密にすること', '?')}</div><p class="fineprint">ブラウザの保存データを消すと、書き出していない記録は失われます。同じHTMLを別の場所やブラウザで開くと、保存場所も変わる場合があります。</p>`, 'menu');
   }
   function refreshReaction(id) { if (modal.open && modal.dataset.kind === 'feedback') feedback(id); else { render(); const d = document.querySelector('.change-response'); if (d) d.open = true; } }
   document.addEventListener('input', e => {
@@ -1895,7 +1997,13 @@ body.has-window{background:#e7e8de;color:#34483c}
         state = a === 'start-after' ? G.after() : G.initial(v); blocked = false;
         try { lastStored = localStorage.getItem(KEY); } catch { lastStored = null; }
         warning(''); modal.close(); commit(state);
-      } else if (a === 'new') intro(true);
+      } else if (a === 'tutorial-go') { const target=document.querySelector(tutorialTarget); target?.scrollIntoView({block:'center',behavior:'auto'}); }
+      else if (a === 'tutorial-hide') { tutorialDismissed=true; try { localStorage.setItem(KEY+'-guide','off'); } catch {} render(); }
+      else if (a === 'tutorial-help') {
+        if(state.day===1){tutorialDismissed=false;try{localStorage.setItem(KEY+'-guide','on');}catch{}modal.close();render();$('day-guide')?.scrollIntoView({block:'start'});}
+        else showDialog('いまの場面の操作案内',`<h2>次にできること。</h2><p>${esc(guideStep(state).text)}</p><button class="full-button" data-action="close">暮らしへ戻る</button>`,'guide');
+      }
+      else if (a === 'new') intro(true);
       else if (a === 'act') commit(G.act(state, v));
       else if (a === 'meal') commit(G.settle(state, v));
       else if (a === 'evening-fast') { const settled = G.settle(state, 'basic'); commit(v === 'vote' ? settled : G.vote(settled, null)); }
@@ -1904,7 +2012,9 @@ body.has-window{background:#e7e8de;color:#34483c}
         if (state.day === 12 && !state.chapterSeen) { commit(G.markChapter(state), false); chapter(); }
         else commit(G.next(state));
       } else if (a === 'continue') { modal.close(); commit(G.next(state)); }
-      else if (a === 'feeling') commit(G.diary(state, state.today.note, state.today.feeling === v ? '' : v), false);
+      else if (a === 'feeling') { commit(G.diary(state, state.today.note, state.today.feeling === v ? '' : v), false); if(modal.dataset.kind==='diary')showDialog('任意の日記',diaryPanel(state),'diary'); }
+      else if (a === 'write-diary' && state.phase==='night') showDialog('任意の日記',diaryPanel(state),'diary');
+      else if (a === 'personal-reflection' && state.phase==='night') showDialog('任意の振り返り',V.reflection(state).replace('<details class="personal-reflection"','<details open class="personal-reflection"'),'personal-reflection');
       else if (a === 'jobs') jobs();
       else if (a === 'change-job') { modal.close(); commit(G.act(state, 'change', v)); }
       else if (a === 'person') person(Number(v));
