@@ -65,12 +65,17 @@ body.has-window{background:#e7e8de;color:#34483c}
  .has-window .pause-control{display:none}#toast{bottom:calc(85px + env(safe-area-inset-bottom))}.day-panel,.participation-panel{scroll-margin-top:12px}.work-route{font-size:11px;gap:5px}.work-route span,.work-route b{padding:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Workbench: a particular loaf remains after the shift is gone. */
+.work-loaf{display:block;width:100%;max-width:300px;margin:0 auto}.bread-keepsake{margin:18px 0;padding:14px;border:1px solid #d1c4aa;border-radius:10px;background:#f4eddf}.bread-keepsake figcaption b,.bread-keepsake figcaption span{display:block}.bread-keepsake figcaption span,.bread-keepsake figcaption p{font-size:12px;line-height:1.8}.bread-comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bread-field{display:block;margin:12px 0;font-size:13px}.bread-field input,.bread-field select{display:block;width:100%;padding:10px;margin-top:5px;font:inherit;border:1px solid #bcb4a4;border-radius:6px;background:#fffdf6;color:#263a2d}.bread-knead{display:block;width:100%;min-height:70px;margin:16px 0;padding:14px;background:#e9d4ad;color:#3c2a19;border:2px solid #bda078;border-radius:45% 45% 18px 18px;font:inherit;cursor:pointer}.bread-knead:active{transform:scale(.97);background:#dcc197}.bread-knead span{display:block;font-size:12px;margin-top:6px}.bread-help{padding:12px 0}.bread-help>span{display:block;font-size:12px;margin-bottom:7px}.bread-help .chip{margin:4px 5px 4px 0}.bread-help .chip[aria-pressed=true]{background:#315a46;color:#fff}#bread-heat{width:100%;height:25px;accent-color:#a16d32}#bread-oven-note{min-height:4em;font-size:14px;line-height:1.8}.bakery-story h3{line-height:1.8}.bakery-story .bread-keepsake p{font-size:11px}@media(max-width:480px){.bread-comparison{grid-template-columns:1fr}.bread-keepsake{padding:10px}}
+
+.bread-keepsake figcaption{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
   <header class="masthead">
     <a class="brand" href="#" aria-label="ポストシンギュラリティ ホーム"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><small>POST SINGULARITY</small><b>ポストシンギュラリティ</b></span></a>
-    <nav class="toolbar" aria-label="ゲームのメニュー"><span class="prototype">PROTOTYPE 05.4</span><button data-action="window-pause" class="quiet">中断</button><button data-action="ledger" class="quiet">家計簿</button><button data-action="window-journal" class="quiet">暮らしの記録</button><button data-action="menu" class="icon-button" aria-label="保存と遊び方">•••</button></nav>
+    <nav class="toolbar" aria-label="ゲームのメニュー"><span class="prototype">PROTOTYPE 05.5</span><button data-action="window-pause" class="quiet">中断</button><button data-action="ledger" class="quiet">家計簿</button><button data-action="window-journal" class="quiet">暮らしの記録</button><button data-action="menu" class="icon-button" aria-label="保存と遊び方">•••</button></nav>
   </header>
   <div id="save-warning" class="save-warning" hidden role="status"></div>
   <div id="boot-status" class="boot-status" role="status">ゲームを読み込んでいます。画面が整うまでお待ちください。<noscript>このゲームにはJavaScriptが必要です。</noscript></div>
@@ -399,9 +404,72 @@ body.has-window{background:#e7e8de;color:#34483c}
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
+  <script>/* Work leaves a particular loaf, not a happiness or attachment score. */
+(function(root){
+  'use strict';
+  const PATTERNS={three:'三本の切り込み',cross:'十字の切り込み',leaf:'葉のような切り込み'};
+  const SOURCES={hand:'自分で焼いた',assisted:'火加減をAIに手伝ってもらった',ai:'AIの焼き上がりを確認した'};
+  const assert=(v,m)=>{if(!v)throw Error(m);};
+  const copy=x=>JSON.parse(JSON.stringify(x));
+  const result=b=>b.heat<380?'まだ白い、やわらかな焼き上がり':b.heat>760?'端が少し焦げた焼き上がり':'ふっくら、きつね色の焼き上がり';
+  function check(s){
+    const b=s.bakery;if(b===undefined)return;
+    assert(b&&b.version===1&&Array.isArray(b.batches)&&b.batches.length<=6,'Invalid bread notebook');
+    const days=new Set();
+    for(const x of b.batches){
+      assert(Number.isInteger(x.day)&&x.day>=1&&x.day<7&&x.day<=s.day&&!days.has(x.day),'Invalid bread workday');days.add(x.day);
+      assert(x.id==='bread-'+x.day&&typeof x.name==='string'&&x.name.length<=24&&PATTERNS[x.pattern]&&SOURCES[x.source],'Invalid particular loaf');
+      assert(Number.isInteger(x.heat)&&x.heat>=0&&x.heat<=1000&&Number.isInteger(x.kneads)&&x.kneads>=0&&x.kneads<=8,'Invalid baking record');
+      assert(x.source==='ai'||x.kneads>=3,'Bread needs actual preparation');
+      assert(x.source!=='ai'||x.heat===600&&x.kneads===0,'Invalid automatic oven output');
+      assert(x.source!=='assisted'||x.heat<=640,'Invalid assisted heat');
+      assert(x.source!=='assisted'||x.day>=4,'Assistance has not arrived');
+      assert(x.source!=='ai'||x.day>=5,'The automatic oven has not arrived');
+      assert(x.soldTo===null||Array.isArray(x.soldTo)&&new Set(x.soldTo).size===x.soldTo.length&&x.soldTo.every(id=>s.people.some(p=>p.id===id)),'Invalid actual bread customers');
+    }
+    assert(b.tastedOn===null||Number.isInteger(b.tastedOn)&&b.tastedOn>=7&&b.tastedOn<=s.day,'Invalid delivered bread');
+    if(b.reunion)assert(Number.isInteger(b.reunion.day)&&b.reunion.day>=8&&b.reunion.day<=s.day&&['past','today','nod'].includes(b.reunion.choice)&&b.batches.some(x=>x.id===b.reunion.bread&&x.soldTo?.includes('hana')),'Invalid meeting with a bread customer');
+  }
+  function record(s,raw){
+    const x={id:'bread-'+s.day,day:s.day,name:String(raw.name||PATTERNS[raw.pattern]||'今日のパン').slice(0,24),pattern:raw.pattern,heat:raw.heat,kneads:raw.kneads,source:raw.source,soldTo:null};
+    if(!s.bakery)s.bakery={version:1,batches:[],tastedOn:null,reunion:null};
+    assert(!s.bakery.batches.some(b=>b.day===s.day),'Bread has already been baked today');
+    s.bakery.batches.push(x);check(s);return x;
+  }
+  function sales(s,h){
+    const b=s.bakery?.batches.find(b=>b.day===h.day);
+    if(b&&b.soldTo===null)b.soldTo=s.people.filter((p,i)=>h.food[i]==='buy').map(p=>p.id);
+  }
+  function customerBread(s){return s.bakery?.batches.find(b=>b.soldTo?.includes('hana'))||null;}
+  function events(s){
+    const b=s.bakery;if(!b?.batches.length)return [];
+    const first=b.batches[0],before=b.batches.find(x=>x.day===s.day-1&&x.soldTo?.includes('hana')),out=[];
+    const put=(id,title,body)=>out.push({id,day:s.day,title,body});
+    const today=b.batches.find(x=>x.day===s.day);
+    if(today)put('bakery-bake-'+today.day,`${today.day===1?'初めての':today.day===first.day?'パン帳の最初の':'今日の'}「${today.name}」。`,`${SOURCES[today.source]}一便。${today.source==='ai'?'あなたは仕上がりを確認した。':`生地を${today.kneads}回こね、${PATTERNS[today.pattern]}を入れた。`}${result(today)}。工房の仕事で手元に残った、一つの記録。`);
+    if(s.day===2&&before)put('bakery-regular','昨日のパンを、また買いに。',`ハナが注文窓口へ来た。「昨日の『${before.name}』をまたお願い」。昨日の売上記録にも、ハナが買った一組が残っている。${result(before)}だった、あなたのパンだ。`);
+    if(s.day===3&&before)put('bakery-child','パンの模様を、指で描く子。',`港に遊びに来た子が「昨日、ハナにもらったパン」と、${PATTERNS[before.pattern]}を指で描いた。「${before.heat>760?'端のカリカリしたところ、好きだった':before.heat<380?'やわらかいところ、好きだった':'おいしかった'}」。ハナが昨日買ったパンが、自分の知らない食卓へ届いていた。`);
+    if(s.day===4)put('bakery-help','火加減を見てくれる道具。','工房のAI補助が使えるようになった。生地や模様は自分で決めながら、焼き過ぎないよう火力を落としてもらえる。使わず、自分で焼き加減を見てもいい。');
+    if(s.day===5)put('bakery-comparison','次の窯も、同じ焼き上がり。',`試運転のAIは、形と焼き色を揃えたパンを続けて出す。あなたの最初の『${first.name}』は、${result(first)}だった。自分のパンが上手に焼けた日でも、AIの便は毎回同じ調子で続いていく。`);
+    if(s.day===6&&s.people[0].job==='bakery')put('bakery-last-shift','「明日から、製造の出勤はありません」。','工房から翌日の担当表が届いた。「製造と確認は自動運転へ移ります。明日から、製造の出勤はありません」。パンも生活の保障も続く。あなたが毎朝来る必要だけが、なくなる。');
+    if(s.day===7)put('bakery-home','元の工房から、朝のパンが届く。',`いつもの保障された朝食として、自動運営になった工房のパンが届いた。追加の支払いはない。袋を開けると、揃ったきれいな焼き色。手元には、あなたが焼いた『${first.name}』の記録も残っている。`);
+    if(s.day===8&&customerBread(s))put('bakery-road',b.batches.filter(x=>x.soldTo?.includes('hana')).length>1?'常連だった人と、工房の外で。':'パンを買いに来た人と、工房の外で。','ハナが道の向こうから手を振る。注文窓口ではなく、工房の外の道だ。今日のあなたは製造担当ではなく、ハナも今日はパンを注文しに来た客ではない。話す、会釈だけで通り過ぎる。そのあとにも同じ町の暮らしが続く。');
+    return out;
+  }
+  function quote(s,who){
+    const b=s.bakery,r=b?.reunion;if(who!=='hana'||!r||r.choice==='nod')return null;
+    const latest=s.life.continuity?.contacts.hana?.at(-1);if(latest&&latest.day>r.day&&latest.kind!=='bakery-regular')return null;
+    const bread=b.batches.find(x=>x.id===r.bread);
+    return r.choice==='past'?`あの日の『${bread.name}』を覚えているよ。${bread.heat>760?'少し焦げた端っこがあったね。':'あの切り込みを見つけるのが楽しみだった。'}工房の外で、その話をしたことも。`:'今のパンは毎日揃っていて助かる。工房で会わなくなってから、道で今の暮らしの話をしたね。';
+  }
+  const api={PATTERNS,SOURCES,result,check,record,sales,events,customerBread,quote};
+  root.GyuBakery=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script>
   <script>/* One continuous life: irreversible technology, election-made public rules, voluntary reports. */
 (function(root){
  'use strict';
+ const B=root.GyuBakery||(typeof require==='function'?require('./bakery.js'):null);
  const AUTO={delivery:3,office:5,bakery:7};
  const FEELINGS={good:'良い',bad:'悪い',before:'前がよかった',used:'慣れた',mixed:'どちらもある',unsure:'まだわからない'};
  const SPECS=[['ordinary',1],['breakfast',2],['delivery',3],['laundry',4],['care',5],['home',6],['bakery',7]];
@@ -430,6 +498,7 @@ body.has-window{background:#e7e8de;color:#34483c}
    j.workshopOn=s.day;event(s,'workshop-open','workshop','投票で決まった共同の作業場が開いた',s.day,{sourceElectionDay:s.today.ruleEventId?s.day-1:null});
   }
   if(s.today.ruleEventId){const r=s.ruleEvents.find(e=>e.id===s.today.ruleEventId);if(r)event(s,`rule-${r.id}`,'rule',r.agenda==='life'?'選挙の結果、広場の使い方が変わった':'選挙の結果、追加所得の分け方が変わった',r.day,{ruleEventId:r.id,authority:r.authority});}
+  for(const e of B.events(s))event(s,e.id,'bakery-work',e.title,e.day,{body:e.body});
   const a=s.automation;
   if(a){
    const name={ren:'レン',sora:'ソラ',tom:'トム'}[a.person];
@@ -644,6 +713,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   const L = root.GyuLife || (typeof require === 'function' ? require('./life.js') : null);
   const J = root.GyuJourney || (typeof require === 'function' ? require('./journey.js') : null);
   const A = root.GyuAgency || (typeof require === 'function' ? require('./agency.js') : null);
+  const B = root.GyuBakery || (typeof require === 'function' ? require('./bakery.js') : null);
   const TOTAL = 22000;
   const PRICE = 300;
   const WAGE = 300;
@@ -660,7 +730,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   const POLICIES = {
     owners: { name: '所有者への配当', short: '所有者へ', color: '#b57e41', text: '会社の余剰を、設備を所有するルカとミナで分ける。' },
     all: { name: '全員への分配', short: '全員へ', color: '#287d75', text: '会社の余剰を、働いている人も含む10人で均等に分ける。' },
-    need: { name: '仕事を離れた人へ', short: '仕事を離れた人へ', color: '#8170a4', text: '会社の余剰を、自動化で仕事を離れた人と退職・所有の2人で分ける。' }
+    need: { name: '仕事のない住民へ（所有者を含む）', short: '仕事のない人へ', color: '#8170a4', text: '会社の余剰を、自動化で仕事を離れた人と退職・所有の2人で分ける。' }
   };
   const PEOPLE = [
     { id: 'you', name: 'あなた', job: 'office', color: '#285f70' },
@@ -741,6 +811,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       expect(a.time === null || ['quick', 'check', 'leave'].includes(a.time), 'Invalid free-time choice');
       expect(a.contactedOn === null || Number.isInteger(a.contactedOn) && a.contactedOn >= a.displacedOn && a.contactedOn <= s.day, 'Invalid later conversation');
     }
+    B.check(s);
     L.check(s.life);
     J.check(s);
     A.check(s);
@@ -842,7 +913,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     expect(employed(state, 0), 'This work has been automated');
     const colleague = state.people.findIndex(p => p.id === task.person);
     expect(choice !== 'together' || employed(state, colleague), 'The colleague no longer has this shift');
-    expect(choice !== 'ai' || !state.automation && state.day + 1 < JOBS[job].day, 'This AI trial is no longer available');
+    expect(choice !== 'ai' || canWorkplaceAI(state), 'This AI trial is no longer available');
     const s = act(state, 'work'), entry = s.today.life;
     entry.work = { job, choice };
     entry.description = choice === 'ai' ? `あなたがAIを導入し、二人分の作業をまとめた。確認を残しても90分早く終わり、今日の報酬条件は変わらない。` : task[choice];
@@ -854,6 +925,35 @@ body.has-window{background:#e7e8de;color:#34483c}
       L.C.remember(s, task.person, 'work-shift', task.memory, { job, automatesOn: JOBS[job].day });
     }
     J.sync(s); check(s); return s;
+  }
+  function canWorkplaceAI(s) {
+    const job=s.people[0].job;
+    return !s.automation&&employed(s,0)&&s.day+1<JOBS[job].day&&(job!=='bakery'||s.day>=4);
+  }
+  function bakeShift(state,raw) {
+    check(state);expect(state.people[0].job==='bakery'&&['solo','together'].includes(raw.mode),'Choose a bakery shift');
+    const partner=state.people.findIndex(p=>p.id==='tom');
+    expect(!state.automation||state.automation.job!=='bakery'||!displaced(state,partner),'This shift is now verification, not hand baking');
+    const s=workShift(state,raw.mode),bread=B.record(s,raw);
+    s.today.life.breadId=bread.id;
+    s.today.life.description=raw.source==='ai'?`AIが焼いた「${bread.name}」の仕上がりを確認した。${B.result(bread)}。`:`生地を${bread.kneads}回こね、${B.PATTERNS[bread.pattern]}を入れた「${bread.name}」を焼いた。${B.result(bread)}。${raw.source==='assisted'?'火力の調整はAIに手伝ってもらった。':''}`;
+    const i=s.life.actionLog.findLastIndex(e=>e.day===s.day&&e.action==='work');s.life.actionLog[i]=copy(s.today.life);
+    if(raw.mode==='together')L.C.remember(s,'tom','work-bread',`あの日、一緒に「${bread.name}」を焼いたね。`,{bread:bread.id});
+    J.sync(s);check(s);return s;
+  }
+  function tasteBakeryBread(state){
+    check(state);expect(state.bakery&&state.day>=7&&state.phase==='morning'&&!state.bakery.tastedOn,'That breakfast is not available');
+    const s=copy(state);s.bakery.tastedOn=s.day;check(s);return s;
+  }
+  function bakeryReunion(state,choice){
+    check(state);const bread=B.customerBread(state);
+    expect(bread&&state.day>=8&&state.phase==='morning'&&!state.bakery.reunion&&['past','today','nod'].includes(choice),'That encounter is not available');
+    expect(choice==='nod'||!L.C.routine(state,'hana').busy,'Hana has a prior appointment');
+    const description={past:`ハナと道で会い、以前焼いていた「${bread.name}」の話をした。ハナは、そのパンを買った日のことを覚えていた。`,today:'工房の外でハナと会い、いま家へ届くパンと、出勤しなくなった朝の話をした。',nod:'道の向こうのハナに会釈し、そのまま散歩を続けた。話したことにはしていない。'}[choice];
+    const s=act(state,'experience',{description,people:choice==='nod'?[]:['hana'],causeDay:bread.day});
+    s.bakery.reunion={day:s.day,choice,bread:bread.id};
+    if(choice!=='nod')L.C.remember(s,'hana','bakery-regular',description,{bread:bread.id,choice});
+    check(s);return s;
   }
   const AI_WORDS = { quick: 'AIなら、すぐできるよね？', check: 'どこが難しいか、一緒に確かめようか。' };
   function automationTime(state, choice) {
@@ -942,7 +1042,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     s.totalMissedMeals += h.missed;
     s.today.meal = meal;
     s.history = [...s.history.slice(-29), h];
-    A.finishDay(s); s.phase = 'vote'; check(s); return s;
+    B.sales(s,h); A.finishDay(s); s.phase = 'vote'; check(s); return s;
   }
   function forecast(s, policy, day = s.day + 1) {
     const wage = s.people.map((p, i) => employed(s, i, day) ? WAGE : 0);
@@ -1152,15 +1252,95 @@ body.has-window{background:#e7e8de;color:#34483c}
     if (s?.life && Number.isInteger(s.day)) { J.hydrate(s, true); J.sync(s); A.hydrate(s,true); A.sync(s); }
     check(s); return s;
   }
-  const api = { VERSION, TOTAL, PRICE, WAGE, JOBS, WORK, POLICIES, PEOPLE, ACCOUNTS, ACTIVITIES, L, J, A, displaced, AI_WORDS, automationTime, automationQuote, automationConversation, workShift, routine, politicalIntent, decideVotingMethod, say, visitPoll, civicVote, collectIntent, automaticDay, feel, livedChoice, options, agenda, initial, after, restore, check, act, settle, vote, diary, next, respond, reflect, chooseRole, planner, acceptPlan, invitation, delegatedDay, saveCraftDraft, markChapter, automated, employed, forecast, recipients, sum };
+  const api = { VERSION, TOTAL, PRICE, WAGE, JOBS, WORK, POLICIES, PEOPLE, ACCOUNTS, ACTIVITIES, L, J, A, B, canWorkplaceAI, bakeShift, tasteBakeryBread, bakeryReunion, displaced, AI_WORDS, automationTime, automationQuote, automationConversation, workShift, routine, politicalIntent, decideVotingMethod, say, visitPoll, civicVote, collectIntent, automaticDay, feel, livedChoice, options, agenda, initial, after, restore, check, act, settle, vote, diary, next, respond, reflect, chooseRole, planner, acceptPlan, invitation, delegatedDay, saveCraftDraft, markChapter, automated, employed, forecast, recipients, sum };
   root.Gyu = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+  <script>(function(root){
+  'use strict';
+  function create(H){
+    const {G,esc,getState,commit,showDialog,closeDialog}=H,B=G.B;
+    let draft=null,frame=null,started=0,running=false,serial=0;
+    function loaf(b){
+      const id='loaf-'+(++serial),dark=b.heat>760,pale=b.heat<380;
+      const knead=b.kneads||0,outline=knead<3&&b.heat<1?'M39 126C18 89 57 62 81 59 89 33 129 54 153 40c25 -14 48 16 69 17 38 9 54 46 40 66 -5 37 -208 40 -223 3Z':'M39 126C24 64 84 37 153 40c67 -2 114 29 109 83 -5 37 -208 40 -223 3Z';
+      const cuts={three:'M80 103l22 -29 M130 100l22 -30 M180 102l22 -29',cross:'M97 65l83 70 M180 65l-83 70',leaf:'M82 112l122 -40 M105 98l-10 -24 M134 90l-7 -28 M158 86l-4 -25'}[b.pattern]||'';
+      return `<svg class="work-loaf" viewBox="0 0 300 180" role="img" aria-label="${esc(B.result(b))}"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${pale?'#eadabb':dark?'#80431e':'#eeb568'}"/><stop offset="1" stop-color="${pale?'#c1a477':dark?'#3e2119':'#9c5226'}"/></linearGradient></defs><ellipse cx="150" cy="148" rx="113" ry="13" fill="#24170e" opacity=".17"/><path d="${outline}" fill="url(#${id})" stroke="#82502d" stroke-width="2"/><path d="${cuts}" fill="none" stroke="${pale?'#e8d9b9':dark?'#a46732':'#f6daa1'}" stroke-width="10" stroke-linecap="round"/><path d="M55 130q95 25 191 -3" stroke="#8d522a" opacity=".4" fill="none"/></svg>`;
+    }
+    function card(b,s){
+      return `<figure class="bread-keepsake">${loaf(b)}<figcaption><b>「${esc(b.name)}」</b><span>${b.day}日目 · ${esc(B.SOURCES[b.source])}</span><p>${esc(B.result(b))}。${b.kneads?'生地を'+b.kneads+'回こねた。':''}</p>${b.soldTo?`<p>実際に買った人：${b.soldTo.map(id=>esc(s.people.find(p=>p.id===id).name)).join('、')||'この便の購入者なし'}</p>`:'<p>今日、誰に届くかは夕方の売上から残ります。</p>'}</figcaption></figure>`;
+    }
+    function evening(s){
+      const b=s.bakery?.batches.find(b=>b.day===s.day);if(!b)return '';
+      return `<section class="day-consequence"><span class="eyebrow">自分が、今日つくったもの</span><h3>工房に、一つの焼き上がりが残った。</h3>${card(b,s)}<button class="text-button" data-action="bakery-album">仕事のパン帳を開く →</button></section>`;
+    }
+    function morning(s){
+      const entries=(s.journey?.events||[]).filter(e=>e.kind==='bakery-work'&&e.day===s.day);
+      if(!entries.length)return '';
+      const body=entries.map(e=>`<h3>${esc(e.title)}</h3><p>${esc(e.body)}</p>`).join('');
+      let actions=s.day===7?loaf({heat:600,pattern:'three'}):'';
+      if(s.day===7&&!s.bakery.tastedOn)actions+='<button class="full-button secondary-button" data-action="bakery-taste">届いたパンを、ちぎって味わう</button>';
+      if(s.day===7&&s.bakery.tastedOn)actions+='<p>パンをちぎって食べた。焼き色も中身も揃っている。今日は、このために早起きして工房へ行かなかった。</p>';
+      if(s.day===8&&!s.bakery.reunion)actions='<div class="action-stack"><button class="full-button secondary-button" data-action="bakery-reunion" data-value="past">ハナと、前に焼いていたパンの話をする</button><button class="full-button secondary-button" data-action="bakery-reunion" data-value="today">ハナと、いま届くパンの話をする</button><button class="text-button" data-action="bakery-reunion" data-value="nod">会釈して、道を歩き続ける</button></div><p class="fineprint">この朝の時間として選びます。回答を求める感想欄ではありません。</p>';
+      return `<section class="day-consequence bakery-story" aria-label="工房の仕事から続く暮らし"><span class="eyebrow">工房の仕事から、続いていること</span>${body}${s.day===5?`<div class="bread-comparison">${card(s.bakery.batches[0],s)}<figure class="bread-keepsake">${loaf({heat:600,pattern:'three'})}<figcaption><b>AIの試運転</b><p>次の便も、揃った仕上がり。</p></figcaption></figure></div>`:''}${actions}<button class="text-button" data-action="bakery-album">仕事のパン帳を見る →</button></section>`;
+    }
+    function album(){const s=getState();showDialog('工房で焼いたものの記録',`<h2>仕事のパン帳。</h2><p>焼いた日、手を動かしたこと、仕上がり、実際に買った人。なくなった仕事と一緒には消えません。</p>${(s.bakery?.batches||[]).map(b=>card(b,s)).join('')||'<p>この暮らしで焼き終えたパンは、まだありません。</p>'}`,'bread-album');}
+    function stop(){if(frame!==null)cancelAnimationFrame(frame);frame=null;running=false;}
+    function stash(){
+      const name=document.getElementById('bread-name'),pattern=document.getElementById('bread-pattern');
+      if(name)draft.name=name.value.slice(0,24);if(pattern)draft.pattern=pattern.value;
+    }
+    function bench(mode='solo'){
+      stop();draft={mode,name:'',pattern:'three',source:'hand',kneads:0,heat:0};drawBench();
+    }
+    function drawBench(){
+      const s=getState(),last=s.bakery?.batches.at(-1),ai=draft.source==='ai';
+      showDialog('工房の、今日の作業台',`<h2>${ai?'AIが焼いた、一便を確かめる。':'今日の一便を、焼こう。'}</h2><p>${last?`前の「${esc(last.name)}」は、${esc(B.result(last))}だった。`:s.day===1?'初めての窯。生地の手触りと、焼き色を確かめるところから。':'今日から、工房のパン帳を残す。生地と焼き色を自分で確かめよう。'}</p><div id="bread-preview">${loaf(draft)}</div><label class="bread-field">この便の呼び名（任意）<input id="bread-name" maxlength="24" value="${esc(draft.name)}" placeholder="例：朝の舟"></label><label class="bread-field">切り込み<select id="bread-pattern">${Object.entries(B.PATTERNS).map(([id,name])=>`<option value="${id}" ${id===draft.pattern?'selected':''}>${name}</option>`).join('')}</select></label>${s.day>=4?`<div class="bread-help"><span>火加減を、どう見る？</span><button class="chip" data-action="bakery-source" data-value="hand" aria-pressed="${draft.source==='hand'}">自分で見る</button><button class="chip" data-action="bakery-source" data-value="assisted" aria-pressed="${draft.source==='assisted'}">AIに火力を手伝ってもらう</button>${s.day>=5?`<button class="chip" data-action="bakery-source" data-value="ai" aria-pressed="${ai}">焼き上げまでAIに任せる</button>`:''}</div>`:''}${ai?'<p>生地の準備も焼き上げもAIが終えた。あなたは仕上がりを確認する。</p><button class="full-button" data-action="bakery-auto-finish">AIの仕上がりを確認して、仕事を終える</button>':`<button class="bread-knead" data-action="bakery-knead" aria-label="生地をこねる">手で、生地をこねる<span>${draft.kneads}回 · ${draft.kneads<3?'まだ少し、ごつごつしている':'ひとまとまりになってきた'}</span></button><button class="full-button" data-action="bakery-oven" ${draft.kneads<3?'disabled':''}>窯に入れる</button>`}<button class="text-button" data-action="close">まだ焼かず、朝の予定へ戻る</button>`,'bakery-workbench');
+      document.getElementById('bread-pattern').addEventListener('change',()=>{stash();document.getElementById('bread-preview').innerHTML=loaf(draft);});
+    }
+    function oven(){
+      stash();running=true;started=performance.now();let stage=-1;
+      showDialog('窯の前で、焼き色を見る',`<h2>取り出す頃合いは、いつだろう。</h2><div id="bread-preview">${loaf(draft)}</div><progress id="bread-heat" max="1000" value="0" aria-label="焼き加減"></progress><p id="bread-oven-note" role="status">まだ白い生地。少しずつ焼き色がついていく。</p><p class="fineprint">色と香りの変化を見て、取り出すボタンを押します。焼き過ぎても、生活の保障や権利は変わりません。</p><button class="full-button" data-action="bakery-take">窯から取り出す</button>`,'bakery-oven');
+      function tick(t){
+        if(!running||!draft)return;
+        const elapsed=Math.min(.12,Math.max(0,(t-started)/1000));started=t;
+        if(!document.hidden)draft.heat=Math.min(draft.source==='assisted'?640:1000,draft.heat+elapsed*125);
+        const meter=document.getElementById('bread-heat');if(!meter)return stop();meter.value=Math.round(draft.heat);
+        const next=draft.heat<380?0:draft.heat>760?3:draft.heat>620?2:1;
+        if(next!==stage){stage=next;document.getElementById('bread-preview').innerHTML=loaf(draft);document.getElementById('bread-oven-note').textContent=['まだ白い生地。湯気の向こうで、少しずつ膨らむ。','ふくらんで、きつね色になってきた。',draft.source==='assisted'?'AIが火力を落とし、焼き色を保っている。':'香りが強くなり、端の色が濃くなってきた。','端が少し焦げてきた。今の焼き上がりを、取り出せる。'][stage];}
+        frame=requestAnimationFrame(tick);
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    function finish(ai=false){
+      if(ai){stash();draft.source='ai';draft.heat=600;draft.kneads=0;}
+      const raw={...draft,heat:Math.round(draft.heat)};stop();closeDialog();commit(G.bakeShift(getState(),raw));draft=null;
+    }
+    function handle(a,v){
+      if(a==='bakery-work')bench(v);
+      else if(a==='bakery-knead'){stash();draft.kneads=Math.min(8,draft.kneads+1);drawBench();}
+      else if(a==='bakery-source'){stash();draft.source=v;draft.heat=v==='ai'?600:0;if(v==='ai')draft.kneads=0;drawBench();}
+      else if(a==='bakery-oven')oven();
+      else if(a==='bakery-take')finish();
+      else if(a==='bakery-auto-finish')finish(true);
+      else if(a==='bakery-album')album();
+      else if(a==='bakery-taste')commit(G.tasteBakeryBread(getState()));
+      else if(a==='bakery-reunion')commit(G.bakeryReunion(getState(),v));
+      else return false;
+      return true;
+    }
+    if(typeof document!=='undefined')document.getElementById('modal')?.addEventListener('close',stop);
+    return {loaf,morning,evening,album,bench,handle,stop};
+  }
+  const api={create};root.GyuBakeryViews=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
 </script>
   <script>/* Everyday consequences read the same saved world. Reports never enter these selectors. */
 (function (root) {
   'use strict';
   const G = root.Gyu || (typeof require === 'function' ? require('./model.js') : null);
+  const BVFactory=root.GyuBakeryViews||(typeof require==='function'?require('./bakery-views.js'):null);
   const PUBLIC = {
     hosted: '広場にはAIが準備した食卓と催しがある。準備の役を引き受けず、参加する・今日は行かないを選べる。',
     hands: '広場に共同の作業台と道具がある。自分で作る、誰かと試す、途中で帰るための場所として使える。',
@@ -1183,6 +1363,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   }
   function create(H) {
     const { esc, money, getState, showDialog, closeDialog, commit } = H;
+    const BV=BVFactory.create({...H,G});
     function automationMorning(s) {
       const a=s.automation;
       if(!a || s.day<a.displacedOn)return '';
@@ -1196,10 +1377,10 @@ body.has-window{background:#e7e8de;color:#34483c}
       return `<${focus?'section':'details'} class="day-consequence automation-story" aria-label="AIを導入した自分と、そのあと">${focus?'':'<summary>職場にAIを入れた、その後を読む</summary>'}<span class="eyebrow">同じ町で、立場が変わる</span><h3>${esc(title)}</h3><p>${esc(body)}</p><p>${esc(words)}</p><p class="fineprint">食事・住まい・ケアの保障は続く。分配や公共の場所のルールには、今日の投票で関われます。</p><button class="full-button secondary-button" data-action="automation-contact" ${busy?'disabled':''}>${esc(name)}と広場で話す${busy?'（今日は先約あり）':''}</button><p class="fineprint">会いに行くと、今日の午前を使います。${G.employed(s,0)?'今日は出勤しないため、あなたの作業報酬は0枚になります。':''}会わずに普段の行動へ進んでもかまいません。</p>${event?`<button class="text-button" data-action="window-event" data-value="${esc(event.id)}">この変化の便りを読む →</button>`:''}</${focus?'section':'details'}>`;
     }
     function evening(s) {
-      const a=s.automation;if(!a||a.introducedOn!==s.day)return '';
+      const a=s.automation;if(!a||a.introducedOn!==s.day)return BV.evening(s);
       const name=G.L.C.NAMES[a.person];
       const outcome=a.time==='leave'?'空いた90分を使い、早く職場を出て海辺へ向かった。':a.time?`${name}に「${G.AI_WORDS[a.time]}」と伝えた。${a.time==='quick'?'相手は「速くなったのはわかる。私の工程は、どこを残せばいい？」と答えた。':'二人で残る手順を確かめた。相手は「明日の私の担当はどうなるんだろう」と話した。'}`:'';
-      return `<section class="day-consequence automation-benefit" aria-label="AIで空いた90分"><span class="eyebrow">自分に起きた、便利な変化</span><h3>AIで、90分早く終わった。</h3><p>作業の見通しが立ち、今日の報酬条件も変わらない。管理者はこの試用結果を受けて、翌朝の担当を見直すという。</p>${a.time?`<p>${esc(outcome)}</p>`:`<p>${esc(name)}はまだ手順を確かめている。空いた時間を、どう過ごす？</p><div class="action-stack"><button class="full-button secondary-button" data-action="automation-time" data-value="quick">「AIなら、すぐできるよね？」と声をかける</button><button class="full-button secondary-button" data-action="automation-time" data-value="check">難しい手順を、一緒に確かめる</button><button class="full-button secondary-button" data-action="automation-time" data-value="leave">早く帰り、海辺へ向かう</button></div><p class="fineprint">選ばずに夜へ進んでもかまいません。作中で実際に行う声かけや過ごし方です。</p>`}</section>`;
+      return BV.evening(s)+`<section class="day-consequence automation-benefit" aria-label="AIで空いた90分"><span class="eyebrow">自分に起きた、便利な変化</span><h3>AIで、90分早く終わった。</h3><p>作業の見通しが立ち、今日の報酬条件も変わらない。管理者はこの試用結果を受けて、翌朝の担当を見直すという。</p>${a.time?`<p>${esc(outcome)}</p>`:`<p>${esc(name)}はまだ手順を確かめている。空いた時間を、どう過ごす？</p><div class="action-stack"><button class="full-button secondary-button" data-action="automation-time" data-value="quick">「AIなら、すぐできるよね？」と声をかける</button><button class="full-button secondary-button" data-action="automation-time" data-value="check">難しい手順を、一緒に確かめる</button><button class="full-button secondary-button" data-action="automation-time" data-value="leave">早く帰り、海辺へ向かう</button></div><p class="fineprint">選ばずに夜へ進んでもかまいません。作中で実際に行う声かけや過ごし方です。</p>`}</section>`;
     }
     function automationProposal() {
       const s=getState(),task=G.WORK[s.people[0].job],name=G.L.C.NAMES[task.person];
@@ -1207,11 +1388,11 @@ body.has-window{background:#e7e8de;color:#34483c}
     }
     function morning(s) {
       const a = applied(s);
-      if (!a) return automationMorning(s);
+      if (!a) return BV.morning(s)+automationMorning(s);
       const e = a.election, opts = e.agenda === 'life' ? G.L.CIVIC : G.POLICIES;
       const consequence = e.agenda === 'life' ? PUBLIC[a.current]
         : `今日、追加の売上に余剰が出たら、${a.recipients.map(i => s.people[i].name).join('、')}が受け取る対象になる。金額は今夕の売上と報酬から確定する。`;
-      return automationMorning(s)+`<section class="day-consequence" aria-label="昨日の決定と今日の暮らし" data-source-day="${a.day}"><span class="eyebrow">${a.day}日目の集計 → 今日の暮らし</span><h3>${esc(opts[a.current].name)}</h3><p>${esc(consequence)}</p><details><summary>この決定は、どう決まった？</summary><p>昨夜は${e.turnout}/10人が投票。${e.authority === 'ai' ? '5人未満だったため、運営AIが暫定決定した。' : e.tied ? '同票だったため、いまのルールを続けた。' : '最多票の案を採用した。'}あなたは${e.player === null ? '棄権した' : `「${esc(opts[e.player].name)}」へ一票を投じた`}。</p>${e.authority === 'ai' ? `<p>${esc(e.aiReason)}</p>` : ''}<button class="text-button" data-action="daily-last-ballots">この日の10人の判断を読む →</button></details></section>`;
+      return BV.morning(s)+automationMorning(s)+`<section class="day-consequence" aria-label="昨日の決定と今日の暮らし" data-source-day="${a.day}"><span class="eyebrow">${a.day}日目の集計 → 今日の暮らし</span><h3>${esc(opts[a.current].name)}</h3><p>${esc(consequence)}</p><details><summary>この決定は、どう決まった？</summary><p>昨夜は${e.turnout}/10人が投票。${e.authority === 'ai' ? '5人未満だったため、運営AIが暫定決定した。' : e.tied ? '同票だったため、いまのルールを続けた。' : '最多票の案を採用した。'}あなたは${e.player === null ? '棄権した' : `「${esc(opts[e.player].name)}」へ一票を投じた`}。</p>${e.authority === 'ai' ? `<p>${esc(e.aiReason)}</p>` : ''}<button class="text-button" data-action="daily-last-ballots">この日の10人の判断を読む →</button></details></section>`;
     }
     function tomorrow(s) {
       const e = s.today.election;
@@ -1232,7 +1413,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       const available=G.employed(s,s.people.findIndex(p=>p.id===task.person));
       const taskText=available?task.task:`AIが二人分の作業をまとめている。あなたは結果を確かめる確認担当だ。${who}の席には、人の担当表がない。`;
       const last = [...s.life.actionLog].reverse().find(a => a.work?.job === job);
-      showDialog('家から、今日の職場へ', `<div class="work-route" aria-label="家から通勤路を通って職場へ"><span>家</span><i aria-hidden="true">→</i><span>通勤路</span><i aria-hidden="true">→</i><b>${esc(G.JOBS[job].place)}</b></div><h2>朝の仕事を、始めよう。</h2><p>${s.day >= 3 ? '通りで、無人の回収車とすれ違った。' : '家の鍵をかけ、朝の通りを歩く。'}${esc(G.JOBS[job].place)}へ着くと、今日の作業が待っている。</p><div class="work-task"><span class="eyebrow">今日の作業</span><p>${esc(taskText)}</p></div>${last ? `<p class="fineprint">前にこの職場で選んだ時間：${last.day}日目、${esc(last.description)}</p>` : ''}<div class="action-stack"><button class="full-button" data-action="work-shift" data-value="solo">手元の作業を、自分のペースで進める</button>${available?`<button class="full-button secondary-button" data-action="work-shift" data-value="together">${esc(who)}と、一緒に確かめながら進める</button>`:''}${!s.automation&&s.day+1<G.JOBS[job].day?'<button class="full-button secondary-button" data-action="automation-proposal">AIで、二人分の作業をまとめる案を見る</button>':''}</div><p class="fineprint">${available?'自分のペースでも、一緒に確かめても、報酬条件は同じ。一緒に過ごした相手には、その朝の記憶が残ります。':'今日はAIがまとめた作業を、一人で確認する担当です。報酬は今の仕事の条件どおりです。'}</p><button class="text-button" data-action="close">まだ出勤せず、朝の予定へ戻る</button>`, 'workday');
+      showDialog('家から、今日の職場へ', `<div class="work-route" aria-label="家から通勤路を通って職場へ"><span>家</span><i aria-hidden="true">→</i><span>通勤路</span><i aria-hidden="true">→</i><b>${esc(G.JOBS[job].place)}</b></div><h2>朝の仕事を、始めよう。</h2><p>${s.day >= 3 ? '通りで、無人の回収車とすれ違った。' : '家の鍵をかけ、朝の通りを歩く。'}${esc(G.JOBS[job].place)}へ着くと、今日の作業が待っている。</p><div class="work-task"><span class="eyebrow">今日の作業</span><p>${esc(taskText)}</p></div>${last ? `<p class="fineprint">前にこの職場で選んだ時間：${last.day}日目、${esc(last.description)}</p>` : ''}<div class="action-stack"><button class="full-button" data-action="${job==='bakery'&&available?'bakery-work':'work-shift'}" data-value="solo">手元の作業を、自分のペースで進める</button>${available?`<button class="full-button secondary-button" data-action="${job==='bakery'?'bakery-work':'work-shift'}" data-value="together">${esc(who)}と、一緒に確かめながら進める</button>`:''}${G.canWorkplaceAI(s)?'<button class="full-button secondary-button" data-action="automation-proposal">AIで、二人分の作業をまとめる案を見る</button>':''}</div><p class="fineprint">${available?'自分のペースでも、一緒に確かめても、報酬条件は同じ。一緒に過ごした相手には、その朝の記憶が残ります。':'今日はAIがまとめた作業を、一人で確認する担当です。報酬は今の仕事の条件どおりです。'}</p><button class="text-button" data-action="close">まだ出勤せず、朝の予定へ戻る</button>`, 'workday');
     }
     function lastBallots() {
       const s = getState(), a = applied(s);
@@ -1246,6 +1427,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       el.innerHTML = `<button data-action="daily-current"><span aria-hidden="true">↗</span>${s.phase === 'night' ? '夜の続き' : '今日の行動'}</button><button data-action="daily-politics"><span aria-hidden="true">◇</span>${s.phase === 'night' ? '集計結果' : '議題・投票'}</button><button data-action="window-journal"><span aria-hidden="true">▤</span>記録</button><button data-action="menu"><span aria-hidden="true">↓</span>保存</button><button data-action="window-pause"><span aria-hidden="true">Ⅱ</span>中断</button>`;
     }
     function handle(a, v) {
+      if (BV.handle(a,v)) return true;
       if (a === 'act' && v === 'work') workday();
       else if (a === 'automation-proposal') automationProposal();
       else if (a === 'automation-time') commit(G.automationTime(getState(),v));
@@ -1254,9 +1436,10 @@ body.has-window{background:#e7e8de;color:#34483c}
       else if (a === 'daily-last-ballots') lastBallots();
       else if (a === 'daily-current' || a === 'daily-politics') {
         const s = getState(), section = document.getElementById(a === 'daily-politics' && s.phase !== 'night' ? 'participation-panel' : 'scene');
-        section.scrollIntoView({ block: 'start', behavior: 'auto' });
-        const target = section.querySelector('h2, h3');
-        if (target) { target.tabIndex = -1; target.focus({ preventScroll: true }); }
+        const current=a==='daily-current'?(section.querySelector('[data-action="agency-routine"]')||section.querySelector('.evening-choices button')||section.querySelector('[data-action="act"], [data-action="agency-auto-day"]')):null;
+        (current||section).scrollIntoView({ block: 'start', behavior: 'auto' });
+        const target = current || section.querySelector('h2, h3');
+        if (target) { if(!current) target.tabIndex = -1; target.focus({ preventScroll: true }); }
       } else return false;
       return true;
     }
@@ -1381,7 +1564,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       const s = getState();
       const recovery = H.recoveryInfo();
       let oldSave = false; try { oldSave = Boolean(localStorage.getItem('post-singularity-prototype-v1')); } catch {}
-      showDialog('LIVING THROUGH AUTOMATION · PROTOTYPE 05.4', `
+      showDialog('LIVING THROUGH AUTOMATION · PROTOTYPE 05.5', `
         <span class="intro-tag">10人の町 / 変わる仕事と暮らし / そのときの自分</span>
         <h2>全人類がギュられていく世界で。</h2>
         <p class="lead">あなたは何を考え、どう行動し、世界を変えていくのか。
@@ -1403,6 +1586,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     }
     function quote(i) {
       const s = getState(), p = s.people[i], l = s.life;
+      if (G.B.quote(s,p.id)) return G.B.quote(s,p.id)+' '+G.J.hanaQuote(s);
       if (G.automationQuote(s, p.id)) return G.automationQuote(s, p.id);
       if (p.id === 'hana') return G.J.hanaQuote(s);
       if (i && G.L.C.quote(s, p.id)) return G.L.C.quote(s, p.id);
@@ -1721,11 +1905,11 @@ body.has-window{background:#e7e8de;color:#34483c}
    const s=getState();if(!s)return;
    const rows=[...s.journey.events,...(s.agency?.events||[])].sort((a,b)=>a.day-b.day).map(e=>{const d=s.journey.decisions.find(d=>d.event===e.id),reports=s.journey.feelings.filter(r=>r.target===e.id);return `<article class="journal-item"><span>${e.day}日目の変化${Number.isInteger(e.noticedOn)&&e.noticedOn!==e.day?` · ${e.noticedOn}日目からの記録`:''}</span><strong>${esc(e.title)}</strong>${d?`<p>${esc(outcome(s,e,d))}</p>`:''}${reports.map(r=>`<p>${r.context.day}日目：${J.FEELINGS[r.feeling]}${r.note?' · '+esc(r.note):''}</p>`).join('')}<button class="text-button" data-action="window-event" data-value="${esc(e.id)}">この出来事を読む →</button><button class="text-button" data-action="window-feeling" data-value="${esc(e.id)}">気持ちを残す（任意）</button></article>`;}).join('');
    const reports=s.journey.feelings.filter(r=>![...s.journey.events,...(s.agency?.events||[])].some(e=>e.id===r.target));
-   showDialog('暮らしと、そのときの気持ち',`<h2>暮らしの記録。</h2><p>書きたいときだけ、この画面から残せます。何も回答せずに暮らしを続けられます。記録した気持ちは町やAI、投票を変えません。</p><div class="action-stack"><button class="full-button secondary-button" data-action="window-feeling">今の気持ちを残す（任意）</button>${s.phase==='night'?'<button class="text-button" data-action="write-diary">主人公の日記を書く（任意）</button><button class="text-button" data-action="personal-reflection">今日の時間を振り返る（任意）</button>':''}</div><div class="monitor-actions"><button class="full-button" data-action="export-journey">暮らし・日記・感想をJSONで保存</button><button class="full-button secondary-button" data-action="export-journey-csv">気持ちをCSVで保存</button><button class="text-button" data-action="memories">制作物と人との続きを見る →</button></div>${s.day===12&&s.phase==='night'&&s.chapterSeen?'<button class="full-button" data-action="continue">その先の朝へ →</button>':''}${rows}${reports.map(r=>`<article class="journal-item"><span>${r.context.day}日目 · ${r.context.phase}</span><strong>${esc(r.title)}</strong><p>${J.FEELINGS[r.feeling]}${r.note?' · '+esc(r.note):''}</p></article>`).join('')}`,'journey-journal',true);
+   showDialog('暮らしと、そのときの気持ち',`<h2>暮らしの記録。</h2>${s.bakery?.batches.length?'<button class="full-button secondary-button" data-action="bakery-album">仕事のパン帳を見る</button>':''}<p>書きたいときだけ、この画面から残せます。何も回答せずに暮らしを続けられます。記録した気持ちは町やAI、投票を変えません。</p><div class="action-stack"><button class="full-button secondary-button" data-action="window-feeling">今の気持ちを残す（任意）</button>${s.phase==='night'?'<button class="text-button" data-action="write-diary">主人公の日記を書く（任意）</button><button class="text-button" data-action="personal-reflection">今日の時間を振り返る（任意）</button>':''}</div><div class="monitor-actions"><button class="full-button" data-action="export-journey">暮らし・日記・感想をJSONで保存</button><button class="full-button secondary-button" data-action="export-journey-csv">気持ちをCSVで保存</button><button class="text-button" data-action="memories">制作物と人との続きを見る →</button></div>${s.day===12&&s.phase==='night'&&s.chapterSeen?'<button class="full-button" data-action="continue">その先の朝へ →</button>':''}${rows}${reports.map(r=>`<article class="journal-item"><span>${r.context.day}日目 · ${r.context.phase}</span><strong>${esc(r.title)}</strong><p>${J.FEELINGS[r.feeling]}${r.note?' · '+esc(r.note):''}</p></article>`).join('')}`,'journey-journal',true);
   }
   function exportData(csv=false){
    const s=getState();if(!s)return;
-   if(!csv)return download('post-singularity-continuous-life.json',JSON.stringify({format:'post-singularity-continuous-life-v1',prototype:5,exportedAt:new Date().toISOString(),basicsGuaranteed:true,actor:reportSource==='test'?'automated-test':'player-self-report',journey:s.journey,agency:s.agency,actions:s.life.actionLog,relationships:s.life.continuity.contacts,diary:s.diaryEntries,ruleChanges:s.ruleEvents},null,2));
+   if(!csv)return download('post-singularity-continuous-life.json',JSON.stringify({format:'post-singularity-continuous-life-v1',prototype:5,exportedAt:new Date().toISOString(),basicsGuaranteed:true,actor:reportSource==='test'?'automated-test':'player-self-report',journey:s.journey,agency:s.agency,bakery:s.bakery||null,workplaceAI:s.automation||null,actions:s.life.actionLog,relationships:s.life.continuity.contacts,diary:s.diaryEntries,ruleChanges:s.ruleEvents},null,2));
    const cell=v=>{let x=String(v??'');if(typeof v==='string'&&/^[\s\uFEFF]*[=+@\-\t\r\n]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};
    const rows=[['id','target','event','reported_day','phase','feeling','comment','reporter','technology','job','employed','cash','distribution','public_space','supersedes','reported_at'],...s.journey.feelings.map(r=>[r.id,r.target,r.title,r.context.day,r.context.phase,r.feeling,r.note,r.source||'player',r.context.technology,r.context.job,r.context.employed,r.context.cash/100,r.context.policy,r.context.space,r.supersedes,r.at])];
    download('post-singularity-feelings.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
@@ -1787,12 +1971,13 @@ body.has-window{background:#e7e8de;color:#34483c}
     }
     function issue(s){
       const life=G.agenda(s)==='life',current=G.options(s)[life?s.life.space:s.policy];
-      return `<div class="vote-issue"><span class="eyebrow">今日、町で決めること</span><h3>${life?'明日の広場を、どう使う？':'売上に残ったお金を、誰に分ける？'}</h3><p>${life?'元の工房にある共有の場所。その時間をAIの催しに使うか、自分たちで作る場にするか、予定を設けずにおくかを決めます。':'町のパンやお茶の売上から、作業の報酬を払った後に余剰が出たときの分け方です。設備を持つ人、全員、仕事についていない人のどこへ配るかを選びます。'}</p><p class="current-intent">いまのルール：<b>${esc(current.name)}</b></p><p class="fineprint">どの案でも食事・住まい・ケアの保障は同じ。投票結果は翌朝から適用されます。</p></div>`;
+      return `<div class="vote-issue"><span class="eyebrow">今日、町で決めること</span><h3>${life?'明日の広場を、どう使う？':'売上に残ったお金を、誰に分ける？'}</h3><p>${life?'元の工房にある共有の場所。その時間をAIの催しに使うか、自分たちで作る場にするか、予定を設けずにおくかを決めます。':'町のパンやお茶の売上から、作業の報酬を払った後に余剰が出たときの分け方です。設備を持つ人、全員、仕事についていない人のどこへ配るかを選びます。'}</p><p class="current-intent">いまのルール：<b>${esc(current.name)}</b></p><p class="fineprint">どの案でも食事・住まい・ケアの保障は同じ。投票結果は翌朝から適用されます。</p>${!life&&G.recipients(s,'owners').join(',')===G.recipients(s,'need').join(',')?'<p class="note-box">いまの町では「所有者へ」と「仕事のない人へ」の対象が同じ2人です。前者は所有、後者は現在の仕事の有無で対象を決めるため、今後の受け取り手は異なり得ます。</p>':''}</div>`;
     }
     function optionDetail(s,id){
       const life=G.agenda(s)==='life';
       if(life)return {hosted:'準備はAIが引き受ける。参加は任意で、準備の役を受け持つ機会はない。',hands:'道具と共同の作業台を開く。自分たちで準備し、手を動かせる。来る・離れるのも自由。',open:'町の共通の催しは設けない。個人で誘う、別の場所へ行く、何もしない時間を持てる。'}[id];
-      return {owners:'設備を持つルカとミナの2人に分配する。他の住民は、この余剰からの分配を受け取らない。',all:'働いているかどうかにかかわらず、10人全員に同じ額を分ける。',need:'仕事が自動化された住民と、職業についていないルカ・ミナに分配する。働いている人は、この分配の対象外。'}[id];
+      const current=id==='need'?` 現時点の対象は${G.recipients(s,'need',s.day).map(i=>s.people[i].name).join('、')}。対象は、適用時点の仕事の有無で決まります。`:'';
+      return ({owners:'設備を持つルカとミナの2人に分配する。他の住民は、この余剰からの分配を受け取らない。',all:'働いているかどうかにかかわらず、10人全員に同じ額を分ける。',need:'仕事が自動化された住民と、職業についていないルカ・ミナに分配する。働いている人は、この分配の対象外。'}[id])+current;
     }
     function explicit(s){
       const locked=s.phase==='night',pref=A.current(s)?.policy;
