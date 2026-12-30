@@ -16,6 +16,19 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css?v=05.5-video02">
   <script src="site.js?v=05.5-video02" defer></script>
+  <style>
+    .hero-copy { container-type: inline-size; min-width: 0; }
+    .hero #hero-title { font-size: clamp(22px, 8.8cqi, 50px); line-height: 1.5; margin: 0 0 24px; text-wrap: balance; }
+    .hero #hero-title span:last-child { color: var(--green); }
+    .hero-copy .hero-lead { line-height: 2; text-wrap: pretty; }
+    .hero-copy .hero-question { font: 400 clamp(16px, 4.3cqi, 22px)/1.7 var(--serif); color: var(--green); margin: 22px 0 30px; }
+    .hero-copy .eyebrow { color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+    .hero-tagline { margin-top: 5px; font: 400 clamp(15px, 4cqi, 20px)/1.6 var(--serif); }
+    .hero-copy .hero-actions { margin-top: 20px; }
+    .hero-copy .primary { font-size: 15px; }
+    html[lang=en] .hero #hero-title { font-size: clamp(25px, 8cqi, 44px); line-height: 1.25; }
+    @media (max-width: 720px) { .hero-copy .hero-lead { font-size: clamp(13px, 4cqi, 15px); } }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to the project">作品紹介へ進む</a>
@@ -32,11 +45,12 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">POST SINGULARITY <span>—</span> <span data-en="AN INDEPENDENT WORK IN PROGRESS">開発中の独立作品</span></p>
-          <h1 id="hero-title"><span data-en="As everyone’s">全人類が</span><span class="accent" data-en="work fades into AI,">ギュられていく</span><span data-en="what will you choose?">世界で。</span></h1>
-          <p class="hero-lead" data-en="Jobs disappear. Daily decisions are taken care of. Your needs are met—yet your part in the world is changing.">仕事がなくなる。日々の判断もいらなくなる。<br>暮らしは満ちているのに、自分の出番が消えていく。</p>
-          <p class="hero-question" data-en="What will you think, how will you act, and how will you change your world?">あなたは何を考え、どう行動し、世界を変えていくのか。</p>
-          <div class="hero-actions"><a class="button primary" href="play/?version=05.5" target="_blank" rel="noopener" data-en="Try the Web prototype ↗">Web試作を遊ぶ ↗</a><a data-paper-link class="text-link" href="concept-paper/" data-en="Read the concept paper →">コンセプトペーパーを読む →</a></div>
+          <h1 id="hero-title"><span data-en="Starting tomorrow,">明日から、仕事に</span><span data-en="you don’t have to come in to work.">来なくていいそうです。</span></h1>
+          <p class="hero-lead"><span data-en="You won’t have to worry about your paycheck.">給料の心配はいりません。</span><br><span data-en="Food, housing and health care are guaranteed.">食事も、住まいも、医療も保障されています。</span><br><span data-en="Society is far more prosperous than it was when you were working.">あなたが働いていた頃より、ずっと豊かな社会になりました。</span></p>
+          <p class="hero-question" data-en="So, what will you do tomorrow morning?">さて、明日の朝は何をしましょう。</p>
+          <p class="eyebrow" lang="en">POST SINGULARITY</p>
+          <p class="hero-tagline" data-en="In a world where AI takes over everyone’s work.">全人類がギュられていく世界で。</p>
+          <div class="hero-actions"><a class="button primary" href="play/?version=05.5" target="_blank" rel="noopener" data-en="Try life in this town">この町で暮らしてみる</a><a data-paper-link class="text-link" href="concept-paper/" data-en="Read the concept paper →">コンセプトペーパーを読む →</a></div>
           <p class="availability" data-en="Browser prototype 05.5 · Japanese · Opens in a new tab">ブラウザ試作05.5・日本語版／別のタブで開きます</p>
           <a class="film-jump" href="#teaser" data-en="Watch the 30-second concept film ↓">30秒のコンセプト映像を見る ↓</a>
         </div>
