@@ -70,7 +70,7 @@ body.has-window{background:#e7e8de;color:#34483c}
 <body>
   <header class="masthead">
     <a class="brand" href="#" aria-label="ポストシンギュラリティ ホーム"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><small>POST SINGULARITY</small><b>ポストシンギュラリティ</b></span></a>
-    <nav class="toolbar" aria-label="ゲームのメニュー"><span class="prototype">PROTOTYPE 05.3</span><button data-action="window-pause" class="quiet">中断</button><button data-action="ledger" class="quiet">家計簿</button><button data-action="window-journal" class="quiet">暮らしの記録</button><button data-action="menu" class="icon-button" aria-label="保存と遊び方">•••</button></nav>
+    <nav class="toolbar" aria-label="ゲームのメニュー"><span class="prototype">PROTOTYPE 05.4</span><button data-action="window-pause" class="quiet">中断</button><button data-action="ledger" class="quiet">家計簿</button><button data-action="window-journal" class="quiet">暮らしの記録</button><button data-action="menu" class="icon-button" aria-label="保存と遊び方">•••</button></nav>
   </header>
   <div id="save-warning" class="save-warning" hidden role="status"></div>
   <div id="boot-status" class="boot-status" role="status">ゲームを読み込んでいます。画面が整うまでお待ちください。<noscript>このゲームにはJavaScriptが必要です。</noscript></div>
@@ -258,7 +258,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     });
     life.reflections.forEach(r => ensure(Number.isInteger(r.day) && ['', ...Object.keys(AGAIN)].includes(r.again) && ['', ...Object.keys(AUTHORSHIP)].includes(r.authorship) && typeof r.note === 'string' && r.note.length <= 240, 'Invalid personal reflection'));
     life.actionLog.forEach(a => ensure(Number.isInteger(a.day) && typeof a.description === 'string' && a.description.length <= 500 && Array.isArray(a.people) && a.people.every(id => Boolean(C.NAMES[id])) && ['self', 'ai'].includes(a.plannedBy) && (a.method === null || Boolean(METHODS[a.method])) && Boolean(CIVIC[a.space]) && typeof a.roleLabel === 'string' && a.roleLabel.length <= 40, 'Invalid chosen-time record'));
-    life.actionLog.forEach(a => { if (a.work) ensure(a.action === 'work' && ['delivery', 'office', 'bakery'].includes(a.work.job) && ['solo', 'together'].includes(a.work.choice), 'Invalid workday record'); });
+    life.actionLog.forEach(a => { if (a.work) ensure(a.action === 'work' && ['delivery', 'office', 'bakery'].includes(a.work.job) && ['solo', 'together', 'ai'].includes(a.work.choice), 'Invalid workday record'); });
     life.projects.forEach(p => ensure(Array.isArray(p.sessions) && ['tom', 'ren', 'self', 'virtual'].includes(p.audience), 'Invalid preserved project'));
     life.roleHistory.forEach(r => ensure(Number.isInteger(r.day) && typeof r.from === 'string' && r.from.length <= 40 && typeof r.to === 'string' && r.to.length <= 40, 'Invalid role history'));
     for (const id of ['ren', 'tom', 'mina']) ensure(Number.isSafeInteger(life.meetings[id]) && life.meetings[id] >= 0, 'Invalid meeting record');
@@ -411,7 +411,7 @@ body.has-window{background:#e7e8de;color:#34483c}
  const technology=s=>Object.values(AUTO).filter(day=>s.day>=day).length;
  function context(s){
   const h=s.history.at(-1);
-  return {day:s.day,phase:s.phase,job:s.people[0].job,employed:s.day<AUTO[s.people[0].job],cash:s.cash[0],policy:s.policy,space:s.life.space,technology:technology(s),workshopOn:s.journey?.workshopOn||null,house:copy(s.journey?.house||{}),lastIncome:h?{day:h.day,wage:h.wages[0],share:h.shares[0]}:null};
+  return {day:s.day,phase:s.phase,job:s.people[0].job,employed:s.day<AUTO[s.people[0].job],cash:s.cash[0],policy:s.policy,space:s.life.space,...(s.automation?{workplaceAI:{person:s.automation.person,introducedOn:s.automation.introducedOn,time:s.automation.time,colleagueDisplaced:s.day>=s.automation.displacedOn,selfDisplaced:s.day>=AUTO[s.people[0].job],contactedOn:s.automation.contactedOn}}:{}),technology:technology(s),workshopOn:s.journey?.workshopOn||null,house:copy(s.journey?.house||{}),lastIncome:h?{day:h.day,wage:h.wages[0],share:h.shares[0]}:null};
  }
  function hydrate(s,legacy=false){
   if(!s.journey)s.journey={version:1,firstObservedDay:s.day,lastObservedDay:s.day,legacy,technology:technology(s),workshopOn:null,house:{breakfast:false,laundry:false,hub:false},events:[],decisions:[],feelings:[]};
@@ -430,9 +430,16 @@ body.has-window{background:#e7e8de;color:#34483c}
    j.workshopOn=s.day;event(s,'workshop-open','workshop','投票で決まった共同の作業場が開いた',s.day,{sourceElectionDay:s.today.ruleEventId?s.day-1:null});
   }
   if(s.today.ruleEventId){const r=s.ruleEvents.find(e=>e.id===s.today.ruleEventId);if(r)event(s,`rule-${r.id}`,'rule',r.agenda==='life'?'選挙の結果、広場の使い方が変わった':'選挙の結果、追加所得の分け方が変わった',r.day,{ruleEventId:r.id,authority:r.authority});}
+  const a=s.automation;
+  if(a){
+   const name={ren:'レン',sora:'ソラ',tom:'トム'}[a.person];
+   event(s,'workplace-ai','workplace-ai','あなたの提案で、職場にAIを入れた。',a.introducedOn,{body:'二人分の作業をまとめるAIを自分で導入した。確認を残しても90分早く終わり、今日の報酬条件は同じだった。'});
+   if(s.day>=a.displacedOn)event(s,'workplace-colleague','workplace-colleague',`${name}の担当が、担当表から消えた。`,a.displacedOn,{body:`あなたが導入したAIを受けて、管理者は${name}の担当を廃止した。生産と暮らしの保障は続くが、本人の作業報酬はここから0枚になった。あなたには出力を確認する担当が残っている。`});
+   if(s.day>=AUTO[s.people[0].job])event(s,'workplace-self','workplace-self',s.people[0].job===a.job?'今度は、あなたの確認担当もなくなった。':'転職した仕事も、AIへ移った。',AUTO[s.people[0].job],{body:`${s.people[0].job===a.job?'管理者から「その確認も、AIでできますよね」と通知が来た。新しいAIは確認まで引き受けた。':'転職先から「その仕事も、AIでできますよね」と通知が来た。移った先の工程もAIが引き受けるようになった。'}あなたのこの仕事の報酬も0枚になった。${a.time==='quick'?`${a.introducedOn}日目、あなたが${name}に口にした「AIなら、すぐできるよね？」という言葉が記録に残っている。`:''}これからの分配や過ごす場所は、引き続き投票で決められる。`});
+  }
   j.lastObservedDay=Math.max(j.lastObservedDay,s.day);return j;
  }
- function title(kind,s){return {ordinary:'いつもの仕事がある朝。',breakfast:'注文していない朝食。',delivery:s.people[0].job==='delivery'?'あなたの配達・回収の仕事も、ギュられた。':'レンとハナの仕事が、ギュられた。',laundry:'衣類もゴミも、無人で回収される朝。',care:'治らないと思っていた病気に、治療が見つかった。',home:'家事のための家から、物流につながる家へ。',bakery:'元の職場を、どんな場所にしよう。'}[kind]||kind;}
+ function title(kind,s){return {ordinary:'いつもの仕事がある朝。',breakfast:'注文していない朝食。',delivery:s.automation?.job==='delivery'?'無人の便が、町全体へ広がった。':s.people[0].job==='delivery'?'あなたの配達・回収の仕事も、ギュられた。':'レンとハナの仕事が、ギュられた。',laundry:'衣類もゴミも、無人で回収される朝。',care:'治らないと思っていた病気に、治療が見つかった。',home:'家事のための家から、物流につながる家へ。',bakery:'元の職場を、どんな場所にしよう。'}[kind]||kind;}
  function check(s){
   const j=s.journey;if(!j)return;
   expect(j.version===1&&Number.isInteger(j.firstObservedDay)&&j.firstObservedDay>=1&&j.firstObservedDay<=s.day&&Number.isInteger(j.lastObservedDay)&&j.lastObservedDay<=s.day,'Invalid continuous life');
@@ -485,6 +492,8 @@ body.has-window{background:#e7e8de;color:#34483c}
    workshop:'日々の選挙で共同の作業台が選ばれ、元のパン工房の前面も住民が使える場所になった。奥では自動生産が続く。\n\n後に催しの予定を変えても、導入された技術と、作った場所の履歴は消えない。',
    arrival:'これまでの仕事・制作物・約束・日記を持ち越して、この朝から暮らしが続く。新しい出来事とそのときの気持ちを、ここから記録する。過去に体験していない場面や感想は作り足していない。'
   };
+  if(e.kind==='delivery'&&s.automation?.person==='ren')bodies.delivery='レンの担当は、あなたが導入したAIで先に終わっていた。今日は配送と回収の全体が無人運行になり、ハナの担当もなくなった。'+(p.job==='delivery'?'あなたに残っていた確認担当も、今日からAIが引き受ける。':'')+'\n\nレンは古い配達鞄を持っている。生活の保障は続くが、出勤する朝は戻らない。';
+  if(e.kind==='bakery'&&s.automation?.person==='tom')bodies.bakery='トムの担当は、あなたが導入したAIで先に終わっていた。今日は工房の全体が自動運営になり、リナの担当もなくなった。生産は続く。元の工房をどんな場所にするか、毎晩の一票で決められる。';
   const labels={ordinary:['いつもの仕事へ出かける','ハナに便りを書いてから出勤する'],breakfast:['今朝は受け取り、準備を任せる','いつも通り、自分で用意する'],delivery:['レンと、前の配達路をゆっくり歩く','一人で、見慣れた道を眺める','今日は別の過ごし方を選ぶ'],laundry:['衣類の回収を任せてみる','手元に残す習慣も持っておく'],care:['ハナに会いに行き、話を聞く','便りを送る','今は静かに過ごせる時間を残す'],home:['受渡しの設備を生活に取り入れる','今の自宅の使い方を続ける'],bakery:['自動化された工房の様子を見る','今日は別の予定を選ぶ']};
   return {title:e.title,body:bodies[e.kind]||e.body||s.ruleEvents.find(r=>r.id===e.ruleEventId)?.reason||e.title,choices:(CHOICES[e.kind]||[]).map((id,i)=>({id,label:labels[e.kind][i]}))};
  }
@@ -687,11 +696,12 @@ body.has-window{background:#e7e8de;color:#34483c}
   const sum = a => a.reduce((n, x) => n + x, 0);
   const copy = s => JSON.parse(JSON.stringify(s));
   const automated = (job, day) => Boolean(job && day >= JOBS[job].day);
-  const employed = (s, i, day = s.day) => Boolean(s.people[i].job && !automated(s.people[i].job, day));
+  const displaced = (s, i, day = s.day) => Boolean(s.automation && s.automation.person === s.people[i].id && day >= s.automation.displacedOn);
+  const employed = (s, i, day = s.day) => Boolean(s.people[i].job && !automated(s.people[i].job, day) && !displaced(s, i, day));
   const recipients = (s, policy, day = s.day) => s.people.map((p, i) => i).filter(i => {
     if (policy === 'owners') return Boolean(s.people[i].owner);
     if (policy === 'all') return true;
-    return !s.people[i].job || automated(s.people[i].job, day);
+    return !employed(s, i, day);
   });
   function expect(condition, message) { if (!condition) throw new Error(message); }
   function split(amount, ids, offset = 0) {
@@ -724,6 +734,13 @@ body.has-window{background:#e7e8de;color:#34483c}
   }
   function check(s) {
     expect(s && s.version === VERSION, 'Different save version');
+    if (s.automation !== undefined) {
+      const a = s.automation;
+      expect(a && a.version === 1 && JOBS[a.job] && a.person === WORK[a.job].person, 'Invalid workplace AI episode');
+      expect(Number.isInteger(a.introducedOn) && a.introducedOn >= 1 && a.introducedOn <= s.day && a.displacedOn === a.introducedOn + 1 && a.displacedOn < JOBS[a.job].day, 'Invalid automation sequence');
+      expect(a.time === null || ['quick', 'check', 'leave'].includes(a.time), 'Invalid free-time choice');
+      expect(a.contactedOn === null || Number.isInteger(a.contactedOn) && a.contactedOn >= a.displacedOn && a.contactedOn <= s.day, 'Invalid later conversation');
+    }
     L.check(s.life);
     J.check(s);
     A.check(s);
@@ -820,16 +837,57 @@ body.has-window{background:#e7e8de;color:#34483c}
   }
   function workShift(state, choice) {
     check(state);
-    expect(['solo', 'together'].includes(choice), 'Choose how to work today');
+    expect(['solo', 'together', 'ai'].includes(choice), 'Choose how to work today');
     const job = state.people[0].job, task = WORK[job];
+    expect(employed(state, 0), 'This work has been automated');
+    const colleague = state.people.findIndex(p => p.id === task.person);
+    expect(choice !== 'together' || employed(state, colleague), 'The colleague no longer has this shift');
+    expect(choice !== 'ai' || !state.automation && state.day + 1 < JOBS[job].day, 'This AI trial is no longer available');
     const s = act(state, 'work'), entry = s.today.life;
     entry.work = { job, choice };
-    entry.description = task[choice];
+    entry.description = choice === 'ai' ? `あなたがAIを導入し、二人分の作業をまとめた。確認を残しても90分早く終わり、今日の報酬条件は変わらない。` : task[choice];
+    if (s.automation?.job === job && displaced(s, colleague)) entry.description = `AIがまとめた作業を、確認担当として確かめた。${L.C.NAMES[task.person]}の席には、今日の担当表がない。`;
+    if (choice === 'ai') s.automation = { version: 1, job, person: task.person, introducedOn: s.day, displacedOn: s.day + 1, time: null, contactedOn: null };
     if (choice === 'together') {
       entry.people = [task.person];
       s.life.meetings[task.person] = (s.life.meetings[task.person] || 0) + 1;
       L.C.remember(s, task.person, 'work-shift', task.memory, { job, automatesOn: JOBS[job].day });
     }
+    J.sync(s); check(s); return s;
+  }
+  const AI_WORDS = { quick: 'AIなら、すぐできるよね？', check: 'どこが難しいか、一緒に確かめようか。' };
+  function automationTime(state, choice) {
+    check(state);
+    expect(state.automation && state.phase === 'evening' && state.day === state.automation.introducedOn && state.automation.time === null && ['quick', 'check', 'leave'].includes(choice), 'That free time has already passed');
+    const s = copy(state), a = s.automation, name = L.C.NAMES[a.person];
+    a.time = choice;
+    const text = choice === 'leave' ? '空いた90分を使い、早く職場を出て海辺へ向かった。' : `${name}に「${AI_WORDS[choice]}」と声をかけ、空いた時間を職場で過ごした。`;
+    s.today.life.description += ' ' + text;
+    if (choice !== 'leave') {
+      s.today.life.people = [a.person]; s.life.meetings[a.person] = (s.life.meetings[a.person] || 0) + 1;
+      L.C.remember(s, a.person, 'ai-words', `あの朝、「${AI_WORDS[choice]}」と話したことを覚えている。`, { job: a.job, words: choice });
+    }
+    const i = s.life.actionLog.findLastIndex(e => e.day === s.day && e.action === 'work');
+    if (i >= 0) s.life.actionLog[i] = copy(s.today.life);
+    check(s); return s;
+  }
+  function automationQuote(s, who) {
+    const a = s.automation;
+    if (!a || who !== a.person) return null;
+    const latest=s.life.continuity?.contacts[who]?.at(-1);
+    if(latest && latest.day>a.introducedOn && !['ai-words','ai-after'].includes(latest.kind))return null;
+    const words = a.time === 'quick' ? 'あの朝「AIなら、すぐできるよね？」と言われたのを覚えている。' : a.time === 'check' ? 'あの朝、一緒に手順を確かめたね。' : '';
+    if (s.day < a.displacedOn) return words || null;
+    return `あなたが導入したAIで、私の担当が翌日からなくなった。生産は続いているけれど、私の作業報酬はもうない。${words}${a.contactedOn ? '担当がなくなったあと、広場で話したことも覚えている。' : '今日は何をして過ごすか、自分でもまだ試している。'}`;
+  }
+  function automationConversation(state) {
+    check(state); const a = state.automation;
+    expect(a && state.day >= a.displacedOn && state.phase === 'morning' && !L.C.routine(state, a.person).busy, 'The colleague is not available this morning');
+    const name = L.C.NAMES[a.person], selfGone = !employed(state, 0);
+    const description = `${name}と広場で会い、${selfGone ? '自分の担当もなくなったこと' : '担当がなくなってからの朝'}を話した。${a.time === 'quick' ? 'あの日に自分が口にした「AIなら、すぐできるよね？」という言葉も、話題になった。' : ''}`;
+    const s = act(state, 'experience', { description, people: [a.person], causeDay: a.introducedOn });
+    s.automation.contactedOn = s.day;
+    L.C.remember(s, a.person, 'ai-after', description, { job: a.job, causeDay: a.introducedOn });
     check(s); return s;
   }
   function settle(state, meal) {
@@ -1094,7 +1152,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     if (s?.life && Number.isInteger(s.day)) { J.hydrate(s, true); J.sync(s); A.hydrate(s,true); A.sync(s); }
     check(s); return s;
   }
-  const api = { VERSION, TOTAL, PRICE, WAGE, JOBS, WORK, POLICIES, PEOPLE, ACCOUNTS, ACTIVITIES, L, J, A, workShift, routine, politicalIntent, decideVotingMethod, say, visitPoll, civicVote, collectIntent, automaticDay, feel, livedChoice, options, agenda, initial, after, restore, check, act, settle, vote, diary, next, respond, reflect, chooseRole, planner, acceptPlan, invitation, delegatedDay, saveCraftDraft, markChapter, automated, employed, forecast, recipients, sum };
+  const api = { VERSION, TOTAL, PRICE, WAGE, JOBS, WORK, POLICIES, PEOPLE, ACCOUNTS, ACTIVITIES, L, J, A, displaced, AI_WORDS, automationTime, automationQuote, automationConversation, workShift, routine, politicalIntent, decideVotingMethod, say, visitPoll, civicVote, collectIntent, automaticDay, feel, livedChoice, options, agenda, initial, after, restore, check, act, settle, vote, diary, next, respond, reflect, chooseRole, planner, acceptPlan, invitation, delegatedDay, saveCraftDraft, markChapter, automated, employed, forecast, recipients, sum };
   root.Gyu = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -1125,13 +1183,35 @@ body.has-window{background:#e7e8de;color:#34483c}
   }
   function create(H) {
     const { esc, money, getState, showDialog, closeDialog, commit } = H;
+    function automationMorning(s) {
+      const a=s.automation;
+      if(!a || s.day<a.displacedOn)return '';
+      const name=G.L.C.NAMES[a.person], self=!G.employed(s,0), moved=s.people[0].job!==a.job;
+      const event=s.journey.events.find(e=>e.id===(self?'workplace-self':'workplace-colleague'));
+      const busy=G.L.C.routine(s,a.person).busy;
+      const focus=s.day===a.displacedOn || self&&s.day===G.JOBS[s.people[0].job].day;
+      const title=self?'今度は、あなたの担当もなくなった。':moved?'離れた職場に、残った変化。':`${name}の担当表が、空欄になった。`;
+      const body=self?`${moved?'「その仕事も、AIでできますよね」。転職先の工程も、AIへ移った。':'「その確認も、AIでできますよね」。管理者の通知には、あなたの確認工程も不要だとある。'}${G.JOBS[s.people[0].job].day}日目から、この仕事の報酬は0枚。`:moved?`あなたは別の職場へ移った。元の職場では、あなたが導入したAIが動き、${name}の担当は戻っていない。`:`${a.introducedOn}日目、あなたはAIを導入して90分早く仕事を終えた。翌朝、管理者は${name}の担当を廃止した。あなたには確認担当が残り、${name}のこの仕事の報酬は${a.displacedOn}日目から最大3枚→0枚になる。`;
+      const words=a.time==='quick'?`あなたが${name}に伝えた言葉：「AIなら、すぐできるよね？」`:a.time==='check'?`あの朝は${name}と、難しい手順を一緒に確かめた。`:'空いた時間の声かけは、記録に残っていない。';
+      return `<${focus?'section':'details'} class="day-consequence automation-story" aria-label="AIを導入した自分と、そのあと">${focus?'':'<summary>職場にAIを入れた、その後を読む</summary>'}<span class="eyebrow">同じ町で、立場が変わる</span><h3>${esc(title)}</h3><p>${esc(body)}</p><p>${esc(words)}</p><p class="fineprint">食事・住まい・ケアの保障は続く。分配や公共の場所のルールには、今日の投票で関われます。</p><button class="full-button secondary-button" data-action="automation-contact" ${busy?'disabled':''}>${esc(name)}と広場で話す${busy?'（今日は先約あり）':''}</button><p class="fineprint">会いに行くと、今日の午前を使います。${G.employed(s,0)?'今日は出勤しないため、あなたの作業報酬は0枚になります。':''}会わずに普段の行動へ進んでもかまいません。</p>${event?`<button class="text-button" data-action="window-event" data-value="${esc(event.id)}">この変化の便りを読む →</button>`:''}</${focus?'section':'details'}>`;
+    }
+    function evening(s) {
+      const a=s.automation;if(!a||a.introducedOn!==s.day)return '';
+      const name=G.L.C.NAMES[a.person];
+      const outcome=a.time==='leave'?'空いた90分を使い、早く職場を出て海辺へ向かった。':a.time?`${name}に「${G.AI_WORDS[a.time]}」と伝えた。${a.time==='quick'?'相手は「速くなったのはわかる。私の工程は、どこを残せばいい？」と答えた。':'二人で残る手順を確かめた。相手は「明日の私の担当はどうなるんだろう」と話した。'}`:'';
+      return `<section class="day-consequence automation-benefit" aria-label="AIで空いた90分"><span class="eyebrow">自分に起きた、便利な変化</span><h3>AIで、90分早く終わった。</h3><p>作業の見通しが立ち、今日の報酬条件も変わらない。管理者はこの試用結果を受けて、翌朝の担当を見直すという。</p>${a.time?`<p>${esc(outcome)}</p>`:`<p>${esc(name)}はまだ手順を確かめている。空いた時間を、どう過ごす？</p><div class="action-stack"><button class="full-button secondary-button" data-action="automation-time" data-value="quick">「AIなら、すぐできるよね？」と声をかける</button><button class="full-button secondary-button" data-action="automation-time" data-value="check">難しい手順を、一緒に確かめる</button><button class="full-button secondary-button" data-action="automation-time" data-value="leave">早く帰り、海辺へ向かう</button></div><p class="fineprint">選ばずに夜へ進んでもかまいません。作中で実際に行う声かけや過ごし方です。</p>`}</section>`;
+    }
+    function automationProposal() {
+      const s=getState(),task=G.WORK[s.people[0].job],name=G.L.C.NAMES[task.person];
+      showDialog('職場に、自分からAIを入れる',`<h2>二人分の作業を、AIでまとめる？</h2><p>あなたが試したAIなら、${esc(name)}と分担している作業をまとめられそうだ。確認を残しても90分早く終えられ、今日の報酬条件は変わらない。</p><p>管理者は「試用結果に応じて、人の担当を見直す」と話している。明日の担当表は、まだ届いていない。</p><button class="full-button" data-action="work-shift" data-value="ai">AIを導入して、今日の仕事に使う</button><button class="full-button secondary-button" data-action="close">今日は導入せず、朝の予定へ戻る</button>`,'ai-proposal');
+    }
     function morning(s) {
       const a = applied(s);
-      if (!a) return '';
+      if (!a) return automationMorning(s);
       const e = a.election, opts = e.agenda === 'life' ? G.L.CIVIC : G.POLICIES;
       const consequence = e.agenda === 'life' ? PUBLIC[a.current]
         : `今日、追加の売上に余剰が出たら、${a.recipients.map(i => s.people[i].name).join('、')}が受け取る対象になる。金額は今夕の売上と報酬から確定する。`;
-      return `<section class="day-consequence" aria-label="昨日の決定と今日の暮らし" data-source-day="${a.day}"><span class="eyebrow">${a.day}日目の集計 → 今日の暮らし</span><h3>${esc(opts[a.current].name)}</h3><p>${esc(consequence)}</p><details><summary>この決定は、どう決まった？</summary><p>昨夜は${e.turnout}/10人が投票。${e.authority === 'ai' ? '5人未満だったため、運営AIが暫定決定した。' : e.tied ? '同票だったため、いまのルールを続けた。' : '最多票の案を採用した。'}あなたは${e.player === null ? '棄権した' : `「${esc(opts[e.player].name)}」へ一票を投じた`}。</p>${e.authority === 'ai' ? `<p>${esc(e.aiReason)}</p>` : ''}<button class="text-button" data-action="daily-last-ballots">この日の10人の判断を読む →</button></details></section>`;
+      return automationMorning(s)+`<section class="day-consequence" aria-label="昨日の決定と今日の暮らし" data-source-day="${a.day}"><span class="eyebrow">${a.day}日目の集計 → 今日の暮らし</span><h3>${esc(opts[a.current].name)}</h3><p>${esc(consequence)}</p><details><summary>この決定は、どう決まった？</summary><p>昨夜は${e.turnout}/10人が投票。${e.authority === 'ai' ? '5人未満だったため、運営AIが暫定決定した。' : e.tied ? '同票だったため、いまのルールを続けた。' : '最多票の案を採用した。'}あなたは${e.player === null ? '棄権した' : `「${esc(opts[e.player].name)}」へ一票を投じた`}。</p>${e.authority === 'ai' ? `<p>${esc(e.aiReason)}</p>` : ''}<button class="text-button" data-action="daily-last-ballots">この日の10人の判断を読む →</button></details></section>`;
     }
     function tomorrow(s) {
       const e = s.today.election;
@@ -1149,8 +1229,10 @@ body.has-window{background:#e7e8de;color:#34483c}
       const s = getState();
       if (s.phase !== 'morning' || !G.employed(s, 0)) return;
       const job = s.people[0].job, task = G.WORK[job], who = G.L.C.NAMES[task.person];
+      const available=G.employed(s,s.people.findIndex(p=>p.id===task.person));
+      const taskText=available?task.task:`AIが二人分の作業をまとめている。あなたは結果を確かめる確認担当だ。${who}の席には、人の担当表がない。`;
       const last = [...s.life.actionLog].reverse().find(a => a.work?.job === job);
-      showDialog('家から、今日の職場へ', `<div class="work-route" aria-label="家から通勤路を通って職場へ"><span>家</span><i aria-hidden="true">→</i><span>通勤路</span><i aria-hidden="true">→</i><b>${esc(G.JOBS[job].place)}</b></div><h2>朝の仕事を、始めよう。</h2><p>${s.day >= 3 ? '通りで、無人の回収車とすれ違った。' : '家の鍵をかけ、朝の通りを歩く。'}${esc(G.JOBS[job].place)}へ着くと、今日の作業が待っている。</p><div class="work-task"><span class="eyebrow">今日の作業</span><p>${esc(task.task)}</p></div>${last ? `<p class="fineprint">前にこの職場で選んだ時間：${last.day}日目、${esc(last.description)}</p>` : ''}<div class="action-stack"><button class="full-button" data-action="work-shift" data-value="solo">手元の作業を、自分のペースで進める</button><button class="full-button secondary-button" data-action="work-shift" data-value="together">${esc(who)}と、一緒に確かめながら進める</button></div><p class="fineprint">どちらも同じ一日の仕事です。報酬の条件は同じ。一緒に確かめた相手には、その朝の記憶が残ります。</p><button class="text-button" data-action="close">まだ出勤せず、朝の予定へ戻る</button>`, 'workday');
+      showDialog('家から、今日の職場へ', `<div class="work-route" aria-label="家から通勤路を通って職場へ"><span>家</span><i aria-hidden="true">→</i><span>通勤路</span><i aria-hidden="true">→</i><b>${esc(G.JOBS[job].place)}</b></div><h2>朝の仕事を、始めよう。</h2><p>${s.day >= 3 ? '通りで、無人の回収車とすれ違った。' : '家の鍵をかけ、朝の通りを歩く。'}${esc(G.JOBS[job].place)}へ着くと、今日の作業が待っている。</p><div class="work-task"><span class="eyebrow">今日の作業</span><p>${esc(taskText)}</p></div>${last ? `<p class="fineprint">前にこの職場で選んだ時間：${last.day}日目、${esc(last.description)}</p>` : ''}<div class="action-stack"><button class="full-button" data-action="work-shift" data-value="solo">手元の作業を、自分のペースで進める</button>${available?`<button class="full-button secondary-button" data-action="work-shift" data-value="together">${esc(who)}と、一緒に確かめながら進める</button>`:''}${!s.automation&&s.day+1<G.JOBS[job].day?'<button class="full-button secondary-button" data-action="automation-proposal">AIで、二人分の作業をまとめる案を見る</button>':''}</div><p class="fineprint">${available?'自分のペースでも、一緒に確かめても、報酬条件は同じ。一緒に過ごした相手には、その朝の記憶が残ります。':'今日はAIがまとめた作業を、一人で確認する担当です。報酬は今の仕事の条件どおりです。'}</p><button class="text-button" data-action="close">まだ出勤せず、朝の予定へ戻る</button>`, 'workday');
     }
     function lastBallots() {
       const s = getState(), a = applied(s);
@@ -1165,6 +1247,9 @@ body.has-window{background:#e7e8de;color:#34483c}
     }
     function handle(a, v) {
       if (a === 'act' && v === 'work') workday();
+      else if (a === 'automation-proposal') automationProposal();
+      else if (a === 'automation-time') commit(G.automationTime(getState(),v));
+      else if (a === 'automation-contact') commit(G.automationConversation(getState()));
       else if (a === 'work-shift') { const next = G.workShift(getState(), v); closeDialog(); commit(next); }
       else if (a === 'daily-last-ballots') lastBallots();
       else if (a === 'daily-current' || a === 'daily-politics') {
@@ -1175,7 +1260,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       } else return false;
       return true;
     }
-    return { morning, tomorrow, receipt, workday, nav, handle };
+    return { morning, tomorrow, receipt, workday, evening, nav, handle };
   }
   const api = { PUBLIC, applied, settlement, create };
   root.GyuDaily = api;
@@ -1227,7 +1312,8 @@ body.has-window{background:#e7e8de;color:#34483c}
     function evening(s) {
       const continuous=G.A.mode(s).since>=6;
       const choices=continuous?'<button class="full-button secondary-button" data-action="agency-collect">今の意向で、今日の集計を終える</button><button class="text-button" data-action="evening-fast" data-value="vote">集計前に、意向を確かめる</button>':'<button class="full-button secondary-button" data-action="evening-fast" data-value="vote">今日は投票する</button><button class="full-button secondary-button" data-action="evening-fast" data-value="abstain">今日は投票を休む</button>';
-      return head('17:30 / AFTER YOUR DAY', '⌂', '今日、選んだ時間が<br>ここに残っている。', esc(s.today.life.description)) +
+      const early=s.automation?.introducedOn===s.day&&!['quick','check'].includes(s.automation.time);
+      return head((early?'16:00':'17:30')+' / AFTER YOUR DAY', '⌂', '今日、選んだ時間が<br>ここに残っている。', esc(s.today.life.description)) +
         `<div class="security-note">今日の食事は、家に届いている。</div><div class="evening-choices">${choices}</div><details class="extra-evening"><summary>買物を選んでから、夜へ進む</summary><div class="note-box">余暇の財布 <b>${money(s.cash[0])}枚</b>。追加のパンやお茶も選べる。</div><div class="action-stack">` +
         button('meal', 'basic', '保障された食事で過ごす', '0枚。空腹や不利益を受ける選択ではありません。', '◒', true) +
         button('meal', 'buy', 'パンとお茶を追加で楽しむ', s.cash[0] >= 300 ? '3枚。工房・配送・事務の売上へ。' : '今の財布では3枚に届きません。基礎の食事は確保済み。', '⌁', false, s.cash[0] < 300) +
@@ -1295,7 +1381,7 @@ body.has-window{background:#e7e8de;color:#34483c}
       const s = getState();
       const recovery = H.recoveryInfo();
       let oldSave = false; try { oldSave = Boolean(localStorage.getItem('post-singularity-prototype-v1')); } catch {}
-      showDialog('LIVING THROUGH AUTOMATION · PROTOTYPE 05.3', `
+      showDialog('LIVING THROUGH AUTOMATION · PROTOTYPE 05.4', `
         <span class="intro-tag">10人の町 / 変わる仕事と暮らし / そのときの自分</span>
         <h2>全人類がギュられていく世界で。</h2>
         <p class="lead">あなたは何を考え、どう行動し、世界を変えていくのか。
@@ -1317,6 +1403,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     }
     function quote(i) {
       const s = getState(), p = s.people[i], l = s.life;
+      if (G.automationQuote(s, p.id)) return G.automationQuote(s, p.id);
       if (p.id === 'hana') return G.J.hanaQuote(s);
       if (i && G.L.C.quote(s, p.id)) return G.L.C.quote(s, p.id);
       if (i === 0) return l.roleLabel ? `いまは「${l.roleLabel}」と呼んでみることにした。この言葉を続けるか、変えるかも選べる。` : '今の自分の呼び名は、まだ決めていない。今日は何をしても、しなくても暮らしていける。';
@@ -1455,7 +1542,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     }
     function conversation(topic = null) {
       const s = getState(); talk = { topic, promise: false };
-      const opening = s.day < 3 ? '今日は配達の合間なんだ。仕事の後、どんな時間にしようと思っていた？' : '配達に出なくなってから、この道を急がず歩けるようになった。今日は何をしようと思っていた？';
+      const opening = G.employed(s, 1) ? '今日は配達の合間なんだ。仕事の後、どんな時間にしようと思っていた？' : '配達に出なくなってから、この道を急がず歩けるようになった。今日は何をしようと思っていた？';
       let body = `<div class="scene-people">${portrait(1)}<span>レン</span></div><h2>今日は、どんな話をしよう。</h2><p class="speech">${esc(C.quote(s, 'ren') || opening)}</p>`;
       if (!topic) body += `<div class="action-stack"><button class="action-card" data-action="talk-topic" data-value="walk"><b>前の配達路を、一緒に歩く話</b></button><button class="action-card" data-action="talk-topic" data-value="bread"><b>作りかけや、試してみたいパンの話</b></button><button class="action-card" data-action="talk-topic" data-value="quiet"><b>今日は話すことを急がず、海を見たい</b></button></div>`;
       else if (topic === 'walk') {
@@ -1942,7 +2029,7 @@ body.has-window{background:#e7e8de;color:#34483c}
     return V.morning(s, S.tomorrow(s) + (D.morning(s) || change));
   }
   function eveningScene(s) {
-    return S.consequence(s) + V.evening(s);
+    return D.evening(s) + S.consequence(s) + V.evening(s);
   }
   function votingScene(s) {
     const h = s.history.at(-1);
@@ -2006,7 +2093,7 @@ body.has-window{background:#e7e8de;color:#34483c}
   function render() {
     const s = state || G.initial();
     $('day-number').textContent = 'DAY ' + String(s.day).padStart(2, '0');
-    $('time-label').textContent = { morning: '07:30 / MORNING', evening: '17:30 / DINNER', vote: G.A.mode(s).since>=6?'20:00 / DAILY TALLY':'20:00 / VOTE', night: '22:00 / NIGHT' }[s.phase];
+    $('time-label').textContent = { morning: '07:30 / MORNING', evening: s.automation?.introducedOn===s.day&&!['quick','check'].includes(s.automation.time)?'16:00 / FREE TIME':'17:30 / DINNER', vote: G.A.mode(s).since>=6?'20:00 / DAILY TALLY':'20:00 / VOTE', night: '22:00 / NIGHT' }[s.phase];
     $('chapter-title').textContent = s.day < 3 ? 'いつもの暮らしが、変わり始める。' : s.day < 7 ? 'この町も、少しずつギュられていく。' : '仕事の、そのあとを生きる。';
     $('wallet').textContent = money(s.cash[0]);
     $('occupation').textContent = !state ? 'まだ選んでいません' : s.life.roleLabel || (G.employed(s, 0) ? G.JOBS[s.people[0].job].name : 'まだ決めない');
@@ -2038,13 +2125,13 @@ body.has-window{background:#e7e8de;color:#34483c}
   function person(i) {
     if (!state) return intro();
     const p = state.people[i], h = state.history.at(-1);
-    showDialog('A NEIGHBOR, BEFORE AND AFTER', `${portrait(i, true)}<h2>${p.name}</h2><span class="pill">${p.owner ? '設備の所有者' : G.employed(state, i) ? G.JOBS[p.job].name : `${G.JOBS[p.job].name}は自動化済み`}</span><p class="conversation">「${esc(quote(i))}」</p><div class="place-story"><div>財布<b>${money(state.cash[i])} 枚</b></div><div>直近の仕事の報酬<b>${h ? money(h.wages[i]) : '—'} 枚</b></div><div>直近の分配<b>${h ? money(h.shares[i]) : '—'} 枚</b></div></div><p class="fineprint">住民の台詞は世界の状態に応じた仮の表現です。実際のプレイヤーの感情を推定するものではありません。</p>`, 'person');
+    showDialog('A NEIGHBOR, BEFORE AND AFTER', `${portrait(i, true)}<h2>${p.name}</h2><span class="pill">${p.owner ? '設備の所有者' : G.employed(state, i) ? G.JOBS[p.job].name : G.displaced(state,i)?'担当がAIへ移った':`${G.JOBS[p.job].name}は自動化済み`}</span><p class="conversation">「${esc(quote(i))}」</p><div class="place-story"><div>財布<b>${money(state.cash[i])} 枚</b></div><div>直近の仕事の報酬<b>${h ? money(h.wages[i]) : '—'} 枚</b></div><div>直近の分配<b>${h ? money(h.shares[i]) : '—'} 枚</b></div></div><p class="fineprint">住民の台詞は世界の状態に応じた仮の表現です。実際のプレイヤーの感情を推定するものではありません。</p>`, 'person');
   }
   function place(job) {
     if (!state) return intro();
     const j = G.JOBS[job], ids = state.people.map((p, i) => i).filter(i => state.people[i].job === job), h = state.history.at(-1);
     const account = { bakery: 10, delivery: 11, office: 12 }[job], index = account - 10;
-    showDialog('THE SAME TOWN, A DIFFERENT WORKDAY', `<h2>${j.place}</h2><span class="pill">${G.automated(job, state.day) ? `${j.day}日目にギュられた` : `いまは人が働いている`}</span><p>${G.automated(job, state.day) ? '作業はAI・ロボットが担っています。以前ここで働いていた住民も、町で暮らし続けています。' : `ここでは${ids.map(i => state.people[i].name).join('、')}が働いています。`}</p><div class="place-story"><div>運転資金<b>${money(state.cash[account])} 枚</b></div><div>直近の分配余剰<b>${h ? money(h.profits[index]) : '—'} 枚</b></div></div><h3>ここで働いていた人たち</h3><div class="neighbors" style="grid-template-columns:repeat(4,1fr)">${ids.map(i => `<button class="neighbor" data-action="person" data-value="${i}">${portrait(i)}<b>${state.people[i].name}</b></button>`).join('')}</div><p class="fineprint">設備投資・原材料・維持費は、この最初の試作では省略しています。</p><button class="full-button secondary-button" data-action="ledger">実際のお金の動きを見る</button>`, 'place');
+    showDialog('THE SAME TOWN, A DIFFERENT WORKDAY', `<h2>${j.place}</h2><span class="pill">${G.automated(job, state.day) ? `${j.day}日目にギュられた` : `いまは人が働いている`}</span><p>${G.automated(job, state.day) ? '作業はAI・ロボットが担っています。以前ここで働いていた住民も、町で暮らし続けています。' : `ここでは${ids.filter(i=>G.employed(state,i)).map(i => state.people[i].name).join('、')}が働いています。`}</p><div class="place-story"><div>運転資金<b>${money(state.cash[account])} 枚</b></div><div>直近の分配余剰<b>${h ? money(h.profits[index]) : '—'} 枚</b></div></div><h3>ここで働いていた人たち</h3><div class="neighbors" style="grid-template-columns:repeat(4,1fr)">${ids.map(i => `<button class="neighbor" data-action="person" data-value="${i}">${portrait(i)}<b>${state.people[i].name}</b></button>`).join('')}</div><p class="fineprint">設備投資・原材料・維持費は、この最初の試作では省略しています。</p><button class="full-button secondary-button" data-action="ledger">実際のお金の動きを見る</button>`, 'place');
   }
   function jobs() {
     const available = Object.entries(G.JOBS).filter(([id]) => !G.automated(id, state.day) && id !== state.people[0].job);
