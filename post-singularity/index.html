@@ -29,7 +29,7 @@
     html[lang=en] .hero #hero-title { font-size: clamp(25px, 8cqi, 44px); line-height: 1.25; }
     @media (max-width: 720px) { .hero-copy .hero-lead { font-size: clamp(13px, 4cqi, 15px); } }
   </style>
-</head>
+<style>html[lang=en] .music-ja,html[lang=ja] .music-en{display:none}body .music-credit,body .window-caption{font-size:13px}</style></head>
 <body>
   <a class="skip" href="#main" data-en="Skip to the project">作品紹介へ進む</a>
   <div class="page-shell">
@@ -50,7 +50,7 @@
           <p class="hero-question" data-en="So, what will you do tomorrow morning?">さて、明日の朝は何をしましょう。</p>
           <p class="eyebrow" lang="en">POST SINGULARITY</p>
           <p class="hero-tagline" data-en="In a world where AI takes over everyone’s work.">全人類がギュられていく世界で。</p>
-          <div class="hero-actions"><a class="button primary" href="play/?version=05.5" target="_blank" rel="noopener" data-en="Try life in this town">この町で暮らしてみる</a><a data-paper-link class="text-link" href="concept-paper/" data-en="Read the concept paper →">コンセプトペーパーを読む →</a></div>
+          <div class="hero-actions"><a class="button primary" href="play/" target="_blank" rel="noopener" data-en="Try life in this town">この町で暮らしてみる</a><a data-paper-link class="text-link" href="concept-paper/" data-en="Read the concept paper →">コンセプトペーパーを読む →</a></div>
           <p class="availability" data-en="Browser prototype 05.5 · Japanese · Opens in a new tab">ブラウザ試作05.5・日本語版／別のタブで開きます</p>
           <a class="film-jump" href="#teaser" data-en="Watch the 30-second concept film ↓">30秒のコンセプト映像を見る ↓</a>
         </div>
@@ -67,7 +67,7 @@
           <p data-en="Watch the concept film here on YouTube. The revised version has clearer captions and quiet piano from koyamarium’s Auto BGM.">YouTubeでコンセプト映像を再生できます。字幕を読みやすくし、Auto BGMの静かなピアノで作り直しました。</p>
           <p class="quiet" data-en="Japanese captions · Press play to start · Fictional concept imagery">日本語字幕／再生ボタンを押すと始まります／架空のコンセプト映像</p>
           <p class="social-links"><a class="text-link" href="https://www.youtube.com/shorts/uXSRSYInrdM" target="_blank" rel="noopener" data-en="Open in YouTube ↗">YouTubeで開く ↗</a><a class="text-link" href="https://www.instagram.com/koyamarium/reel/Dhle5CgtajL/" target="_blank" rel="noopener" data-en="Watch on Instagram ↗">Instagramで見る ↗</a></p>
-          <p class="music-credit">Music: <a href="/bgm/">Auto BGM / koyamarium</a> · Quiet Piano</p>
+          <p class="music-credit">Music: <a class="music-ja" href="/bgm/">Auto BGM / koyamarium</a><a class="music-en" href="/bgm/en/">Auto BGM / koyamarium</a> · Quiet Piano</p>
         </div>
         <div class="teaser-player"><iframe src="https://www.youtube-nocookie.com/embed/uXSRSYInrdM?rel=0&amp;playsinline=1" title="Post Singularity — 30-second concept film / Quiet Piano" width="1080" height="1920" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
       </section>
@@ -99,8 +99,8 @@
 
       <section id="records" class="questions" aria-labelledby="questions-title"><h2 id="questions-title" data-en="Before you play">遊ぶ前に</h2><details><summary data-en="Where are my records kept?">日記や気持ちは、どこに保存される？</summary><p data-en="The game saves progress, diary entries, feelings and fictional political intentions in this browser’s local storage. It does not automatically send them for research. Browser and device changes do not automatically transfer the save. You can export it from the game menu; keep exported personal records private.">ゲームの進行、日記、気持ち、作中の政治的な意向は、このブラウザの端末内保存に入ります。研究のための自動送信はありません。別のブラウザ・端末へ自動で引き継がれるものではありません。メニューから書き出せますが、個人的な記録を含むファイルの共有にはご自身でご注意ください。</p></details><details><summary data-en="What is still rough?">まだ、どこが荒削り？</summary><p data-en="Daily routines use short choices, NPC behaviour follows simple fixed rules, and living guarantees are assumptions rather than a complete economic model. The iPhone test build starts on a device; full device playthrough, Safari and slow-network testing remain in progress. This is a fictional scenario, not a forecast.">日課は短い選択が中心で、NPCは簡単な固定ルールです。生活保障は仮定として置き、経済全体の仕組みはまだ解いていません。iPhone版は実機の初期起動を確認しています。実機の通しプレイ・Safari・低速回線の確認は続けています。架空のシナリオであり、未来の予測ではありません。</p></details><details><summary data-en="How can I pause or report a concern?">中断したい・気になった点を伝えたい</summary><p data-en="Use the game’s pause control whenever you wish. The in-game report file is only saved locally; it has no connected sending destination. The contact link below opens your email app. Nothing is sent automatically.">ゲーム内の「中断」から、いつでも離れられます。ゲーム内の報告用ファイルは端末への保存までで、送信先は未接続です。下の連絡先はメールアプリを開きます。自動で送信されるものではありません。</p></details><div class="contact-row"><p data-en="Questions, concerns, and different viewpoints are welcome.">ご感想、気になった点、異なる立場からのご指摘はこちらへ。</p><a href="mailto:koyamarium@gmail.com?subject=Post%20Singularity" class="text-link">koyamarium@gmail.com ↗</a></div></section>
 
-      <div class="last-invitation"><p>POST SINGULARITY</p><h2 data-en="Begin with an ordinary morning.">まずは、普通の朝から。</h2><a class="button primary" href="play/?version=05.5" target="_blank" rel="noopener" data-en="Enter the browser prototype ↗">Web試作で暮らし始める ↗</a><a data-paper-link class="text-link" href="concept-paper/" data-en="Read the concept paper →">コンセプトペーパーを読む →</a></div>
-      <nav aria-label="関連作品 / Related works" style="display:flex;gap:12px 28px;flex-wrap:wrap;align-items:baseline;padding:25px 0;border-top:1px solid var(--line);font-size:14px"><span class="section-label" data-en="Related reading">関連する読み物</span><a class="text-link" data-language-link href="/ai-and-society.html?lang=ja" data-en="Life and society with AI →">特集　AI時代の人間と社会 →</a><a class="text-link" data-language-link href="/books/science-as-sport/?lang=ja" data-en="The Day Science Becomes a Sport →">小説『科学がスポーツになる日』→</a></nav>
+      <div class="last-invitation"><p>POST SINGULARITY</p><h2 data-en="Begin with an ordinary morning.">まずは、普通の朝から。</h2><a class="button primary" href="play/" target="_blank" rel="noopener" data-en="Enter the browser prototype ↗">Web試作で暮らし始める ↗</a><a data-paper-link class="text-link" href="concept-paper/" data-en="Read the concept paper →">コンセプトペーパーを読む →</a></div>
+      <nav aria-label="関連作品 / Related works" style="display:flex;gap:12px 28px;flex-wrap:wrap;align-items:baseline;padding:25px 0;border-top:1px solid var(--line);font-size:14px"><span class="section-label" data-en="Related works">関連作品</span><a class="text-link" data-language-link href="/fire-quest/?lang=ja" data-en="FIRE QUEST · The real-world counterpart (concept) →">現実世界版　FIRE QUEST（構想中） →</a><a class="text-link" data-language-link href="/ai-and-society.html?lang=ja" data-en="Life and society with AI →">特集　AI時代の人間と社会 →</a><a class="text-link" data-language-link href="/books/science-as-sport/?lang=ja" data-en="The Day Science Becomes a Sport →">小説『科学がスポーツになる日』→</a></nav>
     </main>
     <footer class="site-footer"><a href="/" data-language-link>koyamarium</a><span data-en="An independent work in progress. Fictional people, institutions and events. Background image generated with AI.">開発中の独立作品。人物・制度・出来事は架空です。背景画像はAI生成。</span><a href="/rights/" data-en="Rights & reuse">利用条件</a></footer>
   </div>
