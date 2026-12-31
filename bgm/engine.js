@@ -9,6 +9,7 @@ const minor=[[[0,'min'],[8,'maj'],[5,'min'],[7,'dom']],[[0,'min'],[3,'maj'],[10,
 const styles={jazz:{name:'Cafe Jazz',bpm:[76,98],beats:4,lead:'piano'},piano:{name:'Quiet Piano',bpm:[58,76],beats:4,lead:'piano'},ambient:{name:'Ambient',bpm:[48,60],beats:4,lead:'pad'},bossa:{name:'Bossa Nova',bpm:[96,116],beats:4,lead:'guitar'},groove:{name:'Electric Groove',bpm:[82,98],beats:4,lead:'electric'},daily:{name:'Daily Acoustic',bpm:[90,112],beats:4,lead:'piano'},waltz:{name:'Cafe Waltz',bpm:[76,100],beats:3,lead:'vibes'}};
 const noteNames=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],suffix={maj:'maj7',min:'m7',dom:'7',six:'6',min6:'m6'};
 let ctx,master,wet,noise,trackBus,trackWet,rev,timer,playing=false,next=0,beat=0,bar=0,track=0,song,skip=false,cache=new Map(),starting=false;
+let vocalPlayer=null,lastVocalId=null;
 function createSong(previous,requested){
  const candidates=Object.keys(styles).filter(k=>k!==previous?.mode);
  const adjacent={jazz:['bossa','waltz','piano','daily'],bossa:['jazz','waltz','daily'],groove:['daily','jazz'],daily:['bossa','jazz','piano','groove'],waltz:['piano','jazz','bossa'],piano:['ambient','waltz','jazz'],ambient:['piano','waltz']};
@@ -23,7 +24,12 @@ function createSong(previous,requested){
  const motif=Array.from({length:4*s.beats},()=>({degree:Math.floor(rand()*4),oct:rand()<.25?12:0,on:rand()<.78,off:rand()<.3}));
  const namesA=['Quiet','Amber','Silver','Morning','Passing','Soft','Evening','Gentle','Autumn','Distant','Velvet','Hidden'],namesB=['Light','Terrace','Window','Rain','Garden','River','Clouds','Steps','Harbor','Breeze','Coffee','Horizon'];
  let title;do{title=pick(namesA)+' '+pick(namesB)}while(title===previous?.title);
- return {title,mode,key,isMinor,prog,bridge,bpm,bars,motif,lead:mode==='jazz'?pick(['piano','vibes','guitar']):s.lead,beats:s.beats};
+ const vocalMode=$('vocalMode')?.value||'off';let vocal=null;
+ if(vocalMode!=='off'&&window.AutoBGMVocals){
+  vocal=vocalMode==='auto'?window.AutoBGMVocals.choose(mode,previous?.vocal||lastVocalId):window.AutoBGMVocals.PRESETS.find(p=>p.id===vocalMode)?.id||null;
+  if(vocal)lastVocalId=vocal;
+ }
+ return {title,mode,key,isMinor,prog,bridge,bpm,bars,motif,lead:mode==='jazz'?pick(['piano','vibes','guitar']):s.lead,beats:s.beats,vocal};
 }
 function wire(node,g,t,d,v,pan=0,branch=null){
  node.connect(g);const p=ctx.createStereoPanner?ctx.createStereoPanner():null;const route=node=>{if(branch)node.connect(branch);else{node.connect(trackBus);node.connect(trackWet)}};if(p){p.pan.value=pan;g.connect(p);route(p)}else route(g);
@@ -241,6 +247,7 @@ function startSong(at=ctx.currentTime+.04){
  trackBus=ctx.createGain();trackBus.gain.setValueAtTime(0,at);trackBus.gain.linearRampToValueAtTime(1,at+1.8);trackBus.connect(master);
  trackWet=ctx.createGain();trackWet.gain.value=.11;trackWet.connect(wet);
  song=createSong(song,$('style').value);trackWet.gain.value=(song.mode==='bossa'||song.mode==='daily'||song.mode==='groove')?.064:song.mode==='ambient'?.15:.11;setupGuitarBus();track++;bar=0;beat=0;skip=false;$('tempo').value=song.bpm;$('tempo').oninput();
+ if(vocalPlayer)vocalPlayer.begin(song,trackBus,wet);else updateVoice({unavailable:!!$('vocalMode')&&$('vocalMode').value!=='off',stopped:!song.vocal});
  $('track').textContent=tr('曲 ','Track ')+track+' · '+song.title+' · '+styles[song.mode].name+' · '+noteNames[song.key%12]+(song.isMinor?' minor':' major');
 }
 function voicing(root,chord,mode){const third=chord[1],seventh=chord[3];let notes=[root+12+third,root+12+seventh,root+24+chord[2]];if(mode==='ambient')notes.push(root+24);return notes.map(n=>{while(n>78)n-=12;while(n<53)n+=12;return n}).sort((a,b)=>a-b)}
@@ -249,6 +256,7 @@ function tick(){if(!playing)return;if(next<ctx.currentTime-.3)next=ctx.currentTi
   if(beat===0&&(skip||bar>=song.bars))startSong(next);
   const t=next,sp=60/Number($('tempo').value),mode=song.mode,ending=bar>=song.bars-2,intro=bar<2,bridge=bar>=song.bars*.42&&bar<song.bars*.63,prog=bridge?song.bridge:song.prog;
   let c=ending?[0,song.isMinor?'min':'maj']:prog[bar%prog.length],root=song.key+c[0],chord=types[c[1]],lead=song.lead;
+  vocalPlayer?.frame({bar,beat,time:t,sp});
   if(beat===0){$('count').textContent=(bar+1)+' / '+song.bars+tr(' 小節',' bars');$('harmony').textContent=tr('コード：','Chord: ')+noteNames[root%12]+suffix[c[1]];
    if(mode!=='bossa'&&mode!=='daily'&&mode!=='groove')for(const [i,n] of voicing(root,chord,mode).entries())tone(n,t+i*.035,sp*(mode==='ambient'?3.5:mode==='piano'?1.4:1.5),mode==='piano'?.018:.024,mode==='ambient'?'pad':mode==='bossa'?'guitar':'piano',-.18);
   }
@@ -260,21 +268,44 @@ function tick(){if(!playing)return;if(next<ctx.currentTime-.3)next=ctx.currentTi
   if(!ending&&mode==='jazz'){if(beat===1||beat===3)brush(t+.015,.016);if(rand()<.75)brush(t+sp*.66,.007);if(beat===2)for(const [i,n] of voicing(root,chord,mode).entries())tone(n,t+sp*.12+i*.012,sp*.62,.020,'piano',-.25)}
   if((mode==='piano'&&beat===2&&!ending)||mode==='waltz')tone(root+12+chord[beat%4],t+sp*.33,sp*.64,.020,'piano',-.2);
   let m=song.motif[(bar%4)*song.beats+beat],degree=(m.degree+(bridge?1:0))%4;
-  if(!intro&&!ending&&m.on&&(mode!=='ambient'||beat%2===0))tone((lead==='guitar'||lead==='electric')?guitarLead(root+12+chord[degree]+m.oct):root+12+chord[degree]+m.oct,t+sp*(m.off?.48:.04),sp*(mode==='ambient'?2.3:mode==='piano'?.85:.75),mode==='piano'?.052:mode==='bossa'?.043:mode==='daily'?.045:mode==='groove'?.053:mode==='ambient'?.038:.055,lead,.20);
+  if(!intro&&!ending&&!vocalPlayer?.hasVocal(bar)&&m.on&&(mode!=='ambient'||beat%2===0))tone((lead==='guitar'||lead==='electric')?guitarLead(root+12+chord[degree]+m.oct):root+12+chord[degree]+m.oct,t+sp*(m.off?.48:.04),sp*(mode==='ambient'?2.3:mode==='piano'?.85:.75),mode==='piano'?.052:mode==='bossa'?.043:mode==='daily'?.045:mode==='groove'?.053:mode==='ambient'?.038:.055,lead,.20);
   if(ending&&bar===song.bars-1&&beat===0)tone(root+24,t,sp*song.beats*.85,.08,lead,.24);
   beat++;if(beat===song.beats){beat=0;bar++}next+=sp;
  }}
-$('tempo').oninput=()=>{$('bpm').textContent=$('tempo').value+' BPM'};
+$('tempo').oninput=event=>{$('bpm').textContent=$('tempo').value+' BPM';if(event&&playing)vocalPlayer?.tempoChanged()};
 $('volume').oninput=()=>{$('vol').textContent=$('volume').value+'%';if(playing)master.gain.setTargetAtTime(Number($('volume').value)/100*.72,ctx.currentTime,.08)};
 $('style').onchange=()=>{if(playing)skip=true};
 
 $('nextSong').onclick=()=>{if(playing)skip=true};
+function updateVoice(info={}){
+ const label=$('currentVoice');if(!label)return;
+ const mode=$('vocalMode')?.value||'off',preset=window.AutoBGMVocals?.PRESETS.find(p=>p.id===(info.preset||(mode!=='auto'&&mode!=='off'?mode:null)));
+ label.textContent=mode==='off'?tr('歌声なし','Instrumental only'):info.loading?tr('歌声を準備中…','Preparing voices…'):info.unavailable||info.error?tr('歌声を利用できません（伴奏のみ）','Voice unavailable — playing instruments'):preset?tr('歌声：','Voice: ')+tr(preset.ja,preset.en):tr('歌声：曲ごとに変更','Voice: changes each track');
+ label.dataset.preset=preset?.id||(mode==='off'?'off':'auto');
+ if(info.phrases!==undefined)label.dataset.phrases=String(info.phrases);
+ if(info.late!==undefined)label.dataset.late=String(info.late);
+}
+async function ensureVoices(current,generation){
+ if(!window.AutoBGMVocals){updateVoice({unavailable:true});return null;}
+ if(!vocalPlayer){vocalPlayer=new window.AutoBGMVocals.Player({context:current,onStatus:updateVoice});vocalPlayer.setVolume(Number($('vocalVolume')?.value||65)/100)}
+ const player=vocalPlayer;updateVoice({loading:true});
+ try{await player.load();if(generation!==playbackGeneration||ctx!==current){player.stop();return null}return player;}
+ catch(error){if(generation!==playbackGeneration||ctx!==current)return null;player.stop();if(vocalPlayer===player)vocalPlayer=null;updateVoice({unavailable:true});return null;}
+}
+$('vocalMode')?.addEventListener('change',async()=>{
+ if($('vocalMode').value==='off'){if(song)song.vocal=null;vocalPlayer?.disable();updateVoice();return;}
+ if(playing){const current=ctx,generation=playbackGeneration;await ensureVoices(current,generation);if(playing&&ctx===current&&$('vocalMode').value!=='off')skip=true;}else updateVoice({stopped:true});
+});
+$('vocalVolume')?.addEventListener('input',()=>{if($('vocalVol'))$('vocalVol').textContent=$('vocalVolume').value+'%';vocalPlayer?.setVolume(Number($('vocalVolume').value)/100)});
+updateVoice({stopped:true});
+
 let playbackGeneration=0;
 function stopPlayback(){
  playbackGeneration++;playing=false;starting=false;clearInterval(timer);timer=null;
  const old=ctx;ctx=null;
  // Silence the output synchronously: lifecycle events may freeze timers immediately.
  try{if(master&&old){master.gain.cancelScheduledValues(old.currentTime);master.gain.setValueAtTime(0,old.currentTime);master.disconnect()}}catch{}
+ vocalPlayer?.stop();vocalPlayer=null;updateVoice({stopped:true});
  if(old&&old.state!=='closed')old.close().catch(()=>{});
  master=null;trackBus=null;trackWet=null;wet=null;rev=null;noise=null;guitarBus=null;nylon=null;cache.clear();
  document.body.classList.remove('on');$('status').textContent=tr('停止中','Stopped');$('play').textContent=tr('▶ 再生する','▶ Play');$('play').disabled=false;$('nextSong').disabled=true;
@@ -286,6 +317,8 @@ $('play').onclick=async()=>{
   const current=new(window.AudioContext||window.webkitAudioContext)();ctx=current;
   await current.resume();if(generation!==playbackGeneration)return;
   await loadPiano();const loadedNylon=await loadNylon(current);if(generation!==playbackGeneration||ctx!==current||current.state==='closed')return;nylon=loadedNylon;
+  if($('vocalMode')&&$('vocalMode').value!=='off')await ensureVoices(current,generation);
+  if(generation!==playbackGeneration||ctx!==current||current.state==='closed')return;
   cache.clear();master=ctx.createGain();master.gain.value=Number($('volume').value)/100*.72;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=2.5;comp.attack.value=.025;comp.release.value=.25;master.connect(comp).connect(ctx.destination);
  wet=ctx.createGain();wet.gain.value=.68;rev=ctx.createConvolver();const ir=ctx.createBuffer(2,Math.ceil(ctx.sampleRate*1.35),ctx.sampleRate);for(let ch=0;ch<2;ch++){const a=ir.getChannelData(ch),sr=ctx.sampleRate;let low=0;for(let i=Math.floor(sr*.027);i<a.length;i++){low+=.17*((rand()*2-1)-low);a[i]=low*Math.exp(-6.91*i/(sr*1.05))*.4}for(const [ms,v] of [[12,.32],[23,.24],[39,.16],[57,.10]])a[Math.round(sr*(ms+(ch?3:0))/1000)]+=v}rev.buffer=ir;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;wet.connect(rev).connect(hp).connect(master);
  noise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.18),ctx.sampleRate);const a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=rand()*2-1;
