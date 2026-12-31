@@ -2,10 +2,10 @@
   "project": "Post Singularity",
   "prototype": 5,
   "concept_draft": "0.4",
-  "game_sha256": "be655cf761941daa443250a889390a585195c7fc68a550a0d862753d8fb7b22b",
-  "web_revision": "05.5",
-  "game_html_bytes": 316509,
-  "offline_game_sha256": "96f36769454995007bb4780881ee231405ecbf8767ad091f23dc256759a25ed7",
+  "game_sha256": "74afb222978feebbea4eddaa9dc6bb79b2380a3c71b58dbff0d1342f4b6a0cca",
+  "web_revision": "05.6",
+  "game_html_bytes": 656787,
+  "offline_game_sha256": "6a978316338fa315bf23da588e2a0e117398cb12c153165258f1c385a8402faa",
   "scene_photos": {
     "scene-ordinary.jpg": "e2f92a0036f9c20ab7a2b9ec2c649081558db6534d4b8d27d78166023a487eb2",
     "scene-transition.jpg": "a11f38bc3ef80f40e38e10146a64bd9f8acda3f27187775b3483d3cc2ca22eb3",
@@ -26,5 +26,10 @@
   "teaser_delivery": "YouTube privacy-enhanced embed",
   "youtube_video_id": "uXSRSYInrdM",
   "mp4_download_ui": false,
-  "note": "Only public pages, generated backgrounds and a verified prototype are packaged. No prompts, personal saves or internal reports."
+  "note": "Only public pages, generated backgrounds and a verified prototype are packaged. No prompts, personal saves or internal reports.",
+  "game_languages": [
+    "ja",
+    "en"
+  ],
+  "game_language_setting": "Japanese / English switch in the introduction and during play; shared save data"
 }
