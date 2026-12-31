@@ -203,7 +203,6 @@ Dragon court mural: an original gold/jade coiled dragon is painted into the exis
 
 Contextual spectator reactions: sustained defense triggers a short nonverbal cheer and DEFENSE text, with an 18-second cooldown and a minimum gap after scoring reactions. A confirmed perfect-release basket displays PERFECT and uses a stronger, longer cheer; other baskets retain their existing reactions. Shared mute, pause and background behavior still stop audio. These reactions reuse the existing nonverbal spectator WAV; recorded spoken phrases are not included.
 
-Home credit: “produced by Kohei” appears at the lower right of the home screen in desktop and mobile layouts. It hides during play.
 
 Original avatars: LUMEN, KITE, EMBER, PEBBLE and TIDAL are immediately selectable in the home team editor. They were independently redesigned as fictional characters: mint spikes and visor, silver crest, coral twin buns and freckles, lavender cloud hair and headphones, blue swept hair. Names, jersey numbers, face proportions, builds, colors and arcade ratings are original designs. The 3D preview reuses the game renderer; selected trios work in solo/practice/3v3. Retired profile IDs in saved lineups migrate to available original characters, while collected players and draw counts are preserved. No real-player names, likeness profiles or league branding remain in the current game.
 
