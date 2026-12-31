@@ -1504,6 +1504,11 @@ body.has-window{background:#e7e8de;color:#34483c}
     }
     function project() {
       const s = getState();
+      if (s.phase !== 'morning') {
+        const ready = s.life.project.progress === 3;
+        return showDialog('家の机', '<h2>' + (ready ? 'パンの準備はできています。' : '小さなパンの会の準備') +
+          '</h2>' + projectPreview(s) + '<p>パン作りや、誰かを誘うのは朝の活動です。明日の朝に「机を見る」を開いてください。</p>');
+      }
       if (s.life.project.progress === 3) return share();
       showDialog('THE PROCESS IS ALSO A CHOICE', `<h2>AIの方が速くても、<br>どの過程を選ぶ？</h2><p>パンの会の準備を、日をまたいで進めます。完成の速さと、生きがいの価値を同じ点数にはしません。</p>${projectPreview(s)}<div class="action-stack">${button('prepare', 'manual', '自分で、続きを試す', '準備を1段階進める。途中の試みが記録に残る。', '⌁', true)}${s.day>=5?button('prepare','assisted','AIと一緒に試す','準備を2段階進める。どの助けを借りたかが残る。','◐'):''}${s.day>=7?button('prepare','delegate','AIに仕上げてもらう','今日中に完成。手間はかからない。その後の味わい方を選べる。','◇'):''}</div><p class="fineprint">どの方法でも生活の保障や分配の資格は同じ。準備段階は進行の表示で、生きがいの点数ではありません。</p>`, 'project');
     }
