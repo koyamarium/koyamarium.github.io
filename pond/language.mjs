@@ -113,6 +113,8 @@ function setLanguage(next, remember = false) {
   document.querySelector('.pond-languages').hidden = false;
   document.querySelector('[data-pond-guide]').href = language === 'en' ? '/pond/how-it-works/en/' : '/pond/how-it-works/';
   document.querySelector('[data-pond-guide-body]').href = language === 'en' ? '/pond/how-it-works/en/' : '/pond/how-it-works/';
+  const musicLink = document.getElementById('music-about');
+  if (musicLink) musicLink.href = language === 'en' ? '/bgm/en/' : '/bgm/';
   document.querySelector('.brand').href = `/?lang=${language}`;
   const url = new URL(location.href); url.searchParams.set('lang', language); history.replaceState(null, '', url);
   if (remember) { try { localStorage.setItem('koyamarium.pond.language', language); } catch { /* Optional preference. */ } }
