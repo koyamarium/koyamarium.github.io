@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>【数値流体】リーマンソルバーの「コスパ」を真剣に考える：HLLC vs Roe vs GPU最適化 | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n349830711d35.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n349830711d35.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>【数値流体】リーマンソルバーの「コスパ」を真剣に考える：HLLC vs Roe vs GPU最適化</h1><p class="meta">公開 2025-12-23 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n349830711d35">noteの原記事</a> · <a href="n349830711d35.md">Markdown</a> · <a href="n349830711d35.json">JSON</a></p></header><article class="article"><h2></h2>
+<p>数値流体力学（CFD）のコードを書いていると、必ず直面する悩みがあります。</p>
+<p>それは<strong>「結局、どのリーマンソルバーを使えばいいのか？」</strong>という問題です。</p>
+<p>教科書にはLax-Friedrichs, HLL, HLLC, Roe, Exact...と多くの手法が載っていますが、実装コストと計算速度、そして精度のバランス（いわゆるコスパ）を定量的に比較した資料は意外と少ないものです。</p>
+<p>特に最近は、JAXやCUDAを用いたGPU実装が主流になりつつあり、昔ながらの「浮動小数点演算数（FLOPs）」の少なさが、そのまま「速さ」に直結しないケースも増えています。</p>
+<p>今回は、3次元オイラー方程式（理想気体）をターゲットに、主要なリーマンソルバーの計算コストを比較し、現代のHPC環境における「賢い選び方」を考察します。</p>
+<p>---</p>
+<h2>1. 演算数による「重さ」の比較</h2>
+<p>まずは純粋なアルゴリズムの重さを見てみましょう。</p>
+<p>LLF（Local Lax-Friedrichs）の計算負荷を「1.0」とした場合の、相対的なコスト概算です。</p>
+<p><strong>ソルバー相対コスト特徴LLF1.0</strong>最軽量。ただし数値散逸（ボケ）が激しすぎて、実用向きではないことが多い。<strong>HLL1.1 - 1.3</strong>軽量。非常に堅牢（ロバスト）。超音速流や強い衝撃波には強いが、接触不連続面がボケる。<strong>HLLC1.5 - 1.8中程度（天文業界の標準）。</strong> HLLの弱点である接触不連続を解決。精度と速度のバランスが良い。<strong>Roe2.5 - 4.0</strong>高負荷。行列演算や平方根計算が多く重い。特定の条件下で不安定性（カーバンクル現象）のリスクあり。<strong>Exact10.0+</strong>論外の重さ。反復計算を含むためGPUには不向き。</p>
+<p>これだけ見ると、「HLLが一番速い」あるいは「精度を求めてRoe」となりそうですが、GPU時代のコーディングでは少し事情が異なります。</p>
+<h2>2. GPU実装の落とし穴：「演算数」より「分岐」</h2>
+<p>JAXなどのフレームワークを使ってGPUで計算する場合、単純なFLOPs（足し算や掛け算の回数）よりも、<strong>「条件分岐（Branch Divergence）」</strong>の方がパフォーマンスに悪影響を与えることがあります。</p>
+<h3>HLLCのジレンマ</h3>
+<p>HLLCは非常に優秀なソルバーですが、波の構成パターンによって計算式が 4通りに分岐 します。</p>
+<p>GPUの同じワープ（スレッドの束）内で、あるセルは「パターンA」、隣のセルは「パターンB」を計算することになると、GPUは「待ち」が発生して性能が低下します。</p>
+<h3>JAXでの実装のコツ</h3>
+<p>これを避けるため、JAXでは if/else を使わず、jnp.where を多用して「全てのパスを計算してからマスク処理で合成する」という力技を使うことがあります。こうすると分岐はなくなりますが、実質的な演算量は増えてしまいます。</p>
+<p>それでも、現代のGPUは演算能力（Compute）がメモリ帯域（Memory Bandwidth）に比べて過剰にある傾向が強いため、<strong>「多少計算が増えても、分岐をなくしてメモリ・アクセスを整える」</strong>方が、結果的に速くなることが多いです。</p>
+<h2>3. 結論：なぜ「HLLC」が選ばれるのか</h2>
+<p>私の経験と近年のトレンド（Athena++やPLUTOなどのモダンコード）を踏まえると、結論は以下のようになります。</p>
+<ul>
+<li>第一選択は「HLLC」</li>
+</ul>
+<p>  1. 天体物理シミュレーションにおいて、HLLCはデファクトスタンダードです。Roeほど重くなく、HLLほどボケない。この「ちょうど良さ」が、多少の分岐コストを支払ってでも採用される理由です。</p>
+<ul>
+<li>Roeは「割に合わない」ことが多い</li>
+</ul>
+<p>  1. Roeソルバーは固有ベクトル展開などの行列演算が必要で、HLLCの2倍以上の演算コストがかかります。その割に、極超音速流では不安定になりやすく、追加のエントロピー修正も必要になります。コスト対効果で見ると、HLLCに軍配が上がります。</p>
+<ul>
+<li>ボトルネックはそこじゃない</li>
+</ul>
+<p>  1. 実は、最近の高精度スキーム（PPMやWENOなど）を使う場合、全体の計算時間の8割以上は「境界値の再構成（Reconstruction）」に使われます。リーマンソルバーを極限までカリカリにチューニングしても、全体の高速化への寄与は限定的です。</p>
+<h2>まとめ</h2>
+<ul>
+<li><strong>とりあえず迷ったら HLLC</strong> で実装する。</li>
+<li>極超音速や激しい衝撃波でコードが落ちるなら、一時的に <strong>HLL</strong> に逃げる（あるいは局所的に切り替える）。</li>
+<li>高速化したいなら、ソルバーの中身よりも <strong>メモリアクセス（配列の並び方）</strong> を見直す。</li>
+</ul>
+<p>これから流体コードを書く方、特にJAXやPythonで挑戦する方の参考になれば幸いです。</p>
+<p>---</p>
+<p><strong>参考文献</strong></p>
+<ul>
+<li>Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics.</li>
+<li>Mignone, A., et al. (PLUTO code papers).</li>
+</ul>
+<p>---</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

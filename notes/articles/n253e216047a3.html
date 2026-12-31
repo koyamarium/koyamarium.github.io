@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>　現在 NVIDIA や Google がやっている「AI for Science」の気象予測や流体解析の正体 | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n253e216047a3.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n253e216047a3.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>　現在 NVIDIA や Google がやっている「AI for Science」の気象予測や流体解析の正体</h1><p class="meta">公開 2026-01-15 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n253e216047a3">noteの原記事</a> · <a href="n253e216047a3.md">Markdown</a> · <a href="n253e216047a3.json">JSON</a></p></header><article class="article"><p><strong>世界一簡単な、AIで加速するポアソン方程式ソルバー」のコード</strong></p>
+<p><strong>コンセプト：</strong></p>
+<ul>
+<li><strong>古典的なソルバー（ヤコビ法）</strong>: 正確だけど、収束するまで何千回もループが必要。</li>
+<li><strong>AI（CNN）</strong>: 計算は一瞬だけど、ちょっと雑（近似解）。</li>
+<li><strong>合体</strong>: 「AIが出した『だいたい合ってる答え』を、ヤコビ法の『初期値』にする」ことで、おいしいとこ取りをします。</li>
+</ul>
+<h3>コード（PyTorch使用）</h3>
+<p>このコードは、<strong>「AIの推論結果」を初期値にすると、いきなり正解に近いところから計算がスタートできる</strong>ことをシミュレーションします。</p>
+<p>Python</p>
+<pre><code>import torch
+import torch.nn as nn
+import matplotlib.pyplot as plt
+
+# ==========================================
+# 1. 古典的なCFDパーツ: ヤコビ法ソルバー
+# ==========================================
+def jacobi_step(p, f, dx=1.0):
+    &quot;&quot;&quot;
+    ポアソン方程式 ∇^2 p = -f をヤコビ法で1ステップ進める
+    p: 現在の圧力場
+    f: ソース項
+    &quot;&quot;&quot;
+    # 上下左右の平均 - ソース項 (離散化式)
+    # p[i,j] = 0.25 * (p[i+1,j] + p[i-1,j] + p[i,j+1] + p[i,j-1] + f[i,j]*dx^2)
+    
+    # torch.rollを使って高速にずらす（境界処理は簡易的に周期境界っぽくなります）
+    p_up    = torch.roll(p, -1, dims=2)
+    p_down  = torch.roll(p,  1, dims=2)
+    p_left  = torch.roll(p, -1, dims=3)
+    p_right = torch.roll(p,  1, dims=3)
+    
+    new_p = 0.25 * (p_up + p_down + p_left + p_right + f * (dx**2))
+    return new_p
+
+# ==========================================
+# 2. AIパーツ: 圧力を「推測」するCNN
+# ==========================================
+class SimplePoissonNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        # 画像変換と同じ要領で、f(ソース) -&gt; p(圧力) に変換
+        self.net = nn.Sequential(
+            nn.Conv2d(1, 16, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.Conv2d(16, 16, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.Conv2d(16, 1, kernel_size=3, padding=1) # 最後は圧力場1枚
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+# ==========================================
+# 3. 実験メインルーチン
+# ==========================================
+
+# 設定
+N = 32      # グリッドサイズ 32x32
+dx = 1.0
+device = torch.device(&quot;cpu&quot;)
+
+# [問題作成] 適当なソース項 f を作る (2つの熱源があるイメージ)
+f = torch.zeros(1, 1, N, N)
+f[0, 0, 10, 10] = 10.0  # プラスの源
+f[0, 0, 22, 22] = -10.0 # マイナスの源 (吸い込み)
+
+# [AIの準備] 
+# 本来はここで大量のデータで学習させますが、
+# 今回は「学習済み」と仮定して、強引に正解に近づけておきます(デモ用)
+# ※実際はこのモデルが「fの分布」から「pの分布」を一瞬で予測します
+model = SimplePoissonNet()
+optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+
+print(&quot;--- AIを特訓中(学習) ---&quot;)
+# 簡易学習: ヤコビ法の結果(正解)を教師データにするのではなく
+# 「物理損失(Residual)」を最小化するPINN的な学習で重みを決定
+for i in range(500):
+    optimizer.zero_grad()
+    p_pred = model(f)
+    # Loss = (∇^2 p + f)^2  物理法則を満たしているか？
+    # ここでは簡易的に「ヤコビ法の1ステップ前後で値が変わらない=収束」を利用
+    p_next = jacobi_step(p_pred, f)
+    loss = torch.mean((p_pred - p_next)**2) 
+    loss.backward()
+    optimizer.step()
+
+print(&quot;--- いざ、対決！ ---&quot;)
+
+# ケースA: 従来手法 (ゼロからスタート)
+p_traditional = torch.zeros_like(f)
+residuals_A = []
+
+# ケースB: AIハイブリッド (AIの予測値を初期値にする)
+p_ai_hybrid = model(f).detach() # AIの推論は一瞬
+residuals_B = []
+
+# ヤコビ法を50回まわして、誤差の減り方を比較
+for i in range(50):
+    # A: ゼロスタート
+    p_new_A = jacobi_step(p_traditional, f)
+    res_A = torch.mean(torch.abs(p_new_A - p_traditional)).item()
+    residuals_A.append(res_A)
+    p_traditional = p_new_A
+    
+    # B: AIスタート
+    p_new_B = jacobi_step(p_ai_hybrid, f)
+    res_B = torch.mean(torch.abs(p_new_B - p_ai_hybrid)).item()
+    residuals_B.append(res_B)
+    p_ai_hybrid = p_new_B
+
+print(f&quot;50回計算後の残差(誤差):&quot;)
+print(f&quot;従来手法(ゼロから): {residuals_A[-1]:.6f}&quot;)
+print(f&quot;AI初期値(ハイブリッド): {residuals_B[-1]:.6f}&quot;)
+
+if residuals_B[-1] &lt; residuals_A[-1]:
+    print(&quot;&gt;&gt; 結論: AIが当たりをつけてくれたおかげで、圧倒的に収束しています！&quot;)
+</code></pre>
+<h3>なぜこれが「実用的」なのか？</h3>
+<p>CFDの専門家である方なら、<strong>「マルチグリッド法（Multigrid Method）」</strong>をご存知ですよね？</p>
+<p>粗いグリッドで大まかな形を作ってから、細かいグリッドに戻すあれです。</p>
+<p>このコードの model(f) がやっていることは、まさに<strong>「究極のマルチグリッド」</strong>です。</p>
+<ul>
+<li>従来：粗い格子 → 中くらいの格子 → 細かい格子（何ステップもかかる）</li>
+<li>AI：入力 → 畳み込み演算 → <strong>いきなり細かい格子の「だいたいの正解」</strong></li>
+</ul>
+<p>AIが出した答えは、厳密には 10⁻⁶ の精度はありません（0.01 くらいです）。</p>
+<p>しかし、陰解法ソルバーの初期値として渡してしまえば、そこから 10⁻⁶ まで落とすのは、ゼロからやるより10倍〜100倍速いです。</p>
+<p>これが、現在 NVIDIA や Google がやっている「AI for Science」の気象予測や流体解析の正体の一つです。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

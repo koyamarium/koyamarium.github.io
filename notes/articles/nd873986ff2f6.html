@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>読書に「プリフェッチ」を。――絵が浮かばない僕が考えた、脳のキャッシュ設計メモ | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/nd873986ff2f6.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="nd873986ff2f6.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 子育て・教育・学び</p><h1>読書に「プリフェッチ」を。――絵が浮かばない僕が考えた、脳のキャッシュ設計メモ</h1><p class="meta">公開 2026-12-31 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/nd873986ff2f6">noteの原記事</a> · <a href="nd873986ff2f6.md">Markdown</a> · <a href="nd873986ff2f6.json">JSON</a></p></header><article class="article"><h2></h2>
+<p>（※たぶん誰にも理解されないと思うけれど、忘れる前にメモとして残しておく）</p>
+<p>文章を読むとき、妻は「頭の中に絵が浮かぶ」と言う。</p>
+<p>けれど僕には、それがない。</p>
+<p>情景描写が続いても脳内スクリーンは真っ暗なまま。その一方で、興味のある本――論理や構造、新しい発見が連続する本――には驚くほど没頭できる。</p>
+<p>逆にそうでない文章を読むと、数行で意識がどこかへ飛んでしまう。文字を目で追う動作（ローギア）と、連想や検証で暴走する頭（ハイギア）のあいだに、埋めがたい速度差が生まれるからだ。</p>
+<h2>キャッシュミスし続ける読書</h2>
+<p>コンピュータの言葉で言うなら、従来の読書は「プリフェッチ（先読み）なし」の状態に近い。</p>
+<p>文字を一語ずつ追いながら、同時に</p>
+<ul>
+<li>情景や全体像をレンダリングする</li>
+<li>著者の論理や構造を追う</li>
+</ul>
+<p>という2つの重い処理をリアルタイムで走らせようとする。</p>
+<p>脳内に絵が浮かばない人間にとっては、1つ目の処理でいきなりキャッシュミスが連発する。その待ち時間に、ハイギアの頭が暇を持て余して横道に逸れる。</p>
+<p>よく「読解力がない」「集中力がない」と片付けられるけれど、要は<strong>メモリの読み込み順序が合っていない</strong>だけなのかもしれない。</p>
+<h2>絵を見てから、文章を読み返す</h2>
+<p>じゃあ、本をAIで全部漫画やビデオに自動変換してしまえばいいのか。</p>
+<p>試してみたい気もするけれど、たぶんそれだけでは少し違う。</p>
+<p>動画には尺やテンポの縛りがあるし、論理や抽象的な構造はかえって遠回りになる。それに、僕は「文章を捨てる」のではなく、「文章を読み返すための足場」が欲しいだけなのだ。</p>
+<p>そこで思いついたのが、順番を逆にすることだった。</p>
+<p><strong>最初に「絵」や「1枚の図解」で頭をプリフェッチ（キャッシュロード）させてから、文章を読む。</strong></p>
+<ul>
+<li><strong>これまでの読書：</strong> ゼロから脳内で絵を組み立てる（重い） → 疲れて脱線する</li>
+<li><strong>プリフェッチ読書：</strong> まずAIが描いた1枚の情景や構造マップを眺めて、全体像をL1キャッシュに乗せる → <strong>安心して文章のニュアンスを味わえる</strong></li>
+</ul>
+<p>映画や漫画を観たあとに原作小説を読むと、情景を組み立てるコストがゼロになっているぶん、言葉選びや行間の面白さがスッと入ってくる。あれと同じことを、AIで章ごとに・ページごとに、もっと軽くやってしまえばいい。</p>
+<h2>AIは「脳のトランスレータ」になる</h2>
+<p>AIの使い道というと、「長文を要約して読まなくて済むようにする」とか「代わりに文章を書いてもらう」といった話ばかりが目立つ。</p>
+<p>でも本当に面白いのは、テキストを主役にしたまま、その手前に<strong>自分の脳の仕様に合ったプリフェッチ層</strong>を挟めることじゃないか。</p>
+<ul>
+<li>絵が浮かばないなら、先にAIに絵を描かせておく</li>
+<li>構造が見えないなら、先に1枚の図解で骨格をロードしておく</li>
+<li>準備ができたら、初めてテキストという「ローギアの道」をゆっくり歩く</li>
+</ul>
+<p>これなら、読むことを諦めなくて済む。むしろ、今まで素通りしていた文章の奥行きに、初めて降りていける気がする。</p>
+<p>たぶんこの感覚は、世間の大多数の人には「何の話だろう？」で終わると思う。</p>
+<p>それでも、僕みたいに「動作はローギア・頭はハイギア」で、文字から絵が浮かばない人間のための小さな設計メモとして、ここに置いておく。</p>
+<p>#読書 #AI #思考整理 #アファンタジア</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

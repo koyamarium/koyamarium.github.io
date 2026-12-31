@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>「AI for Science、実は大して進まない説」——計算機の電気代とウェットの試薬代を溶かした果てに見えた現実 | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n10cd0347363d.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n10cd0347363d.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>「AI for Science、実は大して進まない説」——計算機の電気代とウェットの試薬代を溶かした果てに見えた現実</h1><p class="meta">公開 2026-10-24 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n10cd0347363d">noteの原記事</a> · <a href="n10cd0347363d.md">Markdown</a> · <a href="n10cd0347363d.json">JSON</a></p></header><article class="article"><h2></h2>
+<p>「AIが科学の進歩を指数関数的に加速させる」</p>
+<p>「スパコンとAIで数年以内に夢の新素材や難病の特効薬が見つかる」</p>
+<p>AlphaFoldの鮮烈な登場以来、世界中で語られてきた「AI for Science」の輝かしいナラティブ。しかし、概念検証（PoC）の熱狂が去り、研究現場に冷や水が浴びせられたいま、ひとつの極めてリアルな仮説が浮かび上がっている。</p>
+<p><strong>「AI for Science、実は私たちが期待させられたほど大して進まないのではないか？」</strong></p>
+<p>ドライ（計算機）で膨大な電気代を払って「確率的な妄想」を回し、ウェット（物理実験）で高価な試薬と時間を溶かして失敗作の山を作る。なぜテクノロジーを全投入しても科学は劇的に加速しないのか。その構造的な理由を紐解く。</p>
+<h2>1. アムダールの法則：計算が100万倍速くなっても「物理の重力」は変わらない</h2>
+<p>科学研究のプロセス全体をひとつのパイプラインとして捉えたとき、AIが貢献できるのは原則として前半の「仮説生成」と「計算・スクリーニング」の領域（ドライ）に限られる。</p>
+<pre><code>[仮説生成 (AI)] ──► [計算 (スパコン)] ──► [合成・実験 (物理空間)] ──► [検証・臨床試験]
+      │                   │                     │                     │
+    100万倍高速化       100万倍高速化            1倍（現実の物理法則）    1倍（時間の壁）
+</code></pre>
+<p>仮にAIとスパコンによって前半の速度が100万倍になったとしよう。しかし、後半の「実際に物質を合成し、結晶を育て、物性を測定し、安全性を確かめる」という物理空間（ウェット）のプロセスは1秒も速くならない。</p>
+<p>計算側だけが不自然に突出した結果起きたのは、問題の解決ではなく「AIが吐き出した膨大な『真偽不明の仮説』が物理実験の入り口に殺到し、検証現場がパンクする」というボトルネックの移動に過ぎない。全体のスループットは、最も遅い物理プロセスの速度に拘束される。</p>
+<h2>2. 失敗の二重苦：電気代を溶かすか、試薬代を溶かすか</h2>
+<p>「手当たり次第にAIで何兆回も計算させれば（Brute-force）、重箱の隅に奇跡的な発見があるはずだ」という思想は、すでに経済的・エネルギー的に破綻しつつある。</p>
+<ul>
+<li><strong>計算（ドライ）の地獄</strong></li>
+</ul>
+<p>  1. 探索空間が $10^{60}$ 以上存在する世界で、何兆回計算を回したところで探索できるのは全体のゴミのような割合でしかない。原発数基分に匹敵する巨大なデータセンターを建て、莫大な電気代を払って探索空間を叩き続けても、返ってくるのは「99.9%の徒労」である。</p>
+<ul>
+<li><strong>実験（ウェット）の地獄</strong></li>
+</ul>
+<p>  1. 「じゃあ実験を自動化（Self-Driving Lab）すればいい」とウェットに逃げても、待っているのはさらなるコストの激突だ。AIが出してくる「80点の怪しい仮説」を実際に作るため、1回あたり数万円〜数十万円の試薬を消費し、ロボットの配管詰まりや環境ノイズに追われ、失敗作の山を築く。</p>
+<p>「AIに片端から探させる」という雑な力まかせのアプローチをとる限り、<strong>計算機の電気代を溶かすか、ラボの試薬代を溶かすかの違い</strong>でしかなく、人間は失敗のインフレに忙殺され続ける。</p>
+<h2>3. 「低く垂れ下がった果実」の消絶とデータ不在の壁</h2>
+<p>なぜAlphaFoldはあそこまで見事に成功したのか。理由は単純で、<strong>「PDB（Protein Data Bank）」という数十年かけて人間が整備した超高品質・高精度なデータ構造が事前に存在していたから</strong>である。つまり「データが揃っており、AIが勝ちやすいイージーモードの課題」だったのだ。</p>
+<p>しかし、他の多くの科学領域（高温超伝導、複雑な触媒反応、希少疾患の薬理メカニズムなど）には、そんな綺麗なデータセットは存在しない。</p>
+<ul>
+<li><strong>簡単な問題（低く垂れ下がった果実）は最初に刈り取られた。</strong></li>
+</ul>
+<ul>
+<li><strong>残ったのは「データすら存在せず、物理現象としても極悪難易度」の領域ばかりである。</strong></li>
+</ul>
+<p>データがない領域において、確率モデルであるAIは単に「もっともらしい嘘（ハルシネーション）」を吐くだけの機械と化す。ここから先の進展速度が劇的に钝化するのは構造的な必然である。</p>
+<h2>結語：「大して進まない」のが科学の健全な姿である</h2>
+<p>「AIが科学を指数関数的に加速させ、数年で全知全能になる」というナラティブは、IT投資を呼び込みたいベンチャーやメディアが作った「技術的シンギュラリティの幻想」に過ぎない。</p>
+<p>実際のAI for Scienceの現実的な着地点は、「研究者の地味な雑用（文献検索、データ整理、露骨なダメ候補の除外）を2〜3割効率化してくれる地味で便利なツール」というあたりに収束していくだろう。</p>
+<p>「大して進まない」ということは、技術の敗北を意味するのではない。「自然界の複雑さと物理空間のリアルは、人間が数年でAIに解かせるほど甘いものではなかった」という当たり前の事実に、私たちがようやく足を踏み鳴らして気づき始めたということなのだ。</p>
+<p>科学の本質は、AIが提示する「見たい答え」に飛びつくことではなく、どれほどテクノロジーが進化しても、目の前の不都合な物理現象と地道に向き合い続ける人間の泥臭い眼力の中にしか存在しない。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

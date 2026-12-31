@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>LLMは「最強の人事評価ツール」になるという、少し怖い想像 | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n084358f4b7af.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n084358f4b7af.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / AIとの対話・認知・情報</p><h1>LLMは「最強の人事評価ツール」になるという、少し怖い想像</h1><p class="meta">公開 2025-12-25 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n084358f4b7af">noteの原記事</a> · <a href="n084358f4b7af.md">Markdown</a> · <a href="n084358f4b7af.json">JSON</a></p></header><article class="article"><p>---</p>
+<h2></h2>
+<p>最近、大規模言語モデル（LLM）とペアプログラミングをしていて、奇妙な既視感を覚えることが増えた。</p>
+<p>特に科学計算のプログラムを書かせている時だ。こちらの指示を受けてコードを吐き出し、実行してエラーが出れば、「あ、すみません」と言わんばかりに修正案を出してくる。その修正がまた的外れで、こちらが「そこは境界条件が違うだろ」と指摘すると、「おっしゃる通りです」とまた直す。</p>
+<p>このやり取り、何かに似ていると思ったら、<strong>「大学院生時代の自分」との対話</strong>そのものなのだ。</p>
+<p>知識はある、やる気もある。でも、詰めが甘い。概念的な理解はしていても、実装の泥臭いところで転ぶ。</p>
+<p>LLMを相手にコードを書いていると、まるでかつての未熟な自分（あるいは、かつて指導した後輩）を相手にしているような錯覚に陥る。</p>
+<p>「すごい時代になったな」と感心して終わりたかったのだが、ふと、この構造を<strong>「逆」に使えば、とんでもないものが作れるのではないか</strong>という、すごく怖い想像をしてしまった。</p>
+<h3>LLMが人間に「罠」を仕掛ける</h3>
+<p>私が想像したのは、人間がLLMを使うのではなく、<strong>LLMが人間に対して課題を与え、対話し、そのエンジニアや科学者の「真の素養」を診断するプログラム</strong>だ。</p>
+<p>例えば、採用面接や昇進試験で、こんなシチュエーションが用意される。</p>
+<p>画面の向こうには、「少し優秀だが、どこか抜けている新人研究員」というペルソナ（人格）を与えられたLLMがいる。</p>
+<p class="lead">LLM（新人役）:</p>
+<p>「先輩、今回の流体シミュレーションのコード、HLLEソルバーで書いてみたんですけど、どうも衝撃波の前後で振動しちゃうんですよね。粘性項を少し強めた方がいいですかね？」</p>
+<p>さて、あなたならどう答えるか？</p>
+<p>ここで「そうだね、粘性を強めよう」と安易に答える人間は、その時点で不合格だ。</p>
+<p>真に理解している人間なら、「いや待て、HLLEなら本質的に数値粘性は十分に含まれているはずだ。振動の原因はリミター（Limiter）の設定ミスか、時間刻み（CFL条件）の問題じゃないか？」と即座に切り返せるはずだからだ。</p>
+<h3>「化けの皮」が剥がされる恐怖</h3>
+<p>恐ろしいのは、LLMが<strong>「意図的に間違える」</strong>ことができる点だ。</p>
+<p>従来のペーパーテストやコーディング試験では、正解は一つだった。しかし、このシステムでは、LLMが対話の中で絶妙な「罠（ハルシネーションのふりをした引っかけ）」を無数に仕掛けてくる。</p>
+<ul>
+<li>もっともらしいが、物理法則を無視した提案をする。</li>
+<li>動くけれど、計算量が爆発するアルゴリズムを提示する。</li>
+<li>一見正しいが、特定の条件下で破綻する境界条件を混ぜる。</li>
+</ul>
+<p>被験者である人間が、それを<strong>「見抜けるか」「指摘できるか」「論理的に修正できるか」</strong>。</p>
+<p>LLMは、その返答の速度、指摘の的確さ、そして修正案のコードの質をリアルタイムで計測し、裏側で冷徹なスコアシートを埋めていく。</p>
+<p>「なんとなく優秀そうだ」「専門用語を並べるのがうまい」といった、これまでの人事評価で通用していた<strong>「化けの皮」</strong>は、このシステムの前では瞬時に剥がれ落ちる。</p>
+<p>「はい、わかりました」とAIの提案を鵜呑みにするイエスマンなのか、それとも「君、ここ間違ってるよ」とAIの尻を叩いて正しい方向へ導ける真のリーダーなのか。</p>
+<p>対話すればするほど、その人の実力が丸裸にされていくのだ。</p>
+<h3>究極の「逆チューリング・テスト」</h3>
+<p>これはある意味で、人間か機械かを見分けるチューリング・テストの逆、<strong>「プロか素人かを見分けるテスト」</strong>だ。</p>
+<p>今まで我々は、「この人は優秀だ」という判断を、長い時間をかけた付き合いや、実績の積み上げでなんとなく行っていた。しかし、この対話型診断プログラムができれば、わずか30分のチャットで、その人の科学的直感やエンジニアリングのセンスを、恐ろしいほどの精度で数値化できてしまうかもしれない。</p>
+<p>自分がLLMを「教育している」つもりで対話していたら、実はLLMに「試されて」いて、裏でこっそり不合格通知を出されていた──。</p>
+<p>そんなSFのような人事評価システムが、技術的にはもう実現可能なところまで来ている。</p>
+<p>そう考えると、画面上のカーソルの点滅が、なんだか不気味な監視の目のようにも見えてこないだろうか。</p>
+<p>---</p>
+<p>###</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

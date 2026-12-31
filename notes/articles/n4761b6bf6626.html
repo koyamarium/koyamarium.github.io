@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>【iPhoneアプリ開発入門】XcodeとSwiftUIで最初の「Hello, World!」アプリを作って動かしてみよう！✨ | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n4761b6bf6626.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n4761b6bf6626.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>【iPhoneアプリ開発入門】XcodeとSwiftUIで最初の「Hello, World!」アプリを作って動かしてみよう！✨</h1><p class="meta">公開 2025-05-08 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n4761b6bf6626">noteの原記事</a> · <a href="n4761b6bf6626.md">Markdown</a> · <a href="n4761b6bf6626.json">JSON</a></p></header><article class="article"><p>---</p>
+<h2></h2>
+<p>こんにちは！iPhoneアプリ作りに興味をお持ちの皆さん、ようこそ！🎉 この記事では、プログラミングが初めての方でも大丈夫なように、MacとXcodeを使って、画面に「Hello, World!」と表示するだけのシンプルなiPhoneアプリを一緒に作っていく手順を、優しく解説します。</p>
+<p>ドキドキする最初のアプリ開発、一緒に楽しんでいきましょう！😊</p>
+<h3>準備するもの 🛠️</h3>
+<p>まず、iPhoneアプリ開発を始めるために必要なものは以下の2つです。</p>
+<ul>
+<li><strong>Mac</strong>: macOSが動作するApple製のコンピュータです。比較的新しいmacOSバージョンがインストールされているとスムーズです。</li>
+<li><strong>Xcode</strong>: Appleが提供している無料の統合開発環境（IDE）です。iPhoneアプリだけでなく、MacやiPad、Apple Watchなどのアプリもこれ一つで作れます。</li>
+</ul>
+<p>  - XcodeはMacのApp Storeから無料でダウンロード＆インストールできます。サイズが大きいので、時間に余裕があるときにダウンロードしておきましょう。</p>
+<p>（ここにApp StoreでXcodeを検索しているスクリーンショットのイメージ）</p>
+<p>準備はOKですか？ それでは、早速Xcodeを使ってプロジェクトを作っていきましょう！</p>
+<h3>1. Xcodeで新しいプロジェクトを作成しよう！ 🚀</h3>
+<p>Xcodeのインストールが終わったら、いよいよプロジェクト作成です。</p>
+<ul>
+<li><strong>Xcodeを起動します。</strong> DockにあるXcodeアイコンをクリックするか、Launchpadから探して起動してください。</li>
+<li>起動するとウェルカムウィンドウが表示されるので、<strong>「Create a new Xcode project」</strong> を選択します。</li>
+</ul>
+<p>  1. （ここにXcodeのウェルカムウィンドウのスクリーンショットのイメージ）</p>
+<ul>
+<li>次に、プロジェクトのテンプレートを選択する画面が表示されます。</li>
+</ul>
+<p>  - 上部のタブで <strong>「iOS」</strong> が選択されていることを確認し、<strong>「App」</strong> を選択して「Next」をクリックします。これが一番基本的なアプリのテンプレートです。</p>
+<ul>
+<li>プロジェクトの情報を入力する画面が表示されます。ここは少し項目が多いですが、今回は以下のように設定してみましょう。</li>
+</ul>
+<p>  - <strong>Product Name:</strong> アプリの名前です。今回は「HelloWorld」と入力しましょう。   - <strong>Team:</strong> 通常はApple Developer Programに登録したチームを選択しますが、最初は「None」または個人のApple ID（後述）でも大丈夫です。   - <strong>Organization Identifier:</strong> あなたの組織や個人を識別するための逆ドメイン形式の文字列です。例えば、あなたの名前が「Taro Yamada」なら、「com.yamadataro」のように入力します。これがアプリの内部的なIDの一部になります。 (例: com.yourname)   - <strong>Interface:</strong> アプリのユーザーインターフェースをどうやって作るかを選びます。<strong>「SwiftUI」</strong> を選択しましょう。SwiftUIは比較的モダンで、コードも直感的に書けるので初心者の方におすすめです。   - <strong>Language:</strong> プログラミング言語です。<strong>「Swift」</strong> が選択されていることを確認してください。   - <strong>Storage:</strong> データの保存方法を選びます。今回は使いませんので「None」でOKです。   - 「Use Core Data」や「Include Tests」のチェックは外しておきましょう（今回は使いません）。</p>
+<ul>
+<li>最後に、プロジェクトをどこに保存するか聞かれます。好きな場所（デスクトップや書類フォルダなど）を選んで「Create」をクリックします。</li>
+</ul>
+<p>これで、あなたの最初のiPhoneアプリプロジェクトが作成されました！🎉 Xcodeのメインウィンドウが開くはずです。</p>
+<h3>2. SwiftUIで &quot;Hello, World!&quot; を表示しよう！ 👋</h3>
+<p>プロジェクトが開くと、たくさんのファイルやパネルがあって戸惑うかもしれませんが、大丈夫！今回は1つのファイルに注目します。</p>
+<ul>
+<li>Xcodeの左側にあるファイル一覧（プロジェクトナビゲーター）から、<strong>ContentView.swift</strong> というファイルを見つけてクリックします。</li>
+<li>エディタエリアに ContentView.swift のコードが表示されます。よく見ると、すでに以下のようなコードがあるはずです。</li>
+</ul>
+<pre><code>Swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            Image(systemName: &quot;globe&quot;)
+                .imageScale(.large)
+                .foregroundStyle(.tint)
+            Text(&quot;Hello, world!&quot;) // ← これだ！
+        }
+        .padding()
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre>
+<ul>
+<li>せっかくなので、少しだけ文字をカスタマイズしてみましょう。Text(&quot;Hello, world!&quot;) の行を以下のように書き換えてみてください。</li>
+</ul>
+<pre><code>Swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            // Image(systemName: &quot;globe&quot;) // 地球儀アイコンは一旦消してみましょう
+            //     .imageScale(.large)
+            //     .foregroundStyle(.tint)
+            Text(&quot;こんにちは、iOSの世界！&quot;) // 表示したいメッセージに変更
+                .font(.largeTitle)       // フォントを大きく
+                .foregroundColor(.blue) // 文字色を青に
+        }
+        .padding()
+    }
+}
+</code></pre>
+<h3>3. シミュレータでアプリをビルド＆実行！ 📱💨</h3>
+<p>コードが書けたら、いよいよiPhoneシミュレータでアプリを動かしてみましょう。</p>
+<ul>
+<li>Xcodeのウィンドウ上部にあるツールバーを確認します。</li>
+</ul>
+<p>  - 左から2番目あたりに、再生ボタン（▶️）と停止ボタン（⏹️）があります。   - その右隣に、アプリ名（HelloWorld）と、実行するデバイス（例: iPhone 15 Pro、Any iOS Device (arm64)など）が表示されている部分があります。</p>
+<ul>
+<li>実行するデバイスの部分をクリックして、リストの中から好きなiPhoneシミュレータを選びます。例えば <strong>「iPhone 15 Pro」</strong> や <strong>「iPhone SE (3rd generation)」</strong> など。</li>
+<li>準備ができたら、<strong>再生ボタン（▶️）</strong> (正式には &quot;Build and then run the current scheme&quot; と言います) をクリックします！</li>
+<li>Xcodeがアプリのビルド（コンピュータが理解できる形への変換作業）を開始します。少し時間がかかることがあります。Xcodeの上部に「Build Succeeded」と表示されたら成功です。</li>
+<li>ビルドが成功すると、自動的に選択したiPhoneシミュレータが起動し、しばらくするとあなたの「HelloWorld」アプリが画面に表示されます！先ほど編集した「こんにちは、iOSの世界！」という文字が表示されていれば大成功です！🙌</li>
+</ul>
+<p>（ここにシミュレータでアプリが動いているスクリーンショットのイメージ）</p>
+<p>どうでしたか？ 自分の書いた（少し変えただけの）コードが、iPhoneの画面（シミュレータですが）で動くのを見るのは感動的ですよね！</p>
+<h3>4. 【応用編】実機でアプリをビルド＆実行！ (自分のiPhoneで動かそう) 📱✨</h3>
+<p>シミュレータでも十分楽しいですが、やっぱり自分のiPhoneで動かしてみたいですよね！ 無料のApple IDがあれば、それも可能です。</p>
+<ul>
+<li><strong>Apple IDをXcodeに登録:</strong></li>
+</ul>
+<p>  - Xcodeのメニューバーから Xcode &gt; Settings... (または Preferences...) を選択。   - 開いたウィンドウで Accounts タブを選択。   - 左下の + ボタンをクリックし、「Apple ID」を選択して、あなたのApple IDでサインインします。 (Apple Developer Programに登録していなくても、通常のApple IDでOKです)</p>
+<ul>
+<li><strong>iPhoneをMacに接続:</strong> USBケーブルであなたのiPhoneをMacに接続します。</li>
+<li><strong>実行ターゲットを選択:</strong> Xcodeツールバーの実行ターゲット選択部分で、シミュレータではなく、<strong>接続したあなたのiPhoneの名前</strong> が表示されているはずなので、それを選択します。</li>
+<li><strong>ビルド＆実行:</strong> 再生ボタン（▶️）をクリックします。</li>
+<li><strong>開発者を信頼 (初回のみ):</strong></li>
+</ul>
+<p>  - 無料のApple IDで初めて実機ビルドする場合、iPhone側で「信頼されていませんデベロッパ」という警告が出ることがあります。   - その場合は、iPhoneの 設定 &gt; 一般 &gt; VPNとデバイス管理 (または プロファイルとデバイス管理、デバイス管理 のような項目名) を開き、あなたのApple IDに関連付けられたプロファイルを見つけてタップし、「信頼」ボタンを押してください。   - この操作後、再度Xcodeからビルドを実行するとアプリが起動するはずです。</p>
+<p><strong>注意点:</strong></p>
+<ul>
+<li>無料のApple IDで実機ビルドしたアプリは、インストールしてから7日間で起動できなくなる制限があります（再度ビルドすればまた使えます）。本格的にアプリを配布したい場合は、Apple Developer Program (有料) への登録が必要になります。</li>
+<li>ビルド時にエラーが出ることがあります。エラーメッセージをよく読んで、対処法を調べてみましょう。最初は戸惑うかもしれませんが、エラー解決も開発の重要なスキルの一つです。</li>
+</ul>
+<h3>まとめと次のステップ 🌟</h3>
+<p>おめでとうございます！ これであなたは立派なiPhoneアプリ開発者への第一歩を踏み出しました！「Hello, World!」はとてもシンプルですが、ここからあなたのアイデア次第で無限の可能性が広がっています。</p>
+<p><strong>次に何を学ぶ？</strong></p>
+<ul>
+<li><strong>SwiftUIをもっと詳しく:</strong> Text 以外にも Button, Image, List など、たくさんのUI部品があります。レイアウトの組み方（VStack, HStack, ZStackなど）も学んでみましょう。</li>
+</ul>
+<p>  - Appleの公式ドキュメントやチュートリアル: <a href="https://developer.apple.com/jp/xcode/swiftui/">https://developer.apple.com/jp/xcode/swiftui/</a></p>
+<ul>
+<li><strong>Swift言語の基礎:</strong> 変数、定数、条件分岐、繰り返し処理など、プログラミングの基本的な概念を学ぶと、より複雑なアプリが作れるようになります。</li>
+</ul>
+<p>今回の記事が、あなたのiPhoneアプリ開発ライフの楽しいスタートになることを願っています！色々なものを作って、ぜひ楽しんでくださいね！</p>
+<p>Happy Coding! 💻📱</p>
+<p>---</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>LLM（大規模言語モデル）から科学モデルを呼び出す二つの方法 | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n7109f3beb3aa.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n7109f3beb3aa.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>LLM（大規模言語モデル）から科学モデルを呼び出す二つの方法</h1><p class="meta">公開 2025-08-29 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n7109f3beb3aa">noteの原記事</a> · <a href="n7109f3beb3aa.md">Markdown</a> · <a href="n7109f3beb3aa.json">JSON</a></p></header><article class="article"><p>LLM（大規模言語モデル）から科学モデルを呼び出すには、<strong>ファインチューニング</strong>または<strong>ツール呼び出し（Tool Calling）</strong>のどちらかを使用します。この2つの方法はアプローチが大きく異なります。</p>
+<h3>ファインチューニング</h3>
+<p>ファインチューニングは、LLM自体を特定のタスクに合わせて再学習させる手法です。この場合、あなたのデータセットと、そのデータから導き出される応答をLLMに学習させます。</p>
+<ul>
+<li><strong>方法</strong>: 気温データとそれに対応する成長データをプロンプトと応答のペアとして用意し、LLMに学習させます。</li>
+</ul>
+<p>  - <strong>プロンプト例</strong>: &quot;気温が10度のときの成長は？&quot;   - <strong>応答例</strong>: &quot;5&quot;</p>
+<ul>
+<li><strong>利点</strong>: 外部ツールを必要としないため、応答が速い。</li>
+<li><strong>欠点</strong>:</li>
+</ul>
+<p>  - モデルの学習には多くの計算リソースと時間が必要。   - モデルの精度が向上する保証はなく、過学習のリスクがある。   - 新しいデータで予測を行うたびに、モデル全体を再学習させる必要があり、スケーラビリティに欠ける。</p>
+<p>---</p>
+<h3>ツール呼び出し（Tool Calling）</h3>
+<p>ツール呼び出しは、LLMに特定のタスクを実行するための外部ツール（APIなど）を呼び出す能力を与える手法です。この方法は、あなたの線形回帰モデルをLLMと統合する上で最も現実的で推奨されるアプローチです。</p>
+<ul>
+<li><strong>手順</strong>:</li>
+</ul>
+<p>  1. <strong>APIエンドポイントの作成</strong>: 線形回帰モデルをWeb APIとして公開します。ユーザーが入力した気温をAPIに送り、APIがモデルの予測結果を返します。FlaskやFastAPIなどのフレームワークがよく使われます。   2. <strong>APIの仕様をLLMに提供</strong>: LLMにAPIの機能、引数、戻り値などをJSON形式などで説明します。これを<strong>ツール定義</strong>と呼びます。   3. <strong>LLMからの呼び出し</strong>: ユーザーが「気温が22度のときの成長は？」と尋ねると、LLMはその意図を理解し、ツール定義に基づいて適切なAPIを呼び出します。   4. <strong>結果の利用</strong>: LLMはAPIから返された予測結果を受け取り、それを自然言語の応答に組み込んでユーザーに返します。</p>
+<ul>
+<li><strong>利点</strong>:</li>
+</ul>
+<p>  - LLMを再学習させる必要がないため、非常に効率的です。   - モデルの更新が容易です。モデルを再学習した場合でも、APIエンドポイントのコードを更新するだけで済み、LLMに再学習させる必要はありません。   - スケーラブルです。複数のモデルやタスクを管理できます。</p>
+<ul>
+<li><strong>欠点</strong>:</li>
+</ul>
+<p>  - APIを構築する手間がかかります。</p>
+<p><strong>結論</strong>: <strong>ツール呼び出し</strong>が最も効果的な方法です。これにより、LLMはモデルの計算能力を外部ツールとして利用し、正確で最新の予測をユーザーに提供できます。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

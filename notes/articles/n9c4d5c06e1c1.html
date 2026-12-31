@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>世界一簡単なAIエージェント | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n9c4d5c06e1c1.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n9c4d5c06e1c1.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>世界一簡単なAIエージェント</h1><p class="meta">公開 2026-01-14 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n9c4d5c06e1c1">noteの原記事</a> · <a href="n9c4d5c06e1c1.md">Markdown</a> · <a href="n9c4d5c06e1c1.json">JSON</a></p></header><article class="article"><p>「世界一簡単なAIエージェント」の定義を、<strong>「外部の頭脳（LLM）を使って、指示を実行する最小単位のプログラム」とするならば、Pythonで書くと実質4行</strong>です。</p>
+<p>これがそのコードです（OpenAIのAPIを使用する前提です）。</p>
+<h3>世界一簡単なAIエージェントのコード</h3>
+<p>Python</p>
+<pre><code>from openai import OpenAI
+
+# 1. エージェント（頭脳）を召喚
+client = OpenAI()
+
+# 2. 指示を与える（ここがエージェントの魂）
+response = client.chat.completions.create(
+    model=&quot;gpt-4o&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;あなたは優秀な執事です。&quot;}, # 役割定義
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;私の今日の運勢を占って&quot;}       # 具体的なタスク
+    ]
+)
+
+# 3. エージェントが行動（回答）する
+print(response.choices[0].message.content)
+</code></pre>
+<p>---</p>
+<h3>なぜこれが「エージェント」なのか？</h3>
+<p>AIエージェントの本質は、複雑なコードではなく<strong>「役割（System Prompt）」</strong>と<strong>「自律性」</strong>にあります。</p>
+<ul>
+<li><strong>役割 (Role):</strong> role: system で「あなたは執事です」と定義した瞬間、ただの文字生成マシーンが「執事というエージェント」に変わります。</li>
+<li><strong>判断 (Reasoning):</strong> プログラム自体は print するだけですが、その中身（何を言うか、どう振る舞うか）はAI自身が判断しています。</li>
+</ul>
+<h3>エージェントの仕組み（図解）</h3>
+<p>シンプルなエージェントの構造は以下のようになっています。</p>
+<ul>
+<li><strong>耳 (Input):</strong> ユーザーからの指示（例：「運勢を占って」）</li>
+<li><strong>脳 (LLM):</strong> どう返答すべきか考える（例：「執事らしく丁寧に答えよう」）</li>
+<li><strong>口 (Output):</strong> 行動・発言（例：「旦那様、本日の運勢は…」）</li>
+</ul>
+<h3>次のステップ</h3>
+<p>今のコードは「話すだけのエージェント」ですが、ここに<strong>「道具（Tools）」</strong>を持たせると、Google検索をしたり、計算をしたりする「自律型エージェント」に進化します。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

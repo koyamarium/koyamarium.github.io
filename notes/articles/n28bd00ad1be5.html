@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>世界一簡単なMCP | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n28bd00ad1be5.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n28bd00ad1be5.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>世界一簡単なMCP</h1><p class="meta">公開 2026-01-14 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n28bd00ad1be5">noteの原記事</a> · <a href="n28bd00ad1be5.md">Markdown</a> · <a href="n28bd00ad1be5.json">JSON</a></p></header><article class="article"><p><strong>MCP (Model Context Protocol)</strong> を一言で言うと、<strong>「AIのためのUSB端子」</strong>です。</p>
+<p>これまで（LangChainなど）は、AIに道具を使わせるために「専用の配線（Pythonコード）」を毎回書く必要がありました。MCPを使えば、<strong>一度「道具（サーバー）」を作っておけば、Claude Desktopでも、Cursorでも、他のAIエージェントでも、USBを挿すように同じ道具を使い回せます。</strong></p>
+<p>世界一簡単なMCPの使い方は、<strong>「Claude Desktop アプリ」</strong> と <strong>「Python（FastMCP）」</strong> を組み合わせる方法です。</p>
+<p>---</p>
+<h3>世界一簡単なMCPサーバーのコード</h3>
+<p>これまでのコードと似ていますが、決定的な違いは <strong>「AI（LLM）を呼び出していない」</strong> 点です。MCPサーバーは、ただ「道具を提供して待っているだけ」の存在だからです。</p>
+<p>まず、ライブラリを入れます。</p>
+<p>pip install mcp</p>
+<p>そして、Pythonファイル（myserver.py）を作ります。</p>
+<p>Python</p>
+<pre><code>from mcp.server.fastmcp import FastMCP
+
+# 1. サーバーを立ち上げる（名前をつけるだけ）
+mcp = FastMCP(&quot;My First Server&quot;)
+
+# 2. 道具を定義する（@mcp.tool をつけるだけ）
+@mcp.tool()
+def calculate_bmi(weight_kg: float, height_m: float) -&gt; str:
+    &quot;&quot;&quot;体重と身長からBMIを計算し、健康状態を判定する&quot;&quot;&quot;
+    bmi = weight_kg / (height_m ** 2)
+    status = &quot;普通&quot; if 18.5 &lt;= bmi &lt; 25 else &quot;注意&quot;
+    return f&quot;BMIは{bmi:.2f}です。判定: {status}&quot;
+
+# 3. 実行待機（これを書くだけで通信周りを全部やってくれます）
+if __name__ == &quot;__main__&quot;:
+    mcp.run()
+</code></pre>
+<h3>どうやって使うのか？（設定ファイルを書く）</h3>
+<p>このコードを動かすには、クライアント（使い手）である <strong>Claude Desktop アプリ</strong> に「ここに自作のサーバーがあるよ」と教えてあげる必要があります。</p>
+<p>PC内の設定ファイル（claude_desktop_config.json）を以下のように書き換えます。</p>
+<p>(Macの場合: ~/Library/Application Support/Claude/claude_desktop_config.json)</p>
+<p>JSON</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;my-demo&quot;: {
+      &quot;command&quot;: &quot;uv&quot;,
+      &quot;args&quot;: [
+        &quot;run&quot;,
+        &quot;with&quot;,
+        &quot;mcp&quot;,
+        &quot;--&quot;,
+        &quot;/絶対パス/path/to/myserver.py&quot; 
+      ]
+    }
+  }
+}
+</code></pre>
+<p>(※Pythonの実行環境に合わせて uv run や python コマンドを指定します)</p>
+<h3>何が起きるか？（図解）</h3>
+<ul>
+<li><strong>接続:</strong> Claude Desktop を再起動すると、自動的に myserver.py が裏で起動し、つながります。</li>
+<li><strong>認識:</strong> Claudeの画面に、小さなコンセントのアイコン（🔌）が出て、「calculate_bmi という道具を持っています」と表示されます。</li>
+<li><strong>会話:</strong> あなたがClaudeに<strong>「身長170cmで体重65kgなんだけど」</strong>と言うだけで、Claudeはこの自作関数を勝手に実行し、「BMIは22.49です。判定: 普通ですね」と答えてくれます。</li>
+</ul>
+<h3>これまでの「Tool利用」との決定的違い</h3>
+<ul>
+<li><strong>これまで (LangChainなど):</strong></li>
+</ul>
+<p>  - 「私のPythonプログラム」の中に「AI」を閉じ込めていた。   - アプリごとにツールの作り直しが必要。</p>
+<ul>
+<li><strong>MCP:</strong></li>
+</ul>
+<p>  - 「AI（Claude Desktopなど）」と「道具（Python）」が完全に独立している。   - 一度このサーバーを作れば、将来出る新しいAIアプリにも、設定ファイル一つでこの道具を持たせることができる。</p>
+<h3>次のステップ</h3>
+<p>これで、あなたのローカル環境にある「計算ロジック」や「ファイル」をClaudeに直結できました。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

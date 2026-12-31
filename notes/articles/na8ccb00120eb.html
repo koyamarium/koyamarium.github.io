@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>昔の卒業アルバムをスキャンしたら、サンプリング定理の実験になってしまった | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/na8ccb00120eb.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="na8ccb00120eb.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>昔の卒業アルバムをスキャンしたら、サンプリング定理の実験になってしまった</h1><p class="meta">公開 2026-12-20 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/na8ccb00120eb">noteの原記事</a> · <a href="na8ccb00120eb.md">Markdown</a> · <a href="na8ccb00120eb.json">JSON</a></p></header><article class="article"><h2></h2>
+<p>昔の卒業アルバムをデジタル化して保存する。それだけのつもりだった。</p>
+<p>手元にあるのは、何十年も前の大判の卒業アルバム。ページ数も多く、自力で電子化するには少し手間がかかる。</p>
+<p>家庭用のA4対応複合機は、モノクロレーザープリンターでも、スキャンはフルカラーでできる機種がある。今回使った機種もそうだ。ただし、アルバムのページは原稿台より大きく、全体を取り込むには分割スキャンが必要になる。</p>
+<p>業者に依頼して終わらせてもよかったのだが、ふと疑問が湧いた。</p>
+<p><strong>そもそも卒業アルバムの電子化に、何dpi必要なのだろうか？</strong></p>
+<h2>300dpi、600dpi、1200dpi</h2>
+<p>手元の複合機で同じ写真の領域を3通りの解像度でスキャンしてみた。いずれもRGBカラー、LZW可逆圧縮のTIFF形式で保存した。</p>
+<p>設定解像度 画像サイズ ファイル容量 300dpi 2409 × 3437 18.6MB 600dpi 4819 × 6874 80.2MB 1200dpi 9637 × 13747 311.2MB</p>
+<p>今回はページ全体ではなく、約204×291mmの領域を取り込んでいる。</p>
+<p>1200dpiの画像は300dpiの約16倍の画素数になる。では、写真に含まれる情報も16倍になるのだろうか。</p>
+<p>拡大してみると、意外なことがわかった。600dpi、1200dpiの画像では、写真そのものよりも、写真を構成している細かい規則的な点が目立つようになった。</p>
+<h2>卒アルの写真は、写真そのものではなかった</h2>
+<p>このアルバムの写真は銀塩写真を貼り付けたものではなく、網点印刷とみられる。</p>
+<p>網点印刷では、写真の濃淡や色を細かい点の配列で表現する。遠くから見ると連続的な色に見えるが、拡大すると規則的なパターンが現れる。</p>
+<p>ここで研究者の悪い癖が出た。</p>
+<p>せっかく規則的なパターンがあるなら、フーリエ変換すれば印刷の網点がどのくらいの間隔で並んでいるか測定できるのではないか。</p>
+<h2>FFTで昔の印刷を調べる</h2>
+<p>人物の顔ではなく、写真の背景に写っている壁の部分を切り出した。緩やかな明暗変化を除き、窓関数を掛けてRGB各チャンネルの2次元FFTを計算した。</p>
+<p>すると、600dpiと1200dpiの画像の両方で、約178 cycles/inchの規則的なピークが検出された。</p>
+<p>網点の周期は約143μm。公称の印刷線数は確認できていないが、175線級の網点印刷に近い数値である。</p>
+<p><a href="https://assets.st-note.com/img/1797726328-qNJ1KCnGEyQgTm5M3AxD72oY.png">画像：画像（説明文なし）</a></p>
+<p>図1　同じ壁部分の拡大画像（上段）と赤チャンネルのFFTパワースペクトル（下段）。水色の丸は比較対象のピーク。スペクトルは画像ごとに最大値で正規化している。300dpiの図で黒い外側の領域は観測範囲外。</p>
+<h2>サンプリング定理が現れた</h2>
+<p>さらに面白かったのは300dpiの結果だ。</p>
+<p>赤チャンネルに現れた代表的なピークの座標を比較すると、次のようになった。単位はcycles/inch。</p>
+<p>設定解像度 fx fy 300dpi −128.6 −45.5 600dpi 172.0 −45.3 1200dpi 172.0 −45.3</p>
+<p>300dpiのサンプリングでは、各軸で表現できる周波数は原理的に−150から150 cycles/inchまでである。</p>
+<p>600dpiで観測されたx方向の周波数172は、その範囲を超えている。</p>
+<p>172 − 300 ＝ −128</p>
+<p>理論上は−128に折り返す。実測値は−128.6だった。</p>
+<p>ほぼ一致している。</p>
+<p>これがエイリアシング、いわゆる折り返しだ。高い空間周波数の網点が、低い空間周波数の別の模様として観測される。300dpiでの直接スキャンが、必ずしも自然な画像になるとは限らない理由でもある。</p>
+<p>なお、2次元画像では周波数の大きさだけでなく、各軸の成分と網点の方向が関係する。今回は実際にx方向の折り返しを確認できた。</p>
+<p>教科書に出てくるサンプリング定理を、まさか自分の卒業アルバムで見ることになるとは思わなかった。</p>
+<h2>では、何dpiで保存するべきなのか？</h2>
+<p>今回の目視比較では、600dpiから1200dpiに上げると網点そのものはより鮮明になった。一方、写真の被写体の細部が劇的に増えたとは感じなかった。</p>
+<p>現段階では600dpiを保存用の第一候補にしたい。</p>
+<p>もちろん、これだけで600dpiがすべての卒業アルバムにとって最適とは言えない。今回の検証は1枚の写真の一部を使った予備実験であり、スキャナーの実効解像度の測定や画像の厳密な位置合わせもまだ行っていない。</p>
+<p>次は、600dpiと1200dpiの画像からFFTで網点の周期成分を抑制し、300dpiに縮小した画像を、300dpiで直接スキャンした画像と比較してみたい。</p>
+<p>高解像度で取り込んでから余分な網点成分を除去すれば、保存容量を抑えながら、より自然な閲覧用画像を作れるかもしれない。</p>
+<h2>ただ卒アルを電子化したかっただけなのに</h2>
+<p>大量のページを自分で何度もスキャンする手間を考えれば、業者に依頼するのは合理的だと思う。</p>
+<p>それでも、数枚を自分でスキャンしてみたおかげで、業者にどんな仕様を指定すればよいか、何を確認すればよいかが少しわかった。</p>
+<p>研究は必ずしも壮大なテーマから始まるものではない。</p>
+<p>身の回りにある「これ、本当にこの方法でいいのだろうか」という疑問を追いかけているうちに、科学が顔を出すことがある。</p>
+<p>今回はそれが、昔の卒業アルバムだった。</p>
+<p>（続く）</p>
+<p>---</p>
+<p>#卒業アルバム #スキャン #デジタルアーカイブ #画像処理 #フーリエ変換 #科学</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>「Sodの衝撃波管問題の厳密解を、チャットで指定した場所・時刻で即座に答えさせるエージェント」 | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/nd7a48a60b1f9.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="nd7a48a60b1f9.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>「Sodの衝撃波管問題の厳密解を、チャットで指定した場所・時刻で即座に答えさせるエージェント」</h1><p class="meta">公開 2026-01-14 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/nd7a48a60b1f9">noteの原記事</a> · <a href="nd7a48a60b1f9.md">Markdown</a> · <a href="nd7a48a60b1f9.json">JSON</a></p></header><article class="article"><p>ここでは、<strong>「ClaudeなどのLLMを、あなたの数値流体コードのフロントエンド（操作盤）にする」</strong>という視点で、実用的なCFD用MCPサーバを作成します。</p>
+<p>具体例として、<strong>「Sodの衝撃波管問題の厳密解を、チャットで指定した場所・時刻で即座に答えさせるエージェント」</strong>を作ります。</p>
+<h3>CFD MCPサーバのコード (Python)</h3>
+<p>LLM（文系脳）は計算が苦手ですが、MCPを使えば、あなたの書いたロジック（理系脳）を直接呼び出せます。</p>
+<p>以下のコードを cfd_server.py として保存してください。</p>
+<p>Python</p>
+<pre><code>from mcp.server.fastmcp import FastMCP
+import numpy as np
+
+# サーバーの定義
+mcp = FastMCP(&quot;CFD Solver Agent&quot;)
+
+# ガンマ（比熱比）の定義
+GAMMA = 1.4
+
+@mcp.tool()
+def calculate_sound_speed(pressure: float, density: float) -&gt; float:
+    &quot;&quot;&quot;
+    圧力と密度から音速を計算します。
+    &quot;&quot;&quot;
+    return np.sqrt(GAMMA * pressure / density)
+
+@mcp.tool()
+def check_cfl_condition(dx: float, dt: float, max_velocity: float) -&gt; str:
+    &quot;&quot;&quot;
+    クーラン数（CFL数）を計算し、安定性を判定します。
+    &quot;&quot;&quot;
+    cfl = max_velocity * dt / dx
+    status = &quot;STABLE&quot; if cfl &lt;= 1.0 else &quot;UNSTABLE&quot;
+    return f&quot;CFL Number: {cfl:.3f} -&gt; {status}&quot;
+
+@mcp.tool()
+def sod_shock_tube_query(x: float, t: float) -&gt; str:
+    &quot;&quot;&quot;
+    Sodの衝撃波管問題（初期条件: 左側高圧）における、
+    指定された時刻 t と位置 x での物理量（密度、圧力、速度）の厳密解を返します。
+    初期不連続面は x=0.5 とします。
+    &quot;&quot;&quot;
+    # ※ 簡略化のため、ここでは領域ごとの典型的な値を返すダミーロジックにしています。
+    # 実際には、ここにあなたの作成した「Exact Riemann Solver」の実装を接続します。
+    
+    # 物理的な位置関係の判定（あくまでモックアップです）
+    diaphragm = 0.5
+    head_wave = diaphragm - 1.0 * t  # 膨張波の頭
+    shock_wave = diaphragm + 1.5 * t # 衝撃波位置
+    
+    if t == 0:
+        return &quot;t=0 は初期状態です。&quot;
+
+    if x &lt; head_wave:
+        # 領域1 (左側静止)
+        rho, p, u = 1.0, 1.0, 0.0
+        region = &quot;Region 1 (Left State)&quot;
+    elif x &gt; shock_wave:
+        # 領域5 (右側静止)
+        rho, p, u = 0.125, 0.1, 0.0
+        region = &quot;Region 5 (Right State)&quot;
+    else:
+        # 中間領域（本来はここで反復計算を行いStar Stateを求めます）
+        rho, p, u = 0.426, 0.303, 0.927
+        region = &quot;Region 2-4 (Interaction Zone)&quot;
+
+    return (
+        f&quot;--- Sod Shock Tube Solution (x={x}, t={t}) ---\n&quot;
+        f&quot;Region  : {region}\n&quot;
+        f&quot;Density : {rho:.4f}\n&quot;
+        f&quot;Pressure: {p:.4f}\n&quot;
+        f&quot;Velocity: {u:.4f}\n&quot;
+        f&quot;Internal Energy: {p / ((GAMMA - 1) * rho):.4f}&quot;
+    )
+
+if __name__ == &quot;__main__&quot;:
+    mcp.run()
+</code></pre>
+<h3>このサーバーで何ができるか？（対話イメージ）</h3>
+<p>このサーバーをClaude Desktopにつなぐと、あなたの「高度なCFD知識」と「LLMの言語能力」が融合します。</p>
+<p><strong>ユーザー（あなた）:</strong></p>
+<p class="lead">「$\Delta x=0.01$, $\Delta t=0.005$ で計算してるんだけど、最大流速が 2.5 だったら計算爆発する？」</p>
+<p><strong>Claude (MCP経由で check_cfl_condition を実行):</strong></p>
+<p class="lead">ツールを使って計算しました。</p>
+<p>CFL数は 1.250 です。判定は UNSTABLE ですね。$\Delta t$ をもう少し小さくするか、高次精度スキームでリミッターを強める検討が必要かもしれません。</p>
+<p><strong>ユーザー（あなた）:</strong></p>
+<p class="lead">「$t=0.2$ の時の $x=0.6$ の状態を教えて。あと、そこでの内部エネルギーも知りたい」</p>
+<p><strong>Claude (MCP経由で sod_shock_tube_query を実行):</strong></p>
+<p class="lead">$x=0.6, t=0.2$ の地点は、衝撃波と接触不連続面の間（Interaction Zone）にあるようです。</p>
+<p>密度: 0.4260圧力: 0.3030速度: 0.9270<strong>内部エネルギー: 1.7782</strong></p>
+<h3>専門家にとってのメリット</h3>
+<p>ここからが本題です。この仕組みは以下のように拡張することで、<strong>最強の研究アシスタント</strong>になります。</p>
+<ul>
+<li>JAXコードの接続:</li>
+</ul>
+<p>  1. Pythonベースなので、 JAX (Just After Execution) で書かれた高速な数値計算コードをそのまま import して @mcp.tool でラップできます。</p>
+<ul>
+<li>パラメータスタディの自動化:</li>
+</ul>
+<p>  1. 「CFL数を0.1から1.0まで刻んでテストして、発散した条件だけリストアップして」と指示すれば、LLMが裏で何度も関数を叩いて報告書をまとめてくれます。</p>
+<ul>
+<li>可視化への接続:</li>
+</ul>
+<p>  1. ツールが「数値の配列（JSON）」を返すようにすれば、ClaudeのArtifacts機能がそれを読み取り、チャット画面上にリアルタイムで流体挙動をグラフ描画してくれます。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

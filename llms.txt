@@ -24,3 +24,8 @@
 - [Post Singularity](https://koyamarium.github.io/post-singularity/): Independent game in progress. Japanese browser prototype 05.5, concept paper and planned iPhone version. No App Store release date or external research collection.
 - [Post Singularity concept paper](https://koyamarium.github.io/post-singularity/concept-paper/): Complete Japanese and English draft 0.4. Future institutional-design research is a goal, not a validated prediction.
 - [Post Singularity concept paper in English](https://koyamarium.github.io/post-singularity/concept-paper/en/): Complete English text of draft 0.4, with language links to the full Japanese edition.
+
+## Public essays and source archive
+
+- [KoYM / koyamarium reading guide](https://koyamarium.github.io/notes/index.md): Public creative works and sourced reading paths into 256 Japanese note essays. Snapshot 2026-12-31.
+- [Note archive entry for agents](https://koyamarium.github.io/notes/llms.txt): Dated catalog, individual Markdown/JSON and complete JSONL. Distinguish facts, opinions, quotations and fictional scenarios; cite original note URLs.

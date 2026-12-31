@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>ブラック・ショールズモデルは、「金融市場という流体の中を、確率という熱がどう拡散していくか」を記述している | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n10258e44e16d.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n10258e44e16d.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / お金・資産形成・生活の選択</p><h1>ブラック・ショールズモデルは、「金融市場という流体の中を、確率という熱がどう拡散していくか」を記述している</h1><p class="meta">公開 2026-01-15 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n10258e44e16d">noteの原記事</a> · <a href="n10258e44e16d.md">Markdown</a> · <a href="n10258e44e16d.json">JSON</a></p></header><article class="article"><p>ブラック・ショールズ方程式（Black-Scholes Equation）は、株価などの金融資産から派生する商品（オプションなど）の適正価格を導き出すための<strong>偏微分方程式（PDE）</strong>です。</p>
+<p><strong>「熱伝導方程式（拡散方程式）に、移流項と減衰項がついたもの」</strong>と捉えていただくと、構造が非常にクリアになります。</p>
+<h3>1. 方程式の形</h3>
+<p>オプション価格を V(S, t)、株価を S、時間を t とすると、以下の<strong>放物型偏微分方程式</strong>になります。</p>
+<p>$$ \frac{\partial V}{\partial t} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} + r S \frac{\partial V}{\partial S} - r V = 0 $$</p>
+<p>ここでの各項は、流体や物理の用語で以下のように解釈できます。</p>
+<ul>
+<li>（拡散項）:</li>
+</ul>
+<p>$${\frac{1}{2}\sigma^2 S^2 \frac{\partial^2 V}{\partial S^2}}$$</p>
+<ul>
+<li>1. ボラティリティ（変動率）σ が拡散係数の役割を果たします。「株価のランダムな動き（ブラウン運動）」によって、確率分布が時間の経過とともに広がっていく（拡散する）性質を表します。</li>
+<li>（移流項 / ドリフト項）:</li>
+</ul>
+<p>$$ r S \frac{\partial V}{\partial S} $$</p>
+<ul>
+<li></li>
+<li>1. 金利 r に基づくトレンドにより、分布全体が移動する効果を表します。</li>
+<li>- r V （反応項 / 減衰項）:</li>
+</ul>
+<p>  1. 時間の経過とともに、金利分だけ現在価値が割り引かれる（減衰する）ことを表します。</p>
+<h3>2. 物理学的背景：伊藤の補題と熱方程式</h3>
+<p>この方程式は、株価 S が<strong>幾何ブラウン運動（Geometric Brownian Motion）</strong>に従うという仮定の下、確率微分方程式（SDE）に対して「伊藤の補題（Ito&#x27;s Lemma）」を適用することで導かれます。</p>
+<p>数学的には、変数を x = ln S と変換し、時間を逆向きにするなどの操作を行うと、古典的な<strong>熱伝導方程式</strong>に帰着します。つまり、物理学者が熱の拡散を計算するのと同じ数学的道具を使って、金融工学者は「リスク（価格変動）の拡散」を計算していることになります。</p>
+<h3>3. 解析解と数値解</h3>
+<ul>
+<li>ブラック・ショールズの「公式」:</li>
+</ul>
+<p>  1. このPDEを、特定の境界条件（満期日に権利行使価格 K で売買できる、など）の下で解いた解析解のことです。正規分布関数を含む有名な式は、このPDEの解です。</p>
+<ul>
+<li>数値計算（CFDとの接点）:</li>
+</ul>
+<p>  1. 条件が複雑で解析的に解けない場合（アメリカン・オプションなど）は、空間（価格）と時間を離散化し、差分法（FDM）やモンテカルロ法を使って数値的に解きます。ここでは、CFDでもお馴染みのクランク・ニコルソン法などがよく使われます。</p>
+<h3>まとめ</h3>
+<p>1973年に発表され、後にノーベル経済学賞の対象となったこの理論は、<strong>「不確実な株価の動きを、物理学の拡散現象としてモデル化した」</strong>点に最大の特徴があります。</p>
+<p>移流拡散方程式の数値解法（JAXなどでの実装）は、そのまま金融派生商品の価格計算に応用が可能です。</p>
+<p>ブラック・ショールズ方程式を<strong>「確率過程からの導出」</strong>と<strong>「熱方程式への変換」</strong>という数理物理的な視点で、さらに掘り下げて解説します。</p>
+<h3>1. 導出の肝：伊藤の補題（Ito&#x27;s Lemma）</h3>
+<p>物理学における通常の微分積分と、金融工学（確率微分方程式）の最大の違いは、テイラー展開の2次の項が消えずに残る点です。</p>
+<p>株価 S が<strong>幾何ブラウン運動 (Geometric Brownian Motion)</strong> に従うと仮定します。</p>
+<p>$$ dS = \mu S dt + \sigma S dW $$</p>
+<p>ここで、dWはウィーナー過程（ブラウン運動）の増分で、</p>
+<p>$$ dW \sim N(0, dt) $$</p>
+<p>です。</p>
+<p>この Sの関数であるオプション価格 V(S, t)の微分 dVを考える際、通常の微積分（チェーンルール）ではなく、伊藤の補題を使います。</p>
+<p>伊藤のルールでは (dW)^2 = dt となるため、テイラー展開の2次の項が dt のオーダーとして残ります。</p>
+<p>$$ dV = \left( \frac{\partial V}{\partial t} + \mu S \frac{\partial V}{\partial S} + \frac{1}{2} \sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} \right) dt + \sigma S \frac{\partial V}{\partial S} dW $$</p>
+<p>この</p>
+<p>$$ \frac{1}{2} \sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} $$ <strong> </strong> の項こそが、拡散方程式における拡散項の正体です。物理的には、ランダムウォークの分散が時間とともに t に比例して増大することに由来します。</p>
+<h3>2. 物理的意味：無裁定条件と保存則</h3>
+<p>この方程式は、ある種の「保存則」から導かれます。</p>
+<p><strong>「リスクを完全にヘッジしたポートフォリオのリターンは、無リスク金利 $r$ に等しくなければならない」</strong>という条件（無裁定条件）です。</p>
+<ul>
+<li>オプションを1単位買い、株を Δ 単位売るポートフォリオ Π を組みます。</li>
+</ul>
+<p>$$ \Pi = V - \Delta  $$</p>
+<ul>
+<li>この Δ （ヘッジ比率）を $${\frac{\partial V}{\partial S}}$$ に設定すると、ランダムな項 dW を消去できます（デルタヘッジ）。これでポートフォリオは確定的（リスクフリー）になります。</li>
+<li>リスクがないなら、その瞬間の収益は銀行預金（金利 r）と同じはずです。</li>
+</ul>
+<p>$$ d\Pi = r \Pi dt $$</p>
+<p>これらを組み合わせることで、ドリフト項 μ（株価の期待上昇率）が消え、ブラック・ショールズ方程式が得られます。</p>
+<p><strong>「株価が将来上がるか下がるか（μ）はオプション価格に関係なく、どれくらい激しく動くか（σ）だけが重要である」</strong>という、直感に反する結論はここから来ています。</p>
+<h3>3. 熱伝導方程式への座標変換</h3>
+<p>ブラック・ショールズ方程式は係数が変数 S に依存しており、そのままでは扱いにくいですが、変数を変換することで、物理学者にお馴染みの<strong>1次元熱伝導方程式（拡散方程式）</strong>に完全に帰着できます。</p>
+<p>以下の座標変換を行います。</p>
+<ul>
+<li><strong>対数価格へ変換:</strong> x = ln(S/K) （Kは権利行使価格）</li>
+</ul>
+<p>  - これで空間が <strong>R</strong> 全体になり、係数が定数化されます。</p>
+<ul>
+<li><strong>時間の逆転:</strong> $$\tau = \frac{1}{2}\sigma^2 (T - t)$$</li>
+</ul>
+<p>  - 満期日 T を τ=0 とし、時間を過去に向かって進めます。</p>
+<ul>
+<li><strong>変数のスケーリング:</strong> $$V = K e^{\alpha x + \beta \tau} u(x, \tau)$$</li>
+</ul>
+<p>これを代入すると、以下のきれいな拡散方程式になります。</p>
+<p>$$ \frac{\partial u}{\partial \tau} = \frac{\partial^2 u}{\partial x^2} $$</p>
+<p><strong>CFD的な解釈:</strong></p>
+<ul>
+<li><strong>初期条件（$\tau=0$）:</strong> 満期日におけるペイオフ関数（例：コールオプションなら $$\max(S-K, 0)$$）。これは S=K に「角（Kink）」を持つ関数です。</li>
+<li><strong>時間発展:</strong> 時間を逆行させるにつれて、この「角」が拡散（熱伝導）によって滑らかになっていきます。</li>
+<li><strong>解:</strong> 熱核（グリーン関数、ガウス分布）との畳み込み積分で解けます。これが有名な「ブラック・ショールズの公式（正規分布を含む式）」です。</li>
+</ul>
+<h3>4. 数値計算（CFD）の視点</h3>
+<p>解析解が存在しない複雑なオプション（アメリカン・オプションや、ボラティリティ σ が S や t の関数である場合など）では、数値解法が必要になります。</p>
+<ul>
+<li>有限差分法 (FDM):</li>
+</ul>
+<p>  1. 一般的にクランク・ニコルソン法（時間2次、空間2次精度、無条件安定）が使われます。</p>
+<ul>
+<li>移流項の処理:</li>
+</ul>
+<p>  1. 変換前の方程式には移流項（$$rS \frac{\partial V}{\partial S}$$）が含まれます。金利 r が大きくボラティリティ σ が小さい場合（＝ペクレ数が大きい状態）、中心差分では振動が生じるため、CFD同様に<strong>風上差分（Upwind Scheme）</strong>を用いたり、TVDスキームなどを適用したりすることもあります。</p>
+<ul>
+<li>不連続ガレルキン法 (DG):</li>
+</ul>
+<p>  1. 最近の研究では、より高精度で適応的なメッシュが必要な場合（複数の資産が絡む多次元問題など）に、DG法を適用する例も見られます。</p>
+<p>つまり、ブラック・ショールズモデルは、<strong>「金融市場という流体の中を、確率という熱がどう拡散していくか」</strong>を記述していると言えます。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

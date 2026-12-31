@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>「エスカレーターで歩く人」を経済学で擁護してみる。片側空けの「故障コスト」vs「時間短縮の価値」をガチで計算した結果 | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/nd54d9cc61d5f.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="nd54d9cc61d5f.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 制度・組織・公共の仕組み</p><h1>「エスカレーターで歩く人」を経済学で擁護してみる。片側空けの「故障コスト」vs「時間短縮の価値」をガチで計算した結果</h1><p class="meta">公開 2026-06-25 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/nd54d9cc61d5f">noteの原記事</a> · <a href="nd54d9cc61d5f.md">Markdown</a> · <a href="nd54d9cc61d5f.json">JSON</a></p></header><article class="article"><h2></h2>
+<p>「エスカレーターでは歩かず、2列に並びましょう」</p>
+<p>駅のポスターやアナウンスで、もう何年も擦り切れるほど言われ続けているこのマナー。</p>
+<p>片側にだけ人が乗ると、エスカレーターの駆動チェーンが偏摩耗し、故障率が上がって寿命が縮むと言われています。鉄道会社や保守会社からすれば、「機械を大切に使ってほしい」というのは当然の主張です。</p>
+<p>しかし、現実はどうでしょう。朝の通勤ラッシュ時、東京でも大阪でも、エスカレーターの片側は見事にモーセの海割りのごとく空けられ、そこを血相を変えたビジネスパーソンが駆け上がっていきます。</p>
+<p>なぜ、これほどマナーが浸透しないのか？</p>
+<p>それは人間が自分勝手だから……ではなく、実は「社会全体で見ると、片側を空けて歩いた方が圧倒的に経済的合理性が高いから」ではないか。</p>
+<p>気になったので、いくつかの仮定を置いて、<strong>「エスカレーターの修理費」と「人間の時間価値」をガチで比較・解析</strong>してみました。</p>
+<h2>🧠 解析の前提条件（シミュレーションの仮定）</h2>
+<p>ある主要駅の上りエスカレーター1基をモデルに考えます。</p>
+<ul>
+<li><strong>1日の利用者数:</strong> 20,000人</li>
+<li><strong>急いで歩きたい人:</strong> 全体の $20\%$ （4,000人）</li>
+<li><strong>電車の運行間隔:</strong> 5分おき</li>
+<li><strong>歩くことによる時間短縮:</strong></li>
+</ul>
+<p>  - エスカレーターを駆け上がると、立ち止まるより<strong>15秒</strong>早く上に着く。   - さらに、急いだ人の半分（50%）は、その15秒のおかげで「5分前の電車」にギリギリ滑り込める。</p>
+<ul>
+<li><strong>人間の時間価値:</strong> 時給 2,400円（分給 40円）※日本の平均的な賃金ベース</li>
+</ul>
+<p>一方、エスカレーターの「故障コスト」は以下のように仮定します。</p>
+<ul>
+<li><strong>大規模修繕費:</strong> 1基あたり 500万円</li>
+<li><strong>寿命の縮小:</strong> 両側均等に乗れば10年持つが、片側空けの偏荷重によって<strong>7年</strong>に縮む（故障率が1.4倍になる）。</li>
+</ul>
+<h2>📈 計算してみた</h2>
+<h3>1. 人間が節約できる「時間の価値」</h3>
+<p>急ぐ人（1日4,000人）が片側空けのおかげで得をする時間を計算します。</p>
+<ul>
+<li><strong>純粋にエスカレーターで縮まる時間:</strong></li>
+</ul>
+<p>  1. 4,000人 × 15秒 ＝ 60,000秒（1,000分）</p>
+<ul>
+<li><strong>5分おきの電車に間に合う時間（1本見送らずに済む確率50%）:</strong></li>
+</ul>
+<p>  1. 4,000人 × 50% × 5分 ＝ 10,000分</p>
+<p><strong>合計の短縮時間:</strong> 11,000分（約183.3時間）</p>
+<p>これを時給2,400円で計算すると、人間側が得られる経済的便益は……</p>
+<p>👉 <strong>1日あたり 約 440,000円</strong></p>
+<h3>2. 機械が被る「故障・修繕のコスト」</h3>
+<p>片側空けのせいでエスカレーターが受けるダメージを、1日あたりのコストに換算します。</p>
+<ul>
+<li>通常：500万円 ÷ 10年 ＝ 年間50万円の減価償却</li>
+<li>片側空け：500万円 ÷ 7年 ＝ 年間約71.4万円の減価償却</li>
+<li><strong>差額（片側空けのペナルティ）：</strong> 年間 21.4万円</li>
+</ul>
+<p>これを1日あたりに直すと、エスカレーター1基が受ける損失は……</p>
+<p>👉 <strong>1日あたり 約 586円</strong></p>
+<h2>⚖️ 衝撃の対決結果</h2>
+<ul>
+<li><strong>歩く人が生み出す時間の価値：</strong> ＋ 440,000円 / 日</li>
+<li><strong>エスカレーターの寿命短縮コスト：</strong> － 586円 / 日</li>
+</ul>
+<p>駅全体にエスカレーターが10基あったとしても、機械の損失は1日わずか5,000円強。</p>
+<p>対して、人間が節約できる時間は44万円分の価値があります。</p>
+<p>つまり、<strong>「機械の寿命を数年延ばすために全員が立ち止まるコスト」よりも、「機械の寿命を犠牲にしてでも、2割の人間がガツガツ歩いて5分前の電車に間に合うメリット」のほうが、約75倍も大きい</strong>という歪んだ合理性が浮かび上がってきました。</p>
+<h2>💬 この考察から言えること</h2>
+<p>どれだけ「危ない」「故障する」と正論を言われても、片側空けマナーが絶対に無くならない理由がここにあります。</p>
+<p>人間は無意識のうちに、「エスカレーターの修繕費なんて、俺たちの貴重な5分間に比べたら微々たるものだ」という超過酷なトレードオフを冷徹に計算し、合理的に歩いているのです。</p>
+<p>もちろん、これは安全性を無視した「冷血な経済学の目線」での試算です。高齢者の方や、片側の手すりしか掴まれない方にとっては、横を駆け抜けられるのは恐怖でしかありません。また、接触事故が起きればこの経済計算は一発で吹き飛びます。</p>
+<p>ただ、この「圧倒的な時間的インセンティブ」が存在する限り、<strong>いくらポスターを貼っても片側空けは絶対に止まりません。</strong></p>
+<p>本当にこの問題を解決したいのであれば、人間のモラルに期待するのをやめ、</p>
+<ul>
+<li><strong>「歩けないほど高速なエスカレーターにする（香港やモスクワ方式）」</strong></li>
+<li><strong>「最初から1人乗りの幅の狭いエスカレーターにする」</strong></li>
+</ul>
+<p>といった、<strong>システム（構造）側のアップデート</strong>が必要不可欠なのだと思います。</p>
+<p>皆さんは、この「44万円 vs 586円」の格差、どう考えますか？</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

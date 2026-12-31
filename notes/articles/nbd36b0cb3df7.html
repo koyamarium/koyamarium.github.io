@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>年末の「ワンストップ特例申請」を、すべてCodexに丸投げして終わらせた話 | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/nbd36b0cb3df7.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="nbd36b0cb3df7.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / AIとの対話・認知・情報</p><h1>年末の「ワンストップ特例申請」を、すべてCodexに丸投げして終わらせた話</h1><p class="meta">公開 2026-12-07 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/nbd36b0cb3df7">noteの原記事</a> · <a href="nbd36b0cb3df7.md">Markdown</a> · <a href="nbd36b0cb3df7.json">JSON</a></p></header><article class="article"><h2></h2>
+<p>毎年12月になるとやってくる「ふるさと納税」のラストスパート。返礼品を選ぶのは楽しいものの、その後に待ち受けている「ワンストップ特例制度の申請」がとにかく面倒くさい。</p>
+<p>自治体ごとにバラバラに届く書類、オンライン申請の受付番号、マイナンバーカードの読み取り、どの自治体にいくら寄付して申請済みかどうかの管理……。ひとつひとつは大した手間ではないのに、件数が増えると地味に脳のリソースを奪われます。</p>
+<p>「もう、これもCodexに丸投げできないか？」</p>
+<p>そう思って試してみたら、<strong>人間がやったのは「マイナンバーカードをスマホにかざすこと」と「最終確認」だけ</strong>で、残りの確認・整理・申請フローの案内から完了チェックまで、ほぼすべてをAIエージェントに任せることができました。</p>
+<h2>やったこと：事前準備すらせず、そのまま丸投げ</h2>
+<p>今回やったことは驚くほど雑です。ローカルのフォルダにファイルを集めて渡すような前処理すらせず、そのままCodexに丸投げしました。</p>
+<p>すると、<strong>「案内や受付番号はメールボックスにあるはずだ」と勝手に判断してメールボックスを見に行き、対象リストを自作</strong>し始めたのです。「そこ掘りにいくのか！」と、思わず画面の前で少し驚きました。</p>
+<p>人間がメールを一通ずつ開いて「えーっと、この自治体はふるまどで、こっちは自治体マイページで、受付番号はどれだっけ……」と探す作業は最初からゼロです。</p>
+<h2>Codexが勝手にやってくれたこと</h2>
+<p>指示を出したあと、エージェント側で淡々と以下の処理が走りました。</p>
+<ul>
+<li><strong>メールボックスの掘削とリスト作成</strong> 受信メールからふるさと納税の通知や案内を勝手に探し出し、「自治体名」「寄付日」「寄付金額」「オンライン申請サービスの種別（自治体マイページ／ふるまど等）」「申請番号」をまとめたリストを自動で構築。</li>
+<li><strong>申請URLと必要情報の抽出・ナビゲーション</strong> 「次は〇〇市の申請です。こちらのURLを開いて、この番号を入力してください」と、私がブラウザやスマホで操作するだけの状態にお膳立て。</li>
+<li><strong>完了通知の照合とステータス更新</strong> 私がスマホでマイナンバーカードをかざして申請を完了させると、届いた「申請受付完了メール」をCodexが検知・確認し、管理表のステータスを「未申請」から「申請済（受付番号付き）」へ自動で更新。</li>
+</ul>
+<p>結局、私は「提示されたリンクを開いてマイナンバーカードをかざす」という物理的な認証作業だけを数回繰り返しただけで、今年のワンストップ特例申請がすべて終わりました。</p>
+<h2>「AIに探させて整理させる」だけで認知負荷が消える</h2>
+<p>ワンストップ特例申請そのものは、オンライン化によって以前よりずっと楽になっています。それでも面倒に感じるのは、<strong>「情報を探す・突合する・進捗を管理する」という細切れの事務処理</strong>が人間に残っているからです。</p>
+<p>ここをCodexのような自律型エージェントに丸投げすると、人間は「物理的な認証（マイナンバーカードのタッチ）」と「最終承認」だけに集中できます。</p>
+<ul>
+<li>案内メールや書類を自分で探しに行かない</li>
+<li>番号のコピペや転記を自分でやらない</li>
+<li>「どこまで終わったか」を自分の頭で覚えない</li>
+</ul>
+<p>年末の事務作業こそ、自分で手を動かす前にまずエージェントに投げてみる。一度この快適さを味わうと、もう自力で申請画面とメールを往復する生活には戻れません。</p>
+<h2>おわりに：年末の事務作業は「自分の手」を動かさない練習に最適</h2>
+<p>ふるさと納税のワンストップ特例申請は、金額や件数が明確で、ゴール（「全自治体の受付完了メールが揃うこと」）もはっきりしているため、AIエージェントに業務を委任する練習台としても最適です。</p>
+<p>まだ今年分の申請が残っている方は、メールボックスを開く前に、まず手元のエージェントに丸投げしてみてはいかがでしょうか。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

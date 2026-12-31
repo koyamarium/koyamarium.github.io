@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>世界一簡単なPINNs（Physics-Informed Neural Networks）のコード | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/nab6b613b8949.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="nab6b613b8949.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>世界一簡単なPINNs（Physics-Informed Neural Networks）のコード</h1><p class="meta">公開 2026-01-15 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/nab6b613b8949">noteの原記事</a> · <a href="nab6b613b8949.md">Markdown</a> · <a href="nab6b613b8949.json">JSON</a></p></header><article class="article"><p>世界一簡単なPINNs（Physics-Informed Neural Networks）のコードを書きました。</p>
+<p><strong>「答え（データ）」を一切教えず、「物理法則（方程式）」だけを教えて、AIに正解の関数を推測させます。</strong></p>
+<h3>何をするコード？</h3>
+<ul>
+<li><strong>解きたい問題：</strong></li>
+</ul>
+<p>$$ \frac{dy}{dx} = 2x $$</p>
+<p>$$ （答えは y=x^2 ですが、AIには教えません） $$</p>
+<ul>
+<li><strong>条件：</strong> x=0 のとき y=0 （原点を通る）</li>
+<li><strong>仕組み：</strong> AIが適当な線を引く → 微分してみて 2x とズレていたら修正する。</li>
+</ul>
+<h3>世界一簡単なPINNs（PyTorch版）</h3>
+<p>Python</p>
+<pre><code>import torch
+import torch.nn as nn
+
+# 1. ごく普通のニューラルネットを作る (入力1 -&gt; 隠れ層20 -&gt; 出力1)
+# Tanhを使うのは、カクカクしたReLUだと微分がうまくできないから
+model = nn.Sequential(nn.Linear(1, 20), nn.Tanh(), nn.Linear(20, 1))
+optimizer = torch.optim.Adam(model.parameters(), lr=0.05)
+
+# 2. 学習ループ
+for i in range(1000):
+    optimizer.zero_grad()
+
+    # --- ここがPINNsの心臓部 ---
+    
+    # ステップA: 適当な x を用意して、AIに y を予測させる
+    x = torch.rand(100, 1, requires_grad=True) * 2 # 0~2の範囲の適当なx
+    y = model(x)
+    
+    # ステップB: 自動微分で「AIの予測式の傾き(dy/dx)」を計算
+    dy_dx = torch.autograd.grad(y, x, torch.ones_like(y), create_graph=True)[0]
+    
+    # ステップC: 「物理法則の違反」を計算 (方程式 dy/dx = 2x を満たさないと罰)
+    loss_physics = torch.mean((dy_dx - 2*x)**2)
+    
+    # ステップD: 「境界条件の違反」を計算 (x=0ならy=0にならないと罰)
+    loss_boundary = (model(torch.tensor([[0.0]])) - 0)**2
+    
+    # ---------------------------
+
+    # 二つの違反（Loss）を足して、ゼロになるように学習
+    loss = loss_physics + loss_boundary
+    loss.backward()
+    optimizer.step()
+    
+    if i % 200 == 0:
+        print(f&quot;学習{i}回目: Loss {loss.item():.6f}&quot;)
+
+# 3. テスト： x=2 を入力してみる (正解は 2^2 = 4)
+result = model(torch.tensor([[2.0]])).item()
+print(f&quot;--- 結果 ---\nx=2 のときの予測値: {result:.4f} (正解: 4.0000)&quot;)
+</code></pre>
+<h3>ポイントの解説</h3>
+<p>普通のAI（ディープラーニング）と何が違うかというと、<strong>「教師データ（正解ラベル）」を使っていません。</strong></p>
+<ul>
+<li><strong>x.requires_grad=True</strong>:</li>
+</ul>
+<p>  - これでPyTorchに「この変数は微分するから動きを追跡してね」と伝えます。</p>
+<ul>
+<li><strong>torch.autograd.grad</strong>:</li>
+</ul>
+<p>  - これが魔法です。ニューラルネットワークというブラックボックス関数の「傾き」を無理やり計算します。</p>
+<ul>
+<li><strong>Loss（損失関数）</strong>:</li>
+</ul>
+<p>  - 普通のAI：「正解データとのズレ」を減らす。   - PINNs：「<strong>方程式（物理法則）を満たしていない度合い</strong>」を減らす。</p>
+<p>これにより、実験データがなくても、物理法則さえわかっていればシミュレーションができる（＝微分方程式が解ける）というのがPINNsの革命的なところです。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

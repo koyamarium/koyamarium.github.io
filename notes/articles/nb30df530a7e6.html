@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>道具を使うAIエージェントの最小コード | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/nb30df530a7e6.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="nb30df530a7e6.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>道具を使うAIエージェントの最小コード</h1><p class="meta">公開 2026-01-14 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/nb30df530a7e6">noteの原記事</a> · <a href="nb30df530a7e6.md">Markdown</a> · <a href="nb30df530a7e6.json">JSON</a></p></header><article class="article"><p>ここでは、AIが自分で「あ、これは自分の知識じゃなくて、道具（関数）を使ったほうがいいな」と判断する瞬間をお見せします。</p>
+<h3>道具を使うAIエージェントの最小コード</h3>
+<p>このコードでは、AIに「天気予報ツール」を持たせています。</p>
+<p>Python</p>
+<pre><code>from openai import OpenAI
+client = OpenAI()
+
+# 1. 道具（関数）を定義する
+# AIに「こういう道具があるよ」と教えるための説明書（JSON）です
+tools = [{
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;function&quot;: {
+        &quot;name&quot;: &quot;get_current_weather&quot;,
+        &quot;description&quot;: &quot;指定された都市の現在の天気を取得する&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;location&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;都市名 (例: 東京, 大阪)&quot;},
+            },
+            &quot;required&quot;: [&quot;location&quot;],
+        },
+    }
+}]
+
+# 2. 道具を持たせて質問する
+response = client.chat.completions.create(
+    model=&quot;gpt-4o&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;今の東京の天気はどう？&quot;}],
+    tools=tools, # ここで道具を渡す！
+)
+
+# 3. エージェントの「判断」を見る
+# AIは「会話」ではなく「道具を使う指示」を返してきます
+print(response.choices[0].message.tool_calls)
+</code></pre>
+<h3>実行結果（AIの判断）</h3>
+<p>これを実行すると、AIは「晴れです」とは答えず、以下のようなデータを返します。</p>
+<p>Plaintext</p>
+<pre><code>[
+  ChatCompletionMessageToolCall(
+    function=Function(
+      name=&#x27;get_current_weather&#x27;,  # 「この道具を使いたい！」
+      arguments=&#x27;{&quot;location&quot;:&quot;東京&quot;}&#x27; # 「場所は東京で！」
+    )
+  )
+]
+</code></pre>
+<h3>何が起きているのか？（図解）</h3>
+<p>これが「自律型エージェント」の第一歩です。</p>
+<ul>
+<li><strong>認識:</strong> ユーザーが「天気」について聞いていると理解する。</li>
+<li><strong>検索:</strong> 自分の持っている知識（学習データ）は古いので使えないと判断する。</li>
+<li><strong>選択:</strong> 持たされた道具リストの中から「天気取得ツール (get_current_weather)」を選び出す。</li>
+<li><strong>生成:</strong> そのツールを使うための正しい引数（location: &quot;東京&quot;）を生成する。</li>
+</ul>
+<h3>エージェント開発の「ここから先」</h3>
+<p>ここまでのコードは、AIが「道具を使いたい！」と言ったところまでです。</p>
+<p>実際のアプリにするには、あと2ステップ必要です。</p>
+<ul>
+<li><strong>実行:</strong> プログラム側で実際に天気APIを叩いてデータを取る。</li>
+<li><strong>報告:</strong> そのデータをAIにもう一度渡し、「東京は晴れだったよ。ユーザーに伝えて」と指示して、最終的な文章を作らせる。</li>
+</ul>
+<p>この「行ったり来たり（ループ）」を自動化してくれるのが、<strong>LangChain</strong>や<strong>AutoGen</strong>といったフレームワークです。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

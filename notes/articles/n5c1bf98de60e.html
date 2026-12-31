@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>全自動エージェントのコード | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n5c1bf98de60e.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n5c1bf98de60e.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>全自動エージェントのコード</h1><p class="meta">公開 2026-01-14 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n5c1bf98de60e">noteの原記事</a> · <a href="n5c1bf98de60e.md">Markdown</a> · <a href="n5c1bf98de60e.json">JSON</a></p></header><article class="article"><p><strong>LangChain</strong> というフレームワークを使って、先ほどの「思考→道具選択→実行→報告」というループを<strong>全自動化</strong>するコードです。</p>
+<p>これこそが、現在多くのAIアプリ開発で使われている標準的な「エージェント実装」の形です。</p>
+<h3>全自動エージェントのコード (LangChain使用)</h3>
+<p>ここでは、面倒なJSONの解析や、APIの実行結果をAIに戻す処理を、AgentExecutor という機能が全て裏側でやってくれます。</p>
+<p>Python</p>
+<pre><code>from langchain_openai import ChatOpenAI
+from langchain.agents import tool, create_tool_calling_agent, AgentExecutor
+from langchain_core.prompts import ChatPromptTemplate
+
+# 1. 道具を作る（@toolをつけるだけでAIが使える形式になります）
+@tool
+def get_weather(city: str):
+    &quot;&quot;&quot;指定された都市の天気を取得します。&quot;&quot;&quot;
+    # 実際はここで気象庁APIなどを叩く
+    return f&quot;{city}は現在、快晴で気温は22度です。&quot;
+
+# 2. 脳みそ (LLM) と道具を紐づける
+llm = ChatOpenAI(model=&quot;gpt-4o&quot;)
+tools = [get_weather]
+
+# 3. エージェントの「指示書（プロンプト）」を作る
+prompt = ChatPromptTemplate.from_messages([
+    (&quot;system&quot;, &quot;あなたは親切なアシスタントです。&quot;),
+    (&quot;user&quot;, &quot;{input}&quot;),
+    (&quot;placeholder&quot;, &quot;{agent_scratchpad}&quot;), # ここに「思考の履歴」が自動で入る重要ポイント
+])
+
+# 4. エージェントの組み立てと実行機能（Executor）の作成
+agent = create_tool_calling_agent(llm, tools, prompt)
+executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
+
+# 5. 丸投げで実行！
+executor.invoke({&quot;input&quot;: &quot;東京の天気を教えて&quot;})
+</code></pre>
+<h3>実行すると何が起きるか？ (verbose=True の中身)</h3>
+<p>コンソールには、AIが裏側で高速に思考・行動しているログ（ReActループ）が表示されます。</p>
+<ul>
+<li><strong>Start:</strong> ユーザーの「東京の天気は？」を受け取る。</li>
+<li><strong>Thought:</strong> AIが「get_weather ツールを使う必要がある」と判断。</li>
+<li><strong>Action:</strong> get_weather(city=&quot;東京&quot;) を自動実行。</li>
+<li><strong>Observation:</strong> 関数から「東京は現在、快晴で気温は22度です。」という戻り値を受け取る。</li>
+<li><strong>Final Answer:</strong> 戻り値を元に、「東京は快晴で、気温は22度ですよ」と自然な日本語に直して回答完了。</li>
+</ul>
+<h3>エージェントの思考ループ（ReAct）の図解</h3>
+<p>この AgentExecutor が行っている処理を図にすると、以下のようになります。</p>
+<p>このループ構造こそがエージェントの核心です。</p>
+<p>単に質問に答えるだけでなく、<strong>「行動（Action）」して、その結果を「観察（Observation）」し、うまくいかなければ「再考（Thought）」</strong>するというプロセスを自律的に繰り返します。</p>
+<h3>次のステップ：さらに高度な世界へ</h3>
+<p>ここまでで「単体のエージェント」は完成です。</p>
+<p>しかし、今のAI業界のトレンドは、一人のエージェントに全てやらせるのではなく、<strong>「チーム」</strong>を組ませることです。</p>
+<ul>
+<li><strong>リサーチャー役のエージェント</strong>（検索担当）</li>
+<li><strong>ライター役のエージェント</strong>（記事作成担当）</li>
+<li><strong>マネージャー役のエージェント</strong>（進行管理担当）</li>
+</ul>
+<p>これらを連携させる<strong>「マルチエージェント（Multi-Agent）」</strong>の仕組み（LangGraphやCrewAIなど）について知りたいですか？ それとも、今のコードを自分のPCで動かすための環境構築について知りたいですか？</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

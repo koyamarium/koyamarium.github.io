@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>世界一簡単なLLMの作り方 | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n8f76fba0a193.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n8f76fba0a193.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / AIとの対話・認知・情報</p><h1>世界一簡単なLLMの作り方</h1><p class="meta">公開 2025-11-08 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n8f76fba0a193">noteの原記事</a> · <a href="n8f76fba0a193.md">Markdown</a> · <a href="n8f76fba0a193.json">JSON</a></p></header><article class="article"><p>世界一簡単なLLMの作り方をPythonで解説します。</p>
+<p>実際にOpenAIのGPTのような大規模なモデルをゼロから構築するには、数千億円の費用と高度な専門知識が必要になります。そこで、ここでは「LLMの<strong>基本的な原理</strong>である<strong>単語の予測</strong>」を理解し、<strong>最小限のコード</strong>で実現できるデモ（ミニLLM）の作成方法を提案します。</p>
+<p>このデモは、Transformerや大量のデータセットを使わず、<strong>Pythonのリストと辞書のみ</strong>で「次の単語を予測する」というLLMの核となる動作を模倣します。</p>
+<p>---</p>
+<h2>最小限の「次の単語予測モデル」デモ</h2>
+<p>このコードは、与えられた短い文章から、次に続く可能性が高い単語を辞書のデータに基づいて選び出します。</p>
+<h3>🐍 Pythonコード</h3>
+<p>Python</p>
+<pre><code>def simple_llm_simulator(prompt_word):
+    &quot;&quot;&quot;
+    最も単純な単語予測（ミニLLM）をシミュレーションします。
+
+    Args:
+        prompt_word (str): 予測を開始する単語 (入力プロンプトの最後の単語)
+
+    Returns:
+        str: 予測された次の単語
+    &quot;&quot;&quot;
+    
+    # モデルの「知識ベース」を定義（実際のLLMの学習済み重みに相当）
+    # キー: 現在の単語 (入力)
+    # 値: 次に続く可能性が高い単語のリスト
+    knowledge_base = {
+        &quot;私&quot;: [&quot;は&quot;, &quot;が&quot;, &quot;の&quot;, &quot;も&quot;],
+        &quot;今日&quot;: [&quot;は&quot;, &quot;も&quot;, &quot;天気&quot;],
+        &quot;リンゴ&quot;: [&quot;を&quot;, &quot;は&quot;, &quot;が好き&quot;],
+        &quot;食べ&quot;: [&quot;た&quot;, &quot;る&quot;, &quot;ます&quot;, &quot;たい&quot;],
+        &quot;公園&quot;: [&quot;に&quot;, &quot;で&quot;, &quot;へ&quot;, &quot;の&quot;],
+        &quot;良い&quot;: [&quot;天気&quot;, &quot;日&quot;, &quot;こと&quot;],
+        &quot;東京&quot;: [&quot;に&quot;, &quot;は&quot;, &quot;で&quot;, &quot;タワー&quot;],
+    }
+    
+    import random
+    
+    # 入力単語が知識ベースにあるか確認
+    if prompt_word in knowledge_base:
+        # 次に続く候補の単語リストを取得
+        next_words = knowledge_base[prompt_word]
+        
+        # 候補の中からランダムに一つ選ぶ
+        predicted_word = random.choice(next_words)
+        
+        return predicted_word
+    else:
+        # 知識ベースにない単語の場合は、返答できない
+        return &quot;（…学習データにありませんでした）&quot;
+
+# --- デモの実行 ---
+
+# 1. 質問を入力（ここでは「リンゴ」で終わる文と仮定）
+input_prompt = &quot;私は昨日、リンゴ&quot;
+last_word = input_prompt.split(&quot; &quot;)[-1]
+
+# 2. モデルに次の単語を予測させる
+predicted_next_word = simple_llm_simulator(last_word)
+
+# 3. 結果を出力
+print(&quot;--- 最小LLMデモ結果 ---&quot;)
+print(f&quot;入力: {input_prompt}&quot;)
+print(f&quot;予測された次の単語: {predicted_next_word}&quot;)
+print(f&quot;出力文: {input_prompt} {predicted_next_word}&quot;)
+</code></pre>
+<p>---</p>
+<h2>このデモが示すLLMの原理</h2>
+<p>このシンプルなコードは、LLMの最も重要な核となる原理を示しています。</p>
+<h3>1. トークン化とコンテキスト</h3>
+<ul>
+<li>入力文 私は昨日、リンゴ を、モデルは最後の単語 <strong>リンゴ</strong> として認識します。</li>
+<li>実際のLLMでは、文全体の<strong>文脈（コンテキスト）</strong>を考慮しますが、このデモでは簡略化のため最後の単語のみをコンテキストとしています。</li>
+</ul>
+<h3>2. 重みの参照（知識ベース）</h3>
+<ul>
+<li>knowledge_base という辞書が、LLMが学習によって得た<strong>「重み（パラメータ）」</strong>の役割を果たします。</li>
+<li>リンゴという単語に、を、は、が好きといった単語が続く確率が高いことをモデルは「記憶」しています。</li>
+</ul>
+<h3>3. 次の単語の予測</h3>
+<ul>
+<li>モデルは辞書から候補を抽出し、random.choice()で次に続く<strong>最も確率の高い（またはあり得る）単語</strong>を決定し、<strong>を</strong>や <strong>が好き</strong> などが出力されます。</li>
+</ul>
+<p>実際のLLMは、この予測を<strong>何十億ものパラメータと複雑な確率計算</strong>で行い、それを何度も繰り返すことで、人間のような長文を生成します。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

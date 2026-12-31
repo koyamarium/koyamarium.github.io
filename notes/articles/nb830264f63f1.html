@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>【検証】人間一生分のデータ量は何トークン？商用LLMで処理したら費用はいくらかかるのか | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/nb830264f63f1.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="nb830264f63f1.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / AIとの対話・認知・情報</p><h1>【検証】人間一生分のデータ量は何トークン？商用LLMで処理したら費用はいくらかかるのか</h1><p class="meta">公開 2026-09-09 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/nb830264f63f1">noteの原記事</a> · <a href="nb830264f63f1.md">Markdown</a> · <a href="nb830264f63f1.json">JSON</a></p></header><article class="article"><h2></h2>
+<p>「もし人間の一生をすべてデータ化してLLM（大規模言語モデル）に読み込ませたり、出力させたりしたらどうなるんだろう？」</p>
+<p>エンジニアやAIユーザーなら一度は考えたことがあるかもしれないこの疑問。今回は、人間が一生（80年）で扱う言語データを<strong>バイト数・文字数・トークン数</strong>に換算し、さらに<strong>主要な商用LLM（OpenAI API）に通したらいくらかかるのか</strong>を大マジメに計算してみました。</p>
+<h2>1. 人間一生分のデータ量はどれくらい？</h2>
+<p>人間の「一生」をどう定義するかで数値は変わりますが、今回は最も身近な「言語データ（読む・聞く・話す・書く）」を中心に換算します。</p>
+<h3>算出の前提条件</h3>
+<ul>
+<li><strong>寿命・活動時間</strong>: 80年間のうち、言語活動が活発な75年間（1日16時間覚醒） ≒ <strong>約43万8,000時間</strong></li>
+</ul>
+<p>  1.</p>
+<ul>
+<li><strong>日本語のトークン換算</strong>: 1文字 ≒ 0.8〜1.0トークン（OpenAIのtiktoken基準）</li>
+</ul>
+<p>  1.</p>
+<h3>① インプット量（一生で読む・聞く言葉）</h3>
+<p>日常生活での会話、動画の音声、読書、Web検索など、1分間に平均150文字相当の言語情報をインプットしていると仮定します。</p>
+<ul>
+<li><strong>文字数</strong>: <strong>約 40億文字</strong>（150文字 × 60分 × 16時間 × 365日 × 75年）</li>
+</ul>
+<p>  1.</p>
+<ul>
+<li><strong>データ量</strong>: <strong>約 8〜12 GB</strong>（UTF-8エンコーディングテキスト）</li>
+</ul>
+<p>  1.</p>
+<ul>
+<li><strong>トークン数</strong>: <strong>約 35億〜40億 トークン</strong></li>
+</ul>
+<p>  1.</p>
+<h3>② アウトプット量（一生で話す・書く言葉）</h3>
+<p>1日に話す言葉（約20,000文字）と、チャットやメール・書類で入力する言葉（約4,000文字）を合わせた、1日約24,000文字の発言・テキスト執筆と仮定します。</p>
+<ul>
+<li><strong>文字数</strong>: <strong>約 6.5億文字</strong>（文庫本で約6,500冊分）</li>
+</ul>
+<p>  1.</p>
+<ul>
+<li><strong>データ量</strong>: <strong>約 1.3 GB</strong>（テキストのみ）</li>
+</ul>
+<p>  1.</p>
+<ul>
+<li><strong>トークン数</strong>: <strong>約 5億〜6.5億 トークン</strong></li>
+</ul>
+<p>  1.</p>
+<p class="lead"><strong>【小括】</strong></p>
+<p>人間が一生で外部から受け取る言語データは</p>
+<p><strong>約40億トークン（約10GB）</strong>、一生で外に発する言葉は<strong>約6億トークn（約1.3GB）</strong>になります。意外にもテキストデータとしてはUSBメモリ1本に余裕で収まるサイズ感です。</p>
+<h2>2. 商用LLMのAPIに通すといくらかかる？</h2>
+<p>このデータ量を現在の主要な商用LLMのAPI（OpenAI API）に通した場合の費用を試算します（※1ドル＝150円で計算）。</p>
+<h3>① 一生で話す・書く言葉（約6億トークン）をすべて生成（Output）させた場合</h3>
+<p>「自分が生まれてから死ぬまでに発するすべての言葉」をLLMに代弁・生成させた場合のコストです。</p>
+<p><strong>モデル価格（1M output）ドル建て日本円換算GPT-4o mini</strong>（軽量・高速）$0.60 / 1M$360<strong>約 54,000 円GPT-4o</strong>（標準フラグシップ）$10.00 / 1M$6,000<strong>約 900,000 円</strong></p>
+<p>軽量モデルのGPT-4o miniを使えば、<strong>人間1人が一生かけて話す全言語量をたったの約5.4万円で生成できる</strong>計算になります。</p>
+<h3>② 一生で触れる言葉（約40億トークン）をすべて入力（Input）させた場合</h3>
+<p>一生のうちに目や耳から入ってきた全テキスト情報をLLMにインプットとして読み込ませ、分析させた場合のコストです。</p>
+<p><strong>モデル価格（1M input）ドル建て日本円換算GPT-4o mini</strong>$0.15 / 1M$600<strong>約 90,000 円GPT-4o</strong>$2.50 / 1M$10,000<strong>約 1,500,000 円</strong></p>
+<p>40億トークンという膨大な文脈であっても、GPT-4o miniなら10万円を切るコストで処理可能です。</p>
+<h2>3. 補足：脳の「記憶容量」をトークン化したら？</h2>
+<p>ここまでは「言語」に絞った話ですが、もし<strong>脳の神経ネットワーク（記憶容量）そのもの</strong>をトークン化したらどうなるかもおまけで計算してみます。</p>
+<p>神経科学の試算によると、人間の脳の全記憶容量は約1 Petabyte（1,000,000 GB）に相当すると言われています。</p>
+<ul>
+<li><strong>脳のデータ量</strong>: 約 1 PB（100万 GB）</li>
+</ul>
+<p>  1.</p>
+<ul>
+<li><strong>トークン換算</strong>: <strong>約 1,600億〜2,500億 トークン</strong></li>
+</ul>
+<p>  1.</p>
+<ul>
+<li><strong>GPT-4o miniで処理した場合のAPI費用</strong>:</li>
+</ul>
+<p>  1. - 入力処理コスト ≒ <strong>約 3,750 万円</strong>（$250,000）</p>
+<p>      1.</p>
+<p>さすがに生体脳の構造ログそのものをテキストベースで再現・読破しようとすると、数千万円規模のAPI代が発生する計算になります。</p>
+<h2>おわりに</h2>
+<p>人間の一生を「言語」というフォーマットに絞って量子化してみると、次のような面白いスケール感がみえてきます。</p>
+<ul>
+<li>人間の一生のアウトプット（話す・書く） ≒ <strong>約6億トークン / 1.3 GB</strong></li>
+</ul>
+<p>  1.</p>
+<ul>
+<li>人間の一生のインプット（読む・聞く） ≒ <strong>約40億トークン / 10 GB</strong></li>
+</ul>
+<p>  1.</p>
+<ul>
+<li>代弁コスト（GPT-4o mini） ≒ <strong>約5.4万円</strong></li>
+</ul>
+<p>  1.</p>
+<p>人が一生かけて紡ぐ言葉の総量は、現代のインフラやLLMのスケールから見ると驚くほどコンパクトです。今や数十万円もあれば「一人の人間の一生分以上のテキスト」をAIが易々と出力できてしまう時代になりました。</p>
+<p>だからこそ、データ量やトークン数には表れない「その言葉がどんな文脈で発せられたか」「誰に届けられたか」という一言ひと言の重みや質の価値が、今まで以上に増しているのかもしれません。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>

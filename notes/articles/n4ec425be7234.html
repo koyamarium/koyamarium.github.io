@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>世界一簡単なAI for Science | koyamarium</title><meta name="description" content="KoYM / koyamariumの公開記事を、出典・日付付きでたどる案内と256本の資料庫。"><link rel="canonical" href="https://koyamarium.github.io/notes/articles/n4ec425be7234.html"><link rel="describedby" href="https://koyamarium.github.io/notes/llms.txt"><link rel="alternate" type="text/markdown" href="n4ec425be7234.md"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/notes/archive.css"></head><body><a class="skip" href="#main">本文へ</a><nav><a class="brand" href="/">koyamarium</a><a href="https://koyamarium.github.io/notes/">案内</a><a href="https://koyamarium.github.io/notes/library.html">256本の資料庫</a><a href="https://koyamarium.github.io/notes/llms.txt">AI向け入口</a></nav><main id="main"><header><p class="eyebrow">PUBLIC NOTE / 科学・計算・開発</p><h1>世界一簡単なAI for Science</h1><p class="meta">公開 2025-05-01 · 取得 2026-12-31</p><p><a href="https://note.com/hr_koyama/n/n4ec425be7234">noteの原記事</a> · <a href="n4ec425be7234.md">Markdown</a> · <a href="n4ec425be7234.json">JSON</a></p></header><article class="article"><p>AI for Scienceってなんだ？ ということで、最も簡単な説明をしてみる。</p>
+<pre><code>from sklearn.linear_model import LinearRegression
+import numpy as np
+
+# 学習データ (気温, 成長)
+temperatures = np.array([10, 15, 20, 25, 30]).reshape(-1, 1)
+growth = np.array([5, 10, 15, 20, 25])
+
+# 線形回帰モデルの作成と学習
+model = LinearRegression()
+model.fit(temperatures, growth)
+
+# 予測
+new_temperature = np.array([22]).reshape(-1, 1)
+predicted_growth = model.predict(new_temperature)
+print(f&quot;気温が22度のときの予測成長: {predicted_growth[0]:.2f}&quot;)</code></pre>
+<p>まあ、Geminiに作らせたんだけど、これみて、ああ、なるほど。と分かった。</p>
+<p>まず、学習データのところ。気温と成長（成長ってなんだ？と言うのは問わないことにして）のデータを取得する。これは普通の研究と同じ。</p>
+<p>次にモデルの作成と学習。これも普通の研究だとデータをプロットして、分かったことを人力で抽出 これで論文にするのがこれまでの研究</p>
+<p>その論文結果に汎用性を持たせたのが最後の予測。これを公開すれば、誰でもこの実験に基づくモデルの結果を使うことができる。</p>
+<p>以上は１０行くらいのプログラムだけど、実際は、データ生成と学習と推論（ここでは予測）に分けて作業できる。できるけど、当然インターフェースが問題になるんだな。あるいは推論までのパッケージを作って公開する。</p></article></main><footer><p>KoYM / koyamarium · Public note archive · Snapshot 2026-12-31</p><p><a href="https://note.com/hr_koyama">元のnote</a> · <a href="https://koyamarium.github.io/notes/README.md">収録範囲とデータ仕様</a> · <a href="https://github.com/koyamarium/koyamarium.github.io/blob/main/LICENSING.md">利用条件</a></p><p>制作に生成AIを使用。記事本文・画像等は実装コードのMITライセンスの対象外です。</p></footer></body></html>
