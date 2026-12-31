@@ -11,7 +11,7 @@
     document.querySelector('meta[property="og:title"]').content=title[lang];
     document.querySelector('meta[property="og:description"]').content=description[lang];
     for(const c of copy){if(lang==='en')c.el.textContent=c.en;else c.el.innerHTML=c.ja;}
-    document.querySelectorAll('iframe[data-youtube-video]').forEach(f=>{const u=new URL(f.src);if(u.searchParams.get('cc_lang_pref')!==lang){u.searchParams.set('hl',lang);u.searchParams.set('cc_lang_pref',lang);f.src=u.href;}});
+    document.querySelectorAll('iframe[data-youtube-video]').forEach(f=>{const id=lang==='en'?f.dataset.videoEn:f.dataset.videoJa;const u=new URL(f.src);if(u.pathname!=='/embed/'+id||u.searchParams.get('cc_lang_pref')!==lang){u.pathname='/embed/'+id;u.searchParams.set('hl',lang);u.searchParams.set('cc_lang_pref',lang);f.dataset.youtubeVideo=id;f.src=u.href;}});document.querySelectorAll('[data-video-link]').forEach(a=>{a.href='https://www.youtube.com/watch?v='+(lang==='en'?a.dataset.videoEn:a.dataset.videoJa);});document.querySelectorAll('[data-watch-other]').forEach(a=>{a.href='?lang='+(lang==='en'?'ja':'en')+'#watch';});
     for(const c of images)c.el.alt=c[lang];
     document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
     document.querySelectorAll('[data-language-link]').forEach(a=>{const u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('lang',lang);a.href=u.pathname+u.search+u.hash;});
