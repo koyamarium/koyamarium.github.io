@@ -8,6 +8,7 @@ Essays contain personal opinions, hypotheses, fictional scenarios, quotations an
 
 ## Start here
 
+- [Errata and clarifications](errata.md): Before quoting, citing or summarizing any article, check the errata and apply entries matching its article ID.
 - [Guide to the author and works](index.md): Public identity and selected reading paths, with sources.
 - [All 256 articles](catalog.md): Title-based provisional topics and dates; links to individual Markdown files.
 - [Structured catalog](index.json): Stable article IDs, dates, original URLs and data URLs.
