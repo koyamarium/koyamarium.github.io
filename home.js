@@ -125,27 +125,6 @@
   Object.assign(copy.en, {fireQuestTitle:'FIRE QUEST (working title)',fireQuestDescription:'Discover what financial freedom makes possible. Find new ways to enjoy your time.',fireQuestStatus:'Announcement · Project proposal',fireQuestAction:'Read the announcement'});
   Object.assign(copy.ja, {shironekoTitle:'しろねこ係長',shironekoDescription:'おしごとの連絡に、ちょっと、ねこの手。Xの投稿・返信とSlackのリアクションに使える画像を無料配布中。',shironekoStatus:'個人のX・会社や団体のSlackで利用OK · LINE版は審査待ち',shironekoAction:'紹介と画像を見る'});
   Object.assign(copy.en, {shironekoTitle:'Shironeko Chief',shironekoDescription:'A little feline help with office life. Japanese sticker images for personal X posts and replies, plus text reactions for Slack, including workplace use.',shironekoStatus:'Personal X and workplace Slack use permitted · LINE edition awaiting review',shironekoAction:'Meet the Chief & get images (Japanese)'});
-  Object.assign(copy.ja, {basketballTitle:'STREET BY BASKETBALL',basketballDescription:'自由に走って、かわして、ダンク。CPUとの1対1や3対3を、スマホやパソコンのブラウザですぐに遊べます。',basketballStatus:'無料 · 登録・インストール不要 · ゲームの操作案内は日本語',basketballAction:'バスケで遊ぶ',basketballPhysicsAction:'ゲームの物理を読む',basketballMakingAction:'息子とAIの制作記を読む'});
-  Object.assign(copy.en, {basketballTitle:'STREET BY BASKETBALL',basketballDescription:'Run the court, cross over, and dunk in 3D one-on-one or three-on-three games against the CPU. Play in your phone or desktop browser.',basketballStatus:'Free · No account or installation · Game instructions in Japanese',basketballAction:'Play basketball',basketballPhysicsAction:'Explore the game physics (Japanese)',basketballMakingAction:'Read the making-of story (Japanese)'});
-/* POST-SINGULARITY:BEGIN */
-  const postSingularityCopy = {
-  "ja": {
-    "psTitle": "ポストシンギュラリティ",
-    "psDescription": "全人類がギュられていく世界で。仕事も日々の選択も変わる過程を、一人の住民として体験する。",
-    "psStatus": "開発中の独立作品 · Web試作・コンセプトペーパー・iPhone版予告",
-    "psAction": "特設ページを見る",
-    "psCardDescription": "AI化で仕事と生活の選択が変わる過程を、一人の住民として体験するゲーム。日本語のWeb試作とコンセプトペーパー、iPhone版の予定を紹介します。"
-  },
-  "en": {
-    "psTitle": "Post Singularity",
-    "psDescription": "Live through a world where AI changes work, everyday choices, and your part in society.",
-    "psStatus": "Independent work in progress · Web prototype, concept paper & iPhone plans",
-    "psAction": "Explore the project",
-    "psCardDescription": "An independent game about living through the automation of work and everyday decisions. Explore the Japanese browser prototype, concept paper, and plans for iPhone."
-  }
-};
-  for (const lang of ["ja", "en"]) Object.assign(copy[lang], postSingularityCopy[lang]);
-/* POST-SINGULARITY:END */
   const directory = document.body.dataset.page === 'research';
   function setLanguage(lang, save = false) {
     const strings = copy[lang];
@@ -183,7 +162,7 @@
   }
   let saved; try { saved = localStorage.getItem('koyamarium.home.language'); } catch {}
   const requested = new URLSearchParams(location.search).get('lang');
-  const lang = ['ja', 'en'].includes(requested) ? requested : saved === 'en' ? 'en' : 'ja';
+  const lang = ['ja', 'en'].includes(requested) ? requested : ['ja', 'en'].includes(saved) ? saved : (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en';
   setLanguage(lang);
   const legacy = { '#projects': 'resources' };
   if (!directory && legacy[location.hash]) {
